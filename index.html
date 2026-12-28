@@ -17,25 +17,34 @@
   </style>
 </head>
 <body class="bg-[#06090f] text-slate-100 antialiased selection:bg-emerald-500/30">
-  <!-- Sticky Top Nav -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#06090f]/90 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
+  <!-- Unified 4-Page Sticky Top Nav -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#06090f]/92 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center font-black text-slate-950 text-xs shadow-lg shadow-emerald-500/20">
           ALPHA
         </div>
         <div>
-          <div class="font-extrabold text-sm sm:text-base tracking-tight">專案商業藍圖｜給夥伴的完整執行企劃</div>
+          <div class="font-extrabold text-sm sm:text-base tracking-tight text-white leading-tight">專案商業藍圖｜給夥伴的完整執行企劃</div>
           <div class="text-[11px] text-slate-400">打假 KOL × 全球聰明錢體檢站 × 4 層複利印鈔飛輪</div>
         </div>
-      </div>
-      <nav class="hidden md:flex items-center gap-4 text-xs font-medium text-slate-300">
-        <a href="#case-study" class="hover:text-emerald-400 transition">1. 爆款鐵證</a>
-        <a href="#flywheel" class="hover:text-emerald-400 transition">2. 四層商模</a>
-        <a href="#calculator" class="hover:text-emerald-400 transition">3. 收益試算</a>
-        <a href="#product" class="hover:text-emerald-400 transition">4. 網站產品</a>
-        <a href="#roadmap" class="hover:text-emerald-400 transition">5. 執行排程</a><a href="./topics100.html" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-500/30 transition">🏆 Top 100 選題庫</a>
+      </a>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold shadow-md shadow-emerald-500/20">商業藍圖</a>
+        <a href="./audit.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 transition">🚦 3秒體檢 MVP</a>
+        <a href="./report.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">數據戰情室</a>
+        <a href="./topics100.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">Top 100 題庫</a>
       </nav>
+    </div>
+    <div class="hidden md:block border-t border-slate-800/60 bg-slate-950/60">
+      <div class="max-w-6xl mx-auto px-6 py-1.5 flex items-center gap-5 text-[11px] font-medium text-slate-400">
+        <a href="#case-study" class="hover:text-emerald-400 transition">01. 爆款鐵證</a>
+        <a href="#flywheel" class="hover:text-emerald-400 transition">02. 四層商模</a>
+        <a href="#calculator" class="hover:text-emerald-400 transition">03. 收益試算</a>
+        <a href="#product" class="hover:text-emerald-400 transition">04. 互動體檢 Demo</a>
+        <a href="#roadmap" class="hover:text-emerald-400 transition">05. 30天排程</a>
+        <a href="#partner-faq" class="hover:text-emerald-400 transition">06. 預算・分工・法務</a>
+      </div>
     </div>
   </header>
 
@@ -54,6 +63,14 @@
           我們不喊單、不割韭菜、也不必苦苦推銷 6 個複雜工具。透過「<strong class="text-white">30 天真錢實盤對決＋公開即時戰況網</strong>」打穿 YouTube 演算法，
           讓觀眾進站免費查假 KOL 與聰明錢，同步收割 <strong class="text-emerald-300">廣告費 ＋ Pro 會員訂閱 ＋ 交易所／跟單 Bot 終身返佣</strong>！
         </p>
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <a href="./audit.html" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition shadow-lg shadow-emerald-500/20">
+            🚦 立即試玩：Hyperliquid 真實 3 秒體檢 MVP →
+          </a>
+          <a href="#partner-faq" class="px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-100 font-bold text-xs border border-slate-700 transition">
+            📋 看啟動預算、分工與打假法務防線
+          </a>
+        </div>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8">
@@ -321,6 +338,55 @@
           </p>
         </div>
       </div>
+
+      <!-- Interactive 3-Second Traffic Light Demo Box -->
+      <div class="glow-card rounded-3xl p-6 space-y-5 border-emerald-500/30">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold text-cyan-400 uppercase tracking-wider">INTERACTIVE DEMO · 給夥伴 10 秒點玩的產品雛形</span>
+            <h3 class="text-lg sm:text-xl font-black text-white mt-0.5">點下方案例，現場感受觀眾「3 秒紅綠燈體檢」體驗</h3>
+          </div>
+          <a href="./audit.html" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition whitespace-nowrap self-start sm:self-center">
+            🚀 打開 Hyperliquid 即時真查帳版 →
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="showDemo('cupsey')" id="demo-btn-cupsey" class="demo-tab px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-rose-500/20 border-rose-500/50 text-rose-200">
+            🔴 假高勝率：Cupsey（扛單陷阱）
+          </button>
+          <button type="button" onclick="showDemo('megga')" id="demo-btn-megga" class="demo-tab px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-900 border-slate-700 text-slate-300 hover:border-amber-400/50">
+            🟡 跟不到：Megga（25 秒高頻）
+          </button>
+          <button type="button" onclick="showDemo('beebots')" id="demo-btn-beebots" class="demo-tab px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-900 border-slate-700 text-slate-300 hover:border-rose-400/50">
+            🔴 AI 機器人：BeeBots（手續費血崩）
+          </button>
+          <button type="button" onclick="showDemo('whale')" id="demo-btn-whale" class="demo-tab px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-900 border-slate-700 text-slate-300 hover:border-emerald-400/50">
+            🟢 真聰明錢：Hyperliquid 綠燈巨鯨
+          </button>
+        </div>
+
+        <div id="demo-output" class="rounded-2xl p-5 bg-slate-950/90 border border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"></div>
+      </div>
+
+      <!-- EP 01 Launch Asset Preview -->
+      <div class="glow-card rounded-3xl p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-5">
+          <img src="./assets/ep01_thumbnail.jpg" alt="EP 01 爆款縮圖預覽：AI輸給擲硬幣！" class="w-full rounded-2xl border border-slate-700 shadow-xl" />
+        </div>
+        <div class="lg:col-span-7 space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold">🎬 EP 01 首發實戰包已完成（縮圖＋逐字稿＋6 張證據卡）</span>
+          <h3 class="text-lg sm:text-xl font-black text-white">《45 萬人搶看的「3 隻 AI 炒幣機器人」30 天實盤結果：竟然輸給擲硬幣！》</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            首集直接打入 2026 最熱風口：用 BeeBots 真實虧損 <strong>-21.4%（+$42 API 費）</strong> 與留言區觀眾實測 <strong>「手續費 $49.69 vs 獲利 $10.82」</strong> 做反轉，片尾自然展示我們的 <strong>3 秒紅綠燈體檢站</strong>，一上片就啟動免費引流漏斗。
+          </p>
+          <div class="flex flex-wrap gap-2 text-[11px]">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">✅ 16:9 高點擊縮圖已完稿</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">✅ 8.5 分鐘口播逐字稿就緒</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">✅ 資訊欄導流至 audit.html</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- SECTION 5: 30-DAY EXECUTION ROADMAP & DIVISION OF LABOR -->
@@ -380,13 +446,182 @@
         </a>
       </div>
     </section>
+
+    <!-- SECTION 6: PARTNER FAQ (BUDGET / DIVISION / LEGAL) -->
+    <section id="partner-faq" class="space-y-5">
+      <div>
+        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">SECTION 06 · 合夥人必問 3 題（先講清楚，合作最長久）</span>
+        <h2 class="text-2xl font-black text-white mt-1">啟動預算、兩人分工分潤、以及打假 KOL 的法務防線</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Q1: Budget -->
+        <div class="glow-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold">Q1 · 前 90 天總預算</span>
+            <span class="text-xs font-black text-emerald-400">約 NT$ 4.2 萬起</span>
+          </div>
+          <h3 class="font-extrabold text-base text-white">極低啟動成本，零辦公室負擔</h3>
+          <div class="divide-y divide-slate-800/80 text-xs">
+            <div class="py-2 flex justify-between"><span class="text-slate-300">第 1 季實盤道具本金（可回收大部）</span><strong class="text-white">$1,000 (~NT$32k)</strong></div>
+            <div class="py-2 flex justify-between"><span class="text-slate-300">網域＋輕量雲端主機 / TG Bot (3個月)</span><strong class="text-white">~NT$ 2,500</strong></div>
+            <div class="py-2 flex justify-between"><span class="text-slate-300">AI 工具 / 剪輯配音 / 字幕月費 (3個月)</span><strong class="text-white">~NT$ 6,000</strong></div>
+            <div class="py-2 flex justify-between"><span class="text-slate-300">Hyperliquid / YT 選題 API</span><strong class="text-emerald-400">$0（全免費）</strong></div>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            * 若實盤資金虧損 20% 當拍片道具費，實際前 3 個月不可回收現金消耗不到 <strong>NT$ 15,000</strong>，只要單集或 20 位 Pro 會員就打平回本。
+          </p>
+        </div>
+
+        <!-- Q2: Division & Split -->
+        <div class="glow-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-bold">Q2 · 分工與分潤框架</span>
+            <span class="text-xs font-black text-cyan-400">內容 × 技術雙核</span>
+          </div>
+          <h3 class="font-extrabold text-base text-white">權責切乾淨，誰都不可替代</h3>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="font-bold text-emerald-300">🎙️ 角色 A｜內容主理人（出鏡 / 聲音 / 選題）</div>
+              <p class="text-slate-400 mt-1">用 1of10 選題定調、前 30 秒口播靈魂與態度、打假核實、社群互動與商務合作洽談。</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="font-bold text-cyan-300">⚙️ 角色 B｜技術與數據合夥人（產品 / 自動化）</div>
+              <p class="text-slate-400 mt-1">維護 3 秒體檢網站、Hyperliquid/Solana 聰明錢抓取、TG 推播 Bot、金流與返佣後台。</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            <strong>建議分潤原則：</strong>總營收先扣除實盤道具費、伺服器與剪輯外包成本，淨利依約定比例（如 50/50 或依全職投入度 60/40）月結；設 <strong>90 天試跑檢核點</strong>，數據達標再簽長期協議。
+          </p>
+        </div>
+
+        <!-- Q3: Legal Defense -->
+        <div class="glow-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 text-xs font-bold">Q3 · 打假法務防線</span>
+            <span class="text-xs font-black text-rose-400">只打事實不罵人</span>
+          </div>
+          <h3 class="font-extrabold text-base text-white">如何打假 KOL 卻不怕吃官司？</h3>
+          <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+            <li>• <strong class="text-white">100% 公開鏈上與公開頁面證據：</strong>只呈現可驗證的交易哈希、未實現浮虧、持倉秒數與公開程式碼，絕不使用「騙子、垃圾」等情緒化人身謾罵。</li>
+            <li>• <strong class="text-white">對事不對人、先拆海外再拆無名盤：</strong>初期優先拆解歐美公開實驗（BeeBots）、匿名錢包（Cupsey/Hyperliquid 匿名地址）與明顯盜幣木馬，零私怨風險。</li>
+            <li>• <strong class="text-white">全程 NFA 免責＋不喊單：</strong>不提供買賣點位、不代客操作、不碰投顧紅線，單純做「數據工具＋實測紀實」。</li>
+            <li>• <strong class="text-white">保留更正窗口：</strong>片尾公開聲明歡迎任何被分析對象提供公開鏈上證明，數據有誤立刻置頂更正。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
-    1of10 Outlier Studio · 內部商業企劃簡報頁（可離線開啟或透過本機伺服器展示）
+    1of10 Outlier Studio · 商業企劃簡報站 · <a href="./audit.html" class="text-emerald-400 hover:underline">3秒體檢 MVP</a> · <a href="./report.html" class="text-slate-400 hover:underline">數據戰情室</a> · <a href="./topics100.html" class="text-slate-400 hover:underline">Top 100 題庫</a>
   </footer>
 
   <script>
+    const DEMO_CASES = {
+      cupsey: {
+        badge: "🔴 紅燈高危 · 假高勝率扛單陷阱",
+        badgeCls: "bg-rose-500/20 border-rose-500/50 text-rose-300",
+        score: "18",
+        scoreCls: "text-rose-400",
+        title: "Cupsey（表面勝率 54% · 實際倒虧）",
+        metrics: [
+          ["帳面已實現獲利", "+$33,800", "text-emerald-400"],
+          ["隱藏未實現浮虧", "-$42,000", "text-rose-400"],
+          ["真實總帳淨損益", "-$9,000", "text-rose-400"],
+          ["單筆扛單加倉", "$49,000", "text-amber-300"]
+        ],
+        verdict: "典型『只平贏單、死扛虧單』假高勝率！散戶看到 54% 勝率衝進去跟單，沒有 $49,000 補倉本金會直接爆倉。",
+        cta: "看真實 Hyperliquid 高勝率虧損案例 →",
+        href: "./audit.html?addr=0x2d23b731e5f04996a2dfdbe434c7d922afdb5e00"
+      },
+      megga: {
+        badge: "🟡 黃燈警示 · 真賺但散戶跟不到",
+        badgeCls: "bg-amber-500/20 border-amber-500/50 text-amber-300",
+        score: "54",
+        scoreCls: "text-amber-400",
+        title: "Megga（真盈利 · 平均持倉僅 25 秒）",
+        metrics: [
+          ["真實總帳淨損益", "+$5,700", "text-emerald-400"],
+          ["平均持倉時間", "25 秒", "text-amber-300"],
+          ["最快平倉紀錄", "2 秒", "text-rose-400"],
+          ["跟單滑點風險", "極高", "text-rose-400"]
+        ],
+        verdict: "會賺錢的交易員 ≠ 可以跟單的交易員！等你收到通知買進去，他已經在 2 秒後獲利砸盤出場，散戶必變接盤俠。",
+        cta: "測驗高頻多倉量化錢包 →",
+        href: "./audit.html?addr=0x3a17bde82706aaf297a0d721d5c31e4eb3c48b65"
+      },
+      beebots: {
+        badge: "🔴 紅燈警示 · 手續費＋API 費吃光本金",
+        badgeCls: "bg-rose-500/20 border-rose-500/50 text-rose-300",
+        score: "26",
+        scoreCls: "text-rose-400",
+        title: "BeeBots 3 隻 AI 機器人（30 天實盤結算）",
+        metrics: [
+          ["30 天資金結算", "-21.4%", "text-rose-400"],
+          ["額外 AI API 費用", "-$42", "text-amber-300"],
+          ["同期買 BTC 躺平", "-3.6%", "text-cyan-300"],
+          ["觀眾實測手續費比", "4.6 倍獲利", "text-rose-400"]
+        ],
+        verdict: "每分鐘 300 次決策造成過度交易，本金被手續費＋API 費凌遲，實測表現慘敗給『買 BTC 睡覺』與『擲硬幣』。",
+        cta: "直接去體檢站找真綠燈聰明錢 →",
+        href: "./audit.html"
+      },
+      whale: {
+        badge: "🟢 綠燈認證 · 低槓桿透明聰明錢",
+        badgeCls: "bg-emerald-500/20 border-emerald-500/50 text-emerald-300",
+        score: "91",
+        scoreCls: "text-emerald-400",
+        title: "beatmaker1（Hyperliquid 主網實時大戶）",
+        metrics: [
+          ["合約帳戶淨值", "$3.22M+", "text-white"],
+          ["實際有效槓桿", "0.07x", "text-emerald-400"],
+          ["30 天真實報酬", "+6.0%", "text-emerald-400"],
+          ["隱藏扛單浮虧", "趨近 $0", "text-emerald-400"]
+        ],
+        verdict: "極低槓桿、無惡性浮虧、平倉勝率 >55%，屬於散戶可長期觀察與開啟 TG 異動通知的標準綠燈聰明錢！",
+        cta: "立即即時查帳這位巨鯨此刻倉位 →",
+        href: "./audit.html?addr=0x7b7f72a28fe109fa703eeed7984f2a8a68fedee2"
+      }
+    };
+
+    function showDemo(key) {
+      const d = DEMO_CASES[key];
+      document.querySelectorAll(".demo-tab").forEach((b) => {
+        b.className = "demo-tab px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500";
+      });
+      const active = document.getElementById("demo-btn-" + key);
+      if (active) active.className = "demo-tab px-3.5 py-2 rounded-xl text-xs font-bold border transition " + d.badgeCls;
+
+      document.getElementById("demo-output").innerHTML = `
+        <div class="lg:col-span-4 space-y-2">
+          <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-black border ${d.badgeCls}">${d.badge}</span>
+          <div class="text-base font-black text-white">${d.title}</div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-4xl font-black ${d.scoreCls}">${d.score}</span>
+            <span class="text-xs text-slate-400">/ 100 體檢分</span>
+          </div>
+        </div>
+        <div class="lg:col-span-8 space-y-3">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${d.metrics.map(([k, v, cls]) => `
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                <div class="text-[11px] text-slate-400">${k}</div>
+                <div class="text-sm font-black ${cls} mt-0.5">${v}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">3 秒結論：</strong>${d.verdict}</p>
+            <a href="${d.href}" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 text-xs font-bold transition whitespace-nowrap self-start sm:self-center">
+              ${d.cta}
+            </a>
+          </div>
+        </div>
+      `;
+    }
+    showDemo("cupsey");
+
     function updateCalc() {
       const views = Number(document.getElementById("sl-views").value);
       const subs = Number(document.getElementById("sl-subs").value);
