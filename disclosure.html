@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>利益揭露與透明原則｜鏈上查帳與實測工具站</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(51, 65, 85, 0.72);
+    }
+    .mono { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-[#06090f] text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30">
+  <!-- Unified 5-Page Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#06090f]/92 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-emerald-500 flex items-center justify-center font-black text-slate-950 text-xs shadow-lg shadow-amber-500/20">
+          FAIR
+        </div>
+        <div>
+          <div class="font-extrabold text-sm sm:text-base tracking-tight text-white leading-tight">利益揭露與透明原則</div>
+          <div class="text-[11px] text-slate-400">公開收入來源 · 推薦連結政策 · 編輯獨立與法遵紅線</div>
+        </div>
+      </a>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+        <a href="./index.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">商業藍圖</a>
+        <a href="./audit.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 transition">🚦 3秒體檢 MVP</a>
+        <a href="./report.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">數據戰情室</a>
+        <a href="./topics100.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">Top 100 題庫</a>
+        <a href="./disclosure.html" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold shadow-md shadow-amber-500/20">⚖️ 利益揭露</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <!-- Hero -->
+    <section class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-[#0f1624] to-amber-950/30 border border-slate-800 shadow-2xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold">
+        ⚖️ CONFLICT OF INTEREST DISCLOSURE · 最後更新：2026-12-28
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+        既然我們會質疑別人的返佣，<br class="hidden sm:block" />就先把<span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-emerald-400">自己的收入攤在陽光下</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+        所有做內容與工具的團隊都需要收入才能長期營運。這一頁用白話列出本站與頻道<strong class="text-white">可能有的全部收入來源</strong>、<strong class="text-white">絕不碰的變現方式</strong>，以及我們如何避免「收了錢就不講實話」的利益衝突。
+      </p>
+    </section>
+
+    <!-- 1. Revenue Sources -->
+    <section class="space-y-4">
+      <h2 class="text-lg sm:text-xl font-black text-white">一、我們如何維持營運（全部收入來源）</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="card rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-emerald-300">1. YouTube 平台廣告分潤</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300">待達標啟用</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">來自 YouTube 官方 AdSense，廣告主由平台決定，我們不會為了提高觀看數而隱藏虧損或誇大獲利。</p>
+        </div>
+
+        <div class="card rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-cyan-300">2. 工具訂閱費（規劃中）</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300">規劃中 · Pro $29/月</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">費用僅對應<strong class="text-white">資料查詢額度與公開鏈上異動通知等軟體工具功能</strong>，不包含任何買賣訊號、點位建議、個股推薦或代客操作。</p>
+        </div>
+
+        <div class="card rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-amber-300">3. 交易所／工具推薦連結（返佣）</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-200 border border-amber-500/40">含利益衝突，需主動揭露</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">若你透過我們公開標註的連結註冊交易所或工具，平台會依<strong class="text-white">交易手續費</strong>撥付一部分作為推廣分潤。<strong class="text-amber-200">我們誠實承認這會產生利益衝突</strong>，因此嚴格執行下方「4 條防呆規則」。</p>
+        </div>
+
+        <div class="card rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-violet-300">4. 商業業配與合作</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300">目前 0 筆</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">未來若有付費業配，一律在影片開頭 10 秒口頭與字幕明說「本片含付費贊助」，並開啟 YouTube 官方付費宣傳標示，且不接受限制負評的合約。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Strict Rules -->
+    <section class="card rounded-3xl p-6 space-y-4">
+      <h2 class="text-lg sm:text-xl font-black text-white">二、反「吃客損」4 條硬規則</h2>
+      <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-300 leading-relaxed">
+        <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-1">
+          <div class="font-extrabold text-rose-300">🚫 絕不接虧損分潤（吃客損 / B-Book 分成）</div>
+          <p>只要平台的合約是「用戶虧越多、推廣者賺越多」，一律拒絕。返佣只能來自公開、透明的交易手續費，且優先爭取同時給用戶手續費折扣的方案。</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-1">
+          <div class="font-extrabold text-amber-300">📊 不依返佣高低做排名或推薦</div>
+          <p>工具頁的紅／黃／綠燈評級由固定公開規則計算（未實現浮虧、槓桿倍數、平均持倉、手續費侵蝕率），與該平台有沒有給我們返佣無關。</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-1">
+          <div class="font-extrabold text-emerald-300">💸 用戶永遠有「免綁碼」替代方案</div>
+          <p>本站基礎體檢工具免登入、不強制註冊任何交易所即可使用。未來 Pro 會員亦保留直接月費訂閱選項，不強迫綁定任何返佣碼。</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-1">
+          <div class="font-extrabold text-cyan-300">🧾 合作連結清單與月報公開</div>
+          <p>凡屬推薦／返佣連結，均於連結旁明確標註 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-200">[推薦連結]</code>；開始產生實際返佣收入後，將於本頁按月更新區間摘要。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Live Affiliate & Monthly Ledger -->
+    <section class="space-y-3">
+      <h2 class="text-lg sm:text-xl font-black text-white">三、目前有效合作連結與收入狀態清單</h2>
+      <div class="card rounded-2xl overflow-x-auto">
+        <table class="w-full text-left text-xs min-w-[560px]">
+          <thead class="bg-slate-900/90 text-slate-400 border-b border-slate-800">
+            <tr>
+              <th class="p-3.5">平台 / 項目</th>
+              <th class="p-3.5">合作類型</th>
+              <th class="p-3.5">是否涉及用戶虧損分成</th>
+              <th class="p-3.5">狀態</th>
+              <th class="p-3.5">用戶可獲折扣 / 備註</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/80 text-slate-300">
+            <tr>
+              <td class="p-3.5 font-bold text-white">Hyperliquid 公開 API（audit.html）</td>
+              <td class="p-3.5">無合作關係（純讀取公開資料）</td>
+              <td class="p-3.5 text-emerald-300 font-bold">否（$0 分潤）</td>
+              <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">使用中</span></td>
+              <td class="p-3.5">目前網站無內嵌任何返佣碼</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-white">交易所推薦連結</td>
+              <td class="p-3.5">尚未掛載</td>
+              <td class="p-3.5 text-emerald-300 font-bold">承諾絕不接吃客損</td>
+              <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">0 個</span></td>
+              <td class="p-3.5">未來上線前會在此表列出平台名稱、分潤結構與折扣比例</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-white">付費業配／贊助</td>
+              <td class="p-3.5">尚未接案</td>
+              <td class="p-3.5 text-emerald-300 font-bold">—</td>
+              <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">0 筆</span></td>
+              <td class="p-3.5">不接未受監管平台、高息資金盤、土狗幣宣傳</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-[11px] text-slate-500 mono">* 截至 2026-12-28：實際返佣收入 $0、業配收入 $0、Pro 訂閱收入 $0。所有數字將於每月初更新。</p>
+    </section>
+
+    <!-- 4. Editorial & Legal Boundaries -->
+    <section class="grid md:grid-cols-2 gap-4">
+      <div class="card rounded-2xl p-5 space-y-2.5">
+        <h3 class="text-sm font-black text-white">四、查證與打假編輯原則</h3>
+        <ul class="text-xs text-slate-300 space-y-1.5 leading-relaxed">
+          <li>• <strong class="text-white">區分「事實」與「估算」：</strong>公開鏈上帳單與原始截圖會附來源與日期；涉及他人未公開收入一律標註「業界估算」並列出計算公式。</li>
+          <li>• <strong class="text-white">不把單一留言當鐵證：</strong>觀眾留言或匿名投稿未經鏈上／官方交叉核實前，一律標註「自述／未查證」。</li>
+          <li>• <strong class="text-white">評論克制、接受更正：</strong>針對具體行為與公開數據提出疑問，不進行人身攻擊；若我們計算或引用錯誤，會在置頂留言、本頁與影片說明欄公開更正。</li>
+          <li>• <strong class="text-white">過濾投放雜訊：</strong>選題數據庫對按讚率 &lt;0.2% 或高觀看零留言之疑似投放影片會自動標記降權，不作為自然爆款證據。</li>
+        </ul>
+      </div>
+
+      <div class="card rounded-2xl p-5 space-y-2.5">
+        <h3 class="text-sm font-black text-white">五、法律紅線與免責聲明（NFA）</h3>
+        <ul class="text-xs text-slate-300 space-y-1.5 leading-relaxed">
+          <li>• <strong class="text-white">非投資建議、非投顧業務：</strong>本站與頻道不提供股票、ETF、期貨或加密貨幣之個別買賣建議、目標價或喊單服務，不收費提供投資顧問意見，亦不代客操作資金。</li>
+          <li>• <strong class="text-white">工具僅呈現公開數據：</strong>體檢站指標是根據區塊鏈公開 API 計算的風險提示，不保證任何錢包未來獲利，亦不代表任何評級為「買進／跟單推薦」。</li>
+          <li>• <strong class="text-white">高風險警示：</strong>加密貨幣與槓桿衍生品波動劇烈，可能導致全部本金損失，請務必自行研究並評估承受能力。</li>
+          <li>• <strong class="text-white">更正與下架窗口：</strong>如發現任何數據錯誤或權利疑慮，請透過頻道公開聯絡管道通知並附上佐證，我們會於查核後公開更新。</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-400">
+      <a href="./audit.html" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition">← 回到 3 秒體檢 MVP</a>
+      <a href="./index.html" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition">查看商業藍圖 →</a>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-6 text-center text-[11px] text-slate-500">
+    公開鏈上數據與實測研究站 · 非投資建議（NFA）· <a href="./index.html" class="hover:text-slate-300">商業藍圖</a> · <a href="./audit.html" class="text-emerald-400 hover:underline">3秒體檢 MVP</a> · <a href="./report.html" class="hover:text-slate-300">數據戰情室</a> · <a href="./topics100.html" class="hover:text-slate-300">Top 100 題庫</a> · <a href="./disclosure.html" class="text-amber-300 hover:underline">利益揭露</a>
+  </footer>
+</body>
+</html>
