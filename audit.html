@@ -25,42 +25,52 @@
           REAL
         </div>
         <div>
-          <div class="font-extrabold text-sm sm:text-base tracking-tight text-white leading-tight">3 秒紅綠燈鏈上體檢站</div>
-          <div class="text-[11px] text-slate-400">直連 Hyperliquid 主網公開 API · 100% 即時鏈上查帳</div>
+          <div class="font-extrabold text-sm sm:text-base tracking-tight text-white leading-tight" data-i18n="hdr_title">3 秒紅綠燈鏈上體檢站</div>
+          <div class="text-[11px] text-slate-400" data-i18n="hdr_sub">直連 Hyperliquid 主網公開 API · 單一錢包即時查帳</div>
         </div>
       </a>
-      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-        <a href="./copy.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 transition">🔥 策略驗屍榜 &amp; 自動跟單</a>
-        <a href="./audit.html" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold shadow-md shadow-emerald-500/20">🚦 3秒鏈上體檢</a>
-        <a href="./disclosure.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/35 transition">⚖️ 利益揭露</a>
-      </nav>
+      <div class="flex flex-wrap items-center gap-2">
+        <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+          <a href="./copy.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 transition" data-i18n="nav_copy">🔥 策略驗屍榜 &amp; 自動跟單</a>
+          <a href="./copy.html#fee-calculator" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40 transition" data-i18n="nav_calc">🩸 大戶退佣計算機</a>
+          <a href="./audit.html" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold shadow-md shadow-emerald-500/20" data-i18n="nav_audit">🚦 3秒鏈上體檢</a>
+          <a href="./disclosure.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/35 transition" data-i18n="nav_disc">⚖️ 利益揭露</a>
+        </nav>
+        <div class="inline-flex items-center p-0.5 rounded-xl bg-slate-900 border border-slate-700" role="group" aria-label="Language switch">
+          <button type="button" data-lang-btn="zh" class="px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-[11px] transition">繁中</button>
+          <button type="button" data-lang-btn="en" class="px-2 py-1 rounded-lg text-slate-400 hover:text-white font-bold text-[11px] transition">EN</button>
+        </div>
+      </div>
     </div>
   </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-2xl bg-emerald-500 text-slate-950 text-xs font-black shadow-2xl shadow-emerald-500/30"></div>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
     <!-- Hero Scanner Box -->
     <section class="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-[#0c1424] to-emerald-950/40 border border-slate-800 shadow-2xl space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="space-y-2 max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold" data-i18n="hero_badge">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             LIVE MVP · 直連 Hyperliquid 主網真實數據（無須登入、零後端延遲）
           </div>
-          <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white">
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white" data-i18n="hero_h1">
             貼上任何 Hyperliquid 錢包，<span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">3 秒看穿真假大神</span>
           </h1>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            一鍵自動揪出帶單 KOL 最常隱藏的 4 大地雷：<strong class="text-white">隱藏未實現浮虧、高倍槓桿賭命、高頻秒平倉（散戶跟不到）、以及手續費吃光利潤</strong>。
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="hero_p">
+            一鍵自動揪出帶單 KOL 最常隱藏的 4 大地雷：<strong class="text-white">隱藏未實現浮虧、高倍槓桿賭命、高頻秒平倉（散戶跟不到）、以及手續費吃光利潤</strong>；查出綠燈巨鯨可原地選擇鏈上免 KYC 跟單或 Bitget 私域守關池。
           </p>
         </div>
 
         <!-- Free Quota Pill -->
         <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-slate-950/90 border border-slate-800 text-xs self-start lg:self-end">
           <div>
-            <div class="text-slate-400 text-[11px]">今日免費查帳額度</div>
-            <div class="font-extrabold text-white mono"><span id="quota-left" class="text-emerald-400">5</span> / 5 次</div>
+            <div class="text-slate-400 text-[11px]" data-i18n="quota_lbl">今日免費查帳額度</div>
+            <div class="font-extrabold text-white mono"><span id="quota-left" class="text-emerald-400">5</span> / 5</div>
           </div>
-          <button id="btn-reset-quota" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-[11px] text-emerald-300 font-bold transition">
+          <button id="btn-reset-quota" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-[11px] text-emerald-300 font-bold transition" data-i18n="quota_btn">
             ⚡ 進群無限查＋跟單
           </button>
         </div>
@@ -71,12 +81,14 @@
         <input
           id="addr-input"
           type="text"
+          data-i18n-ph="addr_ph"
           placeholder="貼上 0x 開頭的 42 位 Hyperliquid 錢包地址（或直接點下方真實巨鯨一鍵實測）"
           class="flex-1 px-4 py-3.5 rounded-2xl bg-slate-950/95 border border-slate-700 focus:border-emerald-400 focus:outline-none text-sm font-mono text-white placeholder:text-slate-500"
         />
         <button
           id="btn-scan"
           class="px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition shadow-lg shadow-emerald-500/20 whitespace-nowrap"
+          data-i18n="btn_scan"
         >
           🚦 3 秒即時體檢
         </button>
@@ -84,7 +96,7 @@
 
       <!-- Live Real Hyperliquid Presets -->
       <div class="space-y-2">
-        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">⚡ 一鍵實測真實 Hyperliquid 排行榜巨鯨（點擊立即抓取此刻鏈上持倉）</div>
+        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider" data-i18n="preset_hdr">⚡ 一鍵實測真實 Hyperliquid 排行榜巨鯨（點擊立即抓取此刻鏈上持倉）</div>
         <div id="preset-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
       </div>
     </section>
@@ -95,7 +107,7 @@
     <!-- Loading Skeleton -->
     <section id="loading-box" class="hidden glow-card rounded-3xl p-8 text-center space-y-3">
       <div class="inline-block w-9 h-9 border-4 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin"></div>
-      <div class="text-sm font-bold text-white">正在直連 Hyperliquid 主網抓取即時倉位、近 2,000 筆成交與 30 天損益曲線…</div>
+      <div class="text-sm font-bold text-white" data-i18n="loading_txt">正在直連 Hyperliquid 主網抓取即時倉位、近 2,000 筆成交與 30 天損益曲線…</div>
       <div id="loading-addr" class="text-xs font-mono text-slate-400"></div>
     </section>
 
@@ -114,12 +126,12 @@
               <div id="trader-label" class="text-xl font-black text-white"></div>
               <div class="flex items-center gap-2 mt-1">
                 <code id="trader-addr" class="text-xs text-slate-400 break-all"></code>
-                <a id="hl-link" href="#" target="_blank" rel="noopener" class="text-[11px] text-cyan-400 hover:underline whitespace-nowrap">官方帳本 ↗</a>
+                <a id="hl-link" href="#" target="_blank" rel="noopener" class="text-[11px] text-cyan-400 hover:underline whitespace-nowrap" data-i18n="hl_explorer">官方帳本 ↗</a>
               </div>
             </div>
             <div class="flex items-baseline gap-3 pt-1">
               <div id="score-num" class="text-5xl font-black mono"></div>
-              <div class="text-xs text-slate-400">/ 100 分<br/>散戶可跟單安全指紋</div>
+              <div class="text-xs text-slate-400" data-i18n="score_sub">/ 100 分<br/>散戶可跟單安全指紋</div>
             </div>
           </div>
           <div id="verdict-bullets" class="space-y-1.5 text-xs leading-relaxed border-t border-slate-800/80 pt-3"></div>
@@ -129,22 +141,22 @@
         <div class="lg:col-span-7 space-y-4">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="glow-card rounded-2xl p-4">
-              <div class="text-[11px] text-slate-400">合約帳戶淨值</div>
+              <div class="text-[11px] text-slate-400" data-i18n="kpi1_t">合約帳戶淨值</div>
               <div id="kpi-equity" class="text-lg sm:text-xl font-black text-white mono mt-1">-</div>
               <div id="kpi-margin" class="text-[11px] text-slate-500 mt-0.5">-</div>
             </div>
             <div class="glow-card rounded-2xl p-4">
-              <div class="text-[11px] text-slate-400">未實現浮盈虧 (扛單)</div>
+              <div class="text-[11px] text-slate-400" data-i18n="kpi2_t">未實現浮盈虧 (扛單)</div>
               <div id="kpi-upnl" class="text-lg sm:text-xl font-black mono mt-1">-</div>
               <div id="kpi-upnl-pct" class="text-[11px] text-slate-500 mt-0.5">-</div>
             </div>
             <div class="glow-card rounded-2xl p-4">
-              <div class="text-[11px] text-slate-400">實際有效槓桿</div>
+              <div class="text-[11px] text-slate-400" data-i18n="kpi3_t">實際有效槓桿</div>
               <div id="kpi-lev" class="text-lg sm:text-xl font-black mono mt-1">-</div>
               <div id="kpi-pos-cnt" class="text-[11px] text-slate-500 mt-0.5">-</div>
             </div>
             <div class="glow-card rounded-2xl p-4">
-              <div class="text-[11px] text-slate-400">30 天累計損益</div>
+              <div class="text-[11px] text-slate-400" data-i18n="kpi4_t">30 天累計損益</div>
               <div id="kpi-30d" class="text-lg sm:text-xl font-black mono mt-1">-</div>
               <div id="kpi-wr" class="text-[11px] text-slate-500 mt-0.5">-</div>
             </div>
@@ -154,8 +166,8 @@
           <div class="glow-card rounded-2xl p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-sm font-extrabold text-white">📈 30 天真實鏈上累積損益曲線（Hyperliquid Portfolio API）</h2>
-                <p class="text-[11px] text-slate-400">每一個點都來自 Hyperliquid 官方鏈上歷史快照，無法 P 圖造假</p>
+                <h2 class="text-sm font-extrabold text-white" data-i18n="curve_h2">📈 30 天真實鏈上累積損益曲線（Hyperliquid Portfolio API）</h2>
+                <p class="text-[11px] text-slate-400" data-i18n="curve_sub">每一個點都來自 Hyperliquid 官方鏈上歷史快照，無法 P 圖造假</p>
               </div>
               <div id="curve-meta" class="text-xs font-mono text-slate-300"></div>
             </div>
@@ -164,6 +176,9 @@
         </div>
       </div>
 
+      <!-- NEW: DUAL-TRACK IN-PLACE MONETIZATION (ON-CHAIN NO-KYC vs BITGET 20% REBATE + GUARD POOL) -->
+      <div id="dual-monetization-box" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+
       <!-- 4-Dimension Anti-Scam Audit Bars -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="audit-checks"></div>
 
@@ -171,8 +186,8 @@
       <div class="glow-card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-extrabold text-white">🔍 此刻真實鏈上持倉明細（即時抓倉）</h2>
-            <p class="text-xs text-slate-400">揪出表面勝率高、實際手上偷扛大額浮虧的假大神</p>
+            <h2 class="text-base font-extrabold text-white" data-i18n="pos_h2">🔍 此刻真實鏈上持倉明細（即時抓倉）</h2>
+            <p class="text-xs text-slate-400" data-i18n="pos_sub">揪出表面勝率高、實際手上偷扛大額浮虧的假大神</p>
           </div>
           <span id="pos-summary" class="text-xs font-mono text-slate-300"></span>
         </div>
@@ -180,37 +195,16 @@
           <table class="w-full text-left text-xs">
             <thead class="text-slate-400 border-b border-slate-800">
               <tr>
-                <th class="py-2.5 pr-3">幣種</th>
-                <th class="py-2.5 pr-3">方向 / 槓桿</th>
-                <th class="py-2.5 pr-3">倉位名目價值</th>
-                <th class="py-2.5 pr-3">開倉均價</th>
-                <th class="py-2.5 pr-3">清算強平價</th>
-                <th class="py-2.5 text-right">未實現浮盈虧</th>
+                <th class="py-2.5 pr-3" data-i18n="pth_coin">幣種</th>
+                <th class="py-2.5 pr-3" data-i18n="pth_side">方向 / 槓桿</th>
+                <th class="py-2.5 pr-3" data-i18n="pth_val">倉位名目價值</th>
+                <th class="py-2.5 pr-3" data-i18n="pth_entry">開倉均價</th>
+                <th class="py-2.5 pr-3" data-i18n="pth_liq">清算強平價</th>
+                <th class="py-2.5 text-right" data-i18n="pth_upnl">未實現浮盈虧</th>
               </tr>
             </thead>
             <tbody id="pos-tbody" class="divide-y divide-slate-800/70 mono"></tbody>
           </table>
-        </div>
-      </div>
-
-      <!-- Real To-C Bitget Copy Trading Conversion Strip -->
-      <div class="rounded-3xl p-6 bg-gradient-to-r from-emerald-950/60 via-slate-900 to-violet-950/50 border border-emerald-500/30 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
-        <div class="space-y-1.5">
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">
-            ⚡ 頻道主 $1,000 真錢同池 · Bitget 官方私域 Copy Trading
-          </span>
-          <h3 class="text-lg font-black text-white">查完發現市面上大多是高頻刷單或扛單假大神？</h3>
-          <p class="text-xs text-slate-300">
-            填寫頻道專屬 Bitget 優惠碼享 <strong>永久手續費自動減免</strong>，進 Discord / Telegram 貼 UID 即可免費領取<strong>「驗屍倖存低頻策略」官方自動跟單口令 ＋ 無限查帳額度</strong>。
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-2.5">
-          <button onclick="openProModal('tg')" class="px-4 py-2.5 rounded-xl bg-violet-500 hover:bg-violet-400 text-white font-bold text-xs transition shadow-lg shadow-violet-500/20">
-            🔔 進 DC / TG 領風控警報
-          </button>
-          <button onclick="openProModal('copy')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition shadow-lg shadow-emerald-500/20">
-            ⚡ 領手續費減免碼 ＋ 自動跟單
-          </button>
         </div>
       </div>
     </section>
@@ -219,13 +213,13 @@
     <section class="glow-card rounded-3xl p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">SEASON 01 · 真實歷史數據驗屍 vs 實盤同池追蹤</span>
-          <h2 class="text-xl font-black text-white mt-0.5">高頻 AI 機器人 vs 低頻驗屍倖存策略 vs 買 BTC 躺平</h2>
+          <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wider" data-i18n="s1_eyebrow">SEASON 01 · 真實歷史數據驗屍 vs 實盤同池追蹤</span>
+          <h2 class="text-xl font-black text-white mt-0.5" data-i18n="s1_h2">高頻 AI 機器人 vs 低頻驗屍倖存策略 vs 買 BTC 躺平</h2>
         </div>
-        <a href="./copy.html#autopsy-board" class="text-xs font-bold text-emerald-400 hover:underline">前往完整戰法驗屍榜與跟單中心 →</a>
+        <a href="./copy.html#autopsy-board" class="text-xs font-bold text-emerald-400 hover:underline" data-i18n="s1_link">前往完整戰法驗屍榜與大戶退佣計算機 →</a>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-        <div class="p-4 rounded-2xl bg-slate-950/90 border border-rose-500/30 space-y-2">
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-rose-500/30 space-y-2" data-i18n="s1_c1">
           <div class="flex justify-between items-center">
             <span class="font-bold text-rose-300">🤖 高頻 AI 交易機器人 (BeeBots)</span>
             <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">驗屍淘汰</span>
@@ -233,15 +227,15 @@
           <div class="text-2xl font-black text-rose-400 mono">-21.4% <span class="text-xs font-normal text-slate-400">(30d 實盤結算)</span></div>
           <p class="text-slate-400">$999 本金狂刷 $72,000 倉位（72.1x 週轉），被手續費＋API 費吃光，剩 $785.16。</p>
         </div>
-        <div class="p-4 rounded-2xl bg-slate-950/90 border border-emerald-500/30 space-y-2">
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-emerald-500/30 space-y-2" data-i18n="s1_c2">
           <div class="flex justify-between items-center">
             <span class="font-bold text-emerald-300">🛡️ 低頻趨勢突破 ＋ ATR 鎖利</span>
             <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Bitget 私域開放</span>
           </div>
           <div class="text-2xl font-black text-emerald-400 mono">$1,000 <span class="text-xs font-normal text-slate-400">同池陪跑中</span></div>
-          <p class="text-slate-400">槓桿 ≤2x–3x、單筆硬停損、零馬丁扛單，綁定減免碼進群驗 UID 一鍵自動跟跑。</p>
+          <p class="text-slate-400">槓桿 ≤2x–3x、單筆硬停損、零馬丁扛單，建議門檻 <span data-cfg="minCopyCapitalUsdt">1,000~2,000</span> USDT 驗 UID 自動跟跑。</p>
         </div>
-        <div class="p-4 rounded-2xl bg-slate-950/90 border border-cyan-500/30 space-y-2">
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-cyan-500/30 space-y-2" data-i18n="s1_c3">
           <div class="flex justify-between items-center">
             <span class="font-bold text-cyan-300">🪙 買比特幣躺平 / 隨機擲硬幣</span>
             <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">照妖鏡基準</span>
@@ -252,12 +246,12 @@
       </div>
     </section>
 
-    <p class="text-[11px] text-slate-500 text-center pb-4">
-      ⚠️ NFA 免責聲明：本站所有數據皆即時抓取自 Hyperliquid 公開主網 API，僅供鏈上公開帳本資訊檢視與教育研究用途，不構成任何投資建議、帶單邀約或獲利保證。詳見 <a href="./disclosure.html" class="text-amber-300 underline">利益揭露</a>。
+    <p class="text-[11px] text-slate-500 text-center pb-4" data-i18n="nfa_line">
+      ⚠️ NFA 免責聲明：本站所有數據皆即時抓取自 Hyperliquid 公開主網單一錢包 API，僅供鏈上公開帳本資訊檢視與教育研究用途，不構成任何投資建議、帶單邀約或獲利保證。標註 [推薦連結] 之出口含手續費分潤（絕無吃客損），詳見 <a href="./disclosure.html" class="text-amber-300 underline">利益揭露</a>。
     </p>
   </main>
 
-  <footer class="border-t border-slate-800/80 py-6 text-center text-[11px] text-slate-500">
+  <footer class="border-t border-slate-800/80 py-6 text-center text-[11px] text-slate-500" data-i18n="footer_html">
     公開歷史數據回測與鏈上查帳研究站 · 非投資建議（NFA）·
     <a href="./copy.html" class="hover:text-slate-300">策略驗屍榜 &amp; 自動跟單</a> ·
     <a href="./audit.html" class="text-emerald-400 hover:underline">3秒鏈上體檢</a> ·
@@ -268,7 +262,7 @@
   <div id="pro-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-md w-full rounded-3xl bg-slate-900 border border-slate-700 p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
-        <span id="modal-tag" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Bitget 官方私域跟單 × 群友專屬福利</span>
+        <span id="modal-tag" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold" data-i18n="m_tag">Bitget 20% 退佣 × 官方私域守關池</span>
         <button onclick="closeProModal()" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
       </div>
       <h3 id="modal-title" class="text-xl font-black text-white"></h3>
@@ -277,12 +271,12 @@
       <!-- Invite Code Copy Box -->
       <div class="p-3.5 rounded-2xl bg-slate-950 border border-emerald-500/35 space-y-2.5 text-xs">
         <div class="flex items-center justify-between">
-          <span class="text-slate-400">Bitget 專屬手續費減免碼 <span class="text-amber-200">[推薦連結]</span></span>
+          <span class="text-slate-400" data-i18n="m_code_lbl">Bitget 專屬手續費減免碼 <span class="text-amber-200">[推薦連結]</span></span>
           <span id="modal-rebate" class="font-bold text-emerald-400">永久省 20% 手續費</span>
         </div>
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900 border border-slate-800">
           <code id="modal-code" class="text-base font-black text-white mono">ALPHA20</code>
-          <button onclick="copyModalInviteCode()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">
+          <button onclick="copyModalInviteCode()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition" data-i18n="m_btn_cp">
             複製優惠碼
           </button>
         </div>
@@ -290,73 +284,176 @@
       </div>
 
       <div class="grid grid-cols-1 gap-2 text-xs">
-        <button onclick="goModalBitget()" class="w-full px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition shadow-lg shadow-emerald-500/20">
-          🚀 Step 1：前往 Bitget 填碼註冊（領手續費減免）
+        <button onclick="goModalBitget()" class="w-full px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition shadow-lg shadow-emerald-500/20" data-i18n="m_btn_bg">
+          🚀 Step 1：前往 Bitget 填碼註冊（領永久 20% 退佣）[推薦連結]
         </button>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="goModalCommunity('discord')" class="px-3 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold transition">
+          <button onclick="goModalCommunity('discord')" class="px-3 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold transition" data-i18n="m_btn_dc">
             🟣 進 Discord 領跟單口令
           </button>
-          <button onclick="goModalCommunity('telegram')" class="px-3 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black transition">
+          <button onclick="goModalCommunity('telegram')" class="px-3 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black transition" data-i18n="m_btn_tg">
             🔵 進 Telegram 戰情群
           </button>
         </div>
       </div>
 
       <div class="flex items-center justify-between pt-1 border-t border-slate-800">
-        <button onclick="unlockFreeBonusChecks()" class="text-[11px] text-cyan-300 hover:underline font-semibold">
+        <button onclick="unlockFreeBonusChecks()" class="text-[11px] text-cyan-300 hover:underline font-semibold" data-i18n="m_bonus">
           先領今日額外 +5 次免費查帳額度
         </button>
-        <a href="./copy.html#unlock-steps" class="text-xs font-black text-emerald-400 hover:underline">看完整 3 步跟單教學 →</a>
+        <a href="./copy.html#unlock-steps" class="text-xs font-black text-emerald-400 hover:underline" data-i18n="m_guide">看完整 3 步跟單教學 →</a>
       </div>
     </div>
   </div>
 
   <script>
+    // Strict Redline: Single-wallet POST to official Hyperliquid info endpoint ONLY (NEVER fetch 40MB leaderboard)
     const HL_API = "https://api.hyperliquid.xyz/info";
     const QUOTA_KEY = "alpha_audit_quota_v2";
     const DAILY_LIMIT = 5;
     const CFG = window.FUNNEL_CONFIG || {};
+    const I18N = window.FUNNEL_I18N;
+    const t = (zh, en) => (I18N && I18N.getLang() === "en" ? en : zh);
 
-    // Real verified Hyperliquid mainnet leaderboard addresses (live-queried on click)
+    const AUDIT_EN = {
+      __title: "3-Sec On-Chain Whale Traffic-Light Auditor | On-Chain Autopsy Lab",
+      hdr_title: "3-Sec On-Chain Whale Auditor",
+      hdr_sub: "Direct Hyperliquid Mainnet Single-Wallet API · Real-Time Position & Fee Check",
+      nav_copy: "🔥 Strategy Autopsy & Copy Pool",
+      nav_calc: "🩸 Whale Fee Calculator",
+      nav_audit: "🚦 3-Sec Whale Audit",
+      nav_disc: "⚖️ Disclosure",
+      hero_badge: '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> LIVE MVP · Direct Hyperliquid Mainnet Data (No Login · Zero Backend Delay)',
+      hero_h1: 'Paste Any Hyperliquid Wallet—<span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Expose Fake Gurus in 3 Seconds</span>',
+      hero_p: 'Instantly detect the 4 hidden traps copy-traders miss: <strong class="text-white">hidden unrealized bag-holding, reckless effective leverage, uncopyable HFT scalping, and fee bleed</strong>. Found a Green-Light whale? Copy on-chain No-KYC or join our Bitget Guard Pool right in place.',
+      quota_lbl: "Free Daily Audits",
+      quota_btn: "⚡ Unlimited + Copy Pool",
+      addr_ph: "Paste a 42-char 0x Hyperliquid wallet address (or click a real whale preset below)",
+      btn_scan: "🚦 Run 3-Sec Audit",
+      preset_hdr: "⚡ 1-Click Live Hyperliquid Whale Presets (Fetches Real-Time Mainnet Positions Now)",
+      loading_txt: "Querying Hyperliquid Mainnet for live open positions, recent 2,000 fills & 30-day PnL curve…",
+      hl_explorer: "Explorer ↗",
+      score_sub: "/ 100<br/>Copy-Safety Score",
+      kpi1_t: "Perp Account Equity",
+      kpi2_t: "Unrealized PnL (Bag Risk)",
+      kpi3_t: "Effective Leverage",
+      kpi4_t: "30-Day Net PnL",
+      curve_h2: "📈 30-Day Verified On-Chain Cumulative PnL (Hyperliquid Portfolio API)",
+      curve_sub: "Every data point comes straight from Hyperliquid mainnet snapshots—impossible to Photoshop",
+      pos_h2: "🔍 Live On-Chain Open Positions (Real-Time Snapshot)",
+      pos_sub: "Exposes gurus boasting 90% closed win rates while secretly holding massive underwater bags",
+      pth_coin: "Asset",
+      pth_side: "Side / Lev",
+      pth_val: "Position Notional",
+      pth_entry: "Avg Entry",
+      pth_liq: "Liquidation Px",
+      pth_upnl: "Unrealized PnL",
+      s1_eyebrow: "SEASON 01 · FEE-ADJUSTED AUTOPSY vs LIVE SKIN-IN-THE-GAME",
+      s1_h2: "High-Freq AI Bot vs Autopsy-Verified Guard Pool vs BTC Buy & Hold",
+      s1_link: "Go to Full Strategy Autopsy & Whale Fee Calculator →",
+      s1_c1: `
+        <div class="flex justify-between items-center"><span class="font-bold text-rose-300">🤖 High-Freq AI Bot (BeeBots)</span><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">Eliminated</span></div>
+        <div class="text-2xl font-black text-rose-400 mono">-21.4% <span class="text-xs font-normal text-slate-400">(30D Live Result)</span></div>
+        <p class="text-slate-400">Churned $72,000 volume on $999 (72.1x turnover); drained to $785.16 by fees &amp; API costs.</p>
+      `,
+      s1_c2: `
+        <div class="flex justify-between items-center"><span class="font-bold text-emerald-300">🛡️ Low-Freq Trend + ATR Ratchet</span><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Bitget Pool Open</span></div>
+        <div class="text-2xl font-black text-emerald-400 mono">$1,000 <span class="text-xs font-normal text-slate-400">Creator Co-Invested</span></div>
+        <p class="text-slate-400">≤2x–3x lev, hard stops, zero Martingale. Suggested <span data-cfg="minCopyCapitalUsdt">1,000~2,000</span> USDT capital via UID verification.</p>
+      `,
+      s1_c3: `
+        <div class="flex justify-between items-center"><span class="font-bold text-cyan-300">🪙 BTC Buy &amp; Hold / Coin Flip</span><span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">Baseline</span></div>
+        <div class="text-2xl font-black text-cyan-400 mono">-4.69% <span class="text-xs font-normal text-slate-400">(Same 30D Window)</span></div>
+        <p class="text-slate-400">10,000 fee-adjusted random coin-flip bots averaged -2.82% (31.9% profitable)—beating high-freq AI!</p>
+      `,
+      nfa_line: '⚠️ NFA Disclaimer: All metrics are queried live from Hyperliquid public single-wallet APIs for educational &amp; transparency research only—not investment advice or profit guarantees. Buttons labeled [Referral] carry trading-fee commissions (zero B-Book loss sharing); see <a href="./disclosure.html" class="text-amber-300 underline">Full Disclosure</a>.',
+      footer_html: 'Public Strategy Backtest &amp; On-Chain Audit Lab · Not Financial Advice (NFA) · <a href="./copy.html" class="hover:text-slate-300">Strategy Autopsy &amp; Copy Pool</a> · <a href="./audit.html" class="text-emerald-400 hover:underline">3-Sec Whale Audit</a> · <a href="./disclosure.html" class="text-amber-300 hover:underline">Disclosure</a>',
+      m_tag: "Bitget 20% Rebate × Official Guard Pool",
+      m_code_lbl: 'Bitget Exclusive Rebate Code <span class="text-amber-200">[Referral]</span>',
+      m_btn_cp: "Copy Code",
+      m_btn_bg: "🚀 Step 1: Sign Up on Bitget (Lock 20% Fee Rebate) [Referral]",
+      m_btn_dc: "🟣 Join Discord for Passcode",
+      m_btn_tg: "🔵 Join Telegram Alerts",
+      m_bonus: "Claim +5 Free Bonus Wallet Audits Today",
+      m_guide: "View Full 3-Step Copy Guide →"
+    };
+
     const PRESETS = [
       {
         name: "beatmaker1",
-        tag: "🟢 低槓桿穩健大戶",
-        hint: "超高淨值、極低槓桿、幾乎無浮虧扛單",
+        tagZh: "🟢 低槓桿穩健大戶",
+        tagEn: "🟢 Low-Lev Steady Whale",
+        hintZh: "超高淨值、極低槓桿、幾乎無浮虧扛單",
+        hintEn: "High equity, conservative leverage, minimal uPnL drag",
         addr: "0x7b7f72a28fe109fa703eeed7984f2a8a68fedee2"
       },
       {
         name: "Oven Knight",
-        tag: "🟢 穩健正收益聰明錢",
-        hint: "極低槓桿控管、勝率平穩",
+        tagZh: "🟢 穩健正收益聰明錢",
+        tagEn: "🟢 Disciplined Smart Money",
+        hintZh: "極低槓桿控管、勝率平穩",
+        hintEn: "Strict low leverage & steady realized curve",
         addr: "0x5c9b84105d63f0c8ed35fd62f66d9b8c6800ce01"
       },
       {
         name: "perpfumbler",
-        tag: "🟡 中高槓桿波段手",
-        hint: "獲利亮眼但需注意槓桿與波動",
+        tagZh: "🟡 中高槓桿波段手",
+        tagEn: "🟡 Mid-High Lev Swing",
+        hintZh: "獲利亮眼但需注意槓桿與波動",
+        hintEn: "Strong gains but watch leverage & volatility",
         addr: "0x523852be2db1a76a0e088ecbff32e849544054e5"
       },
       {
         name: "thank you JEFF",
-        tag: "🔴 高勝率假象案例",
-        hint: "勝率 >55% 但高倍槓桿導致 30 天大虧",
+        tagZh: "🔴 高勝率假象案例",
+        tagEn: "🔴 High Win-Rate Illusion",
+        hintZh: "勝率 >55% 但高倍槓桿導致 30 天大虧",
+        hintEn: ">55% WR yet deep 30D loss from oversized leverage",
         addr: "0x2d23b731e5f04996a2dfdbe434c7d922afdb5e00"
       },
       {
         name: "NMTD -Thank you Jeff",
-        tag: "🔴 13x 高槓桿＋巨額浮虧",
-        hint: "月收益高但扛著近百萬美金未實現浮虧",
+        tagZh: "🔴 13x 高槓桿＋巨額浮虧",
+        tagEn: "🔴 13x Lev + Heavy Bag Risk",
+        hintZh: "月收益高但扛著近百萬美金未實現浮虧",
+        hintEn: "High headline PnL while holding massive underwater uPnL",
         addr: "0xf517639a8872e756ac98d3c65507d2ebc25cc032"
       },
       {
         name: "Pierre Chartier",
-        tag: "🟡 140+ 倉位量化網格",
-        hint: "同時開上百倉位，散戶手動根本跟不到",
+        tagZh: "🟡 140+ 倉位量化網格",
+        tagEn: "🟡 140+ Pos Quant Grid",
+        hintZh: "同時開上百倉位，散戶手動根本跟不到",
+        hintEn: "100+ simultaneous positions—impossible to copy manually",
         addr: "0x3a17bde82706aaf297a0d721d5c31e4eb3c48b65"
       }
     ];
+
+    let lastRawAudit = null;
+    let activeModalMode = "copy";
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3800);
+    }
+
+    async function copyText(str, okMsg) {
+      try {
+        await navigator.clipboard.writeText(str);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      if (okMsg) showToast(okMsg);
+    }
 
     function fmtUsd(n, signed = false) {
       if (!isFinite(n)) return "$0";
@@ -405,7 +502,13 @@
       localStorage.setItem(QUOTA_KEY, JSON.stringify({ date: today, used: 0 }));
       updateQuotaUI();
       closeProModal();
-      showStatus("✅ 已為你補充今日 5 次免費鏈上查帳額度！若想跟跑低頻驗屍倖存策略，隨時點下方按鈕領取 Bitget 減免碼與跟單口令。", "info");
+      showStatus(
+        t(
+          "✅ 已為你補充今日 5 次免費鏈上查帳額度！查出綠燈巨鯨後，可直接使用下方「鏈上免 KYC 雙出口」或「Bitget 20% 退佣守關池」。",
+          "✅ Restored +5 free audits for today! Use the Dual On-Chain / Bitget Guard Pool buttons below on any Green-Light whale."
+        ),
+        "info"
+      );
     }
 
     function showStatus(msg, type = "error") {
@@ -428,11 +531,12 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error("Hyperliquid API 回應錯誤 (" + res.status + ")");
+      if (!res.ok) throw new Error(t("Hyperliquid API 回應錯誤 (" + res.status + ")", "Hyperliquid API Error (" + res.status + ")"));
       return res.json();
     }
 
     function analyzeTrader(addr, label, state, fills, portfolio) {
+      const isEn = I18N && I18N.getLang() === "en";
       const ms = state.marginSummary || {};
       const equity = parseFloat(ms.accountValue || "0");
       const totalNtl = parseFloat(ms.totalNtlPos || "0");
@@ -447,14 +551,13 @@
         const upnl = parseFloat(p.unrealizedPnl || "0");
         const liqPx = p.liquidationPx ? parseFloat(p.liquidationPx) : null;
         const levVal = p.leverage ? p.leverage.value : null;
-        const levType = p.leverage ? p.leverage.type : "";
-        return { coin: p.coin, szi, side: szi >= 0 ? "做多 LONG" : "做空 SHORT", entryPx, posVal, upnl, liqPx, levVal, levType };
+        const side = szi >= 0 ? (isEn ? "LONG" : "做多 LONG") : (isEn ? "SHORT" : "做空 SHORT");
+        return { coin: p.coin, szi, side, entryPx, posVal, upnl, liqPx, levVal };
       }).sort((a, b) => b.posVal - a.posVal);
 
       const totalUpnl = positions.reduce((acc, p) => acc + p.upnl, 0);
       const upnlPct = equity > 1 ? (totalUpnl / equity) * 100 : 0;
 
-      // Analyze recent fills
       const closedFills = (fills || []).filter((f) => parseFloat(f.closedPnl || "0") !== 0);
       let grossWin = 0, grossLoss = 0, winCount = 0;
       for (const f of closedFills) {
@@ -467,7 +570,6 @@
       const totalFees = (fills || []).reduce((acc, f) => acc + parseFloat(f.fee || "0"), 0);
       const feeDragRatio = grossWin > 0 ? (Math.max(0, totalFees) / grossWin) * 100 : 0;
 
-      // Trade frequency / rapid trade detection (median gap between distinct order timestamps)
       const times = [...new Set((fills || []).map((f) => f.time))].sort((a, b) => b - a);
       const gapsSec = [];
       let rapidCount = 0;
@@ -476,107 +578,168 @@
         gapsSec.push(g);
         if (g < 60) rapidCount++;
       }
-      gapsSec.sort((a, b) => a - b);
-      const medianGapSec = gapsSec.length ? gapsSec[Math.floor(gapsSec.length / 2)] : null;
       const rapidRatio = gapsSec.length ? (rapidCount / gapsSec.length) * 100 : 0;
 
-      // Extract 30d PnL history from portfolio
       const pfMap = {};
       if (Array.isArray(portfolio)) {
         for (const [k, v] of portfolio) pfMap[k] = v;
       }
       const monthPf = pfMap.perpMonth || pfMap.month || pfMap.allTime || {};
-      const pnlHist = (monthPf.pnlHistory || []).map(([t, v]) => [t, parseFloat(v)]);
+      const pnlHist = (monthPf.pnlHistory || []).map(([ts, v]) => [ts, parseFloat(v)]);
       const monthPnl = pnlHist.length ? pnlHist[pnlHist.length - 1][1] : netRealized;
 
-      // Compute 4 anti-scam risk checks & 0-100 score
       let score = 92;
       const bullets = [];
 
-      // Check 1: Hidden unrealized drawdown (扛單)
-      let c1 = { title: "1. 未實現浮虧（扛單偵測）", level: "green", value: fmtUsd(totalUpnl, true), desc: "目前未見惡性深套扛單，帳面與真實淨值一致。" };
+      // Check 1: Hidden unrealized drawdown
+      let c1 = {
+        title: isEn ? "1. Unrealized Drawdown (Bag Risk)" : "1. 未實現浮虧（扛單偵測）",
+        level: "green",
+        value: fmtUsd(totalUpnl, true),
+        desc: isEn ? "No severe underwater bag-holding detected; equity matches realized health." : "目前未見惡性深套扛單，帳面與真實淨值一致。"
+      };
       if (upnlPct <= -15 || totalUpnl <= -250000) {
         score -= 32;
-        c1 = { title: "1. 未實現浮虧（扛單偵測）", level: "red", value: `${fmtUsd(totalUpnl, true)} (${upnlPct.toFixed(1)}%)`, desc: "🚨 嚴重警報：手上扛著巨額未實現虧損！散戶看已實現勝率進場極易替他接盤。" };
-        bullets.push(`🔴 <strong>重大浮虧警報：</strong>目前倉位未實現損益為 ${fmtUsd(totalUpnl, true)}（佔淨值 ${upnlPct.toFixed(1)}%），典型扛單風險。`);
+        c1 = {
+          title: c1.title,
+          level: "red",
+          value: `${fmtUsd(totalUpnl, true)} (${upnlPct.toFixed(1)}%)`,
+          desc: isEn ? "🚨 Severe Bag-Holding: Sitting on massive unrealized losses! Copy-followers risk becoming exit liquidity." : "🚨 嚴重警報：手上扛著巨額未實現虧損！散戶看已實現勝率進場極易替他接盤。"
+        };
+        bullets.push(isEn
+          ? `🔴 <strong>Severe Bag-Holding Alert:</strong> Open uPnL is ${fmtUsd(totalUpnl, true)} (${upnlPct.toFixed(1)}% of equity).`
+          : `🔴 <strong>重大浮虧警報：</strong>目前倉位未實現損益為 ${fmtUsd(totalUpnl, true)}（佔淨值 ${upnlPct.toFixed(1)}%），典型扛單風險。`);
       } else if (upnlPct <= -4) {
         score -= 14;
-        c1 = { title: "1. 未實現浮虧（扛單偵測）", level: "yellow", value: `${fmtUsd(totalUpnl, true)} (${upnlPct.toFixed(1)}%)`, desc: "⚠️ 中度浮虧：手上仍有部分虧損單未止損，跟單前需設強制停損。" };
-        bullets.push(`🟡 <strong>留意浮虧倉位：</strong>目前浮虧 ${fmtUsd(totalUpnl, true)}（${upnlPct.toFixed(1)}%），建議確認是否設止損。`);
+        c1 = {
+          title: c1.title,
+          level: "yellow",
+          value: `${fmtUsd(totalUpnl, true)} (${upnlPct.toFixed(1)}%)`,
+          desc: isEn ? "⚠️ Moderate Floating Loss: Holding underwater positions; enforce strict copy stop-loss." : "⚠️ 中度浮虧：手上仍有部分虧損單未止損，跟單前需設強制停損。"
+        };
+        bullets.push(isEn
+          ? `🟡 <strong>Watch Floating Drawdown:</strong> Open uPnL at ${fmtUsd(totalUpnl, true)} (${upnlPct.toFixed(1)}%).`
+          : `🟡 <strong>留意浮虧倉位：</strong>目前浮虧 ${fmtUsd(totalUpnl, true)}（${upnlPct.toFixed(1)}%），建議確認是否設止損。`);
       } else {
-        bullets.push(`🟢 <strong>帳面透明無深套：</strong>未實現浮盈虧 ${fmtUsd(totalUpnl, true)}（佔淨值 ${upnlPct.toFixed(1)}%），無嚴重隱藏浮虧。`);
+        bullets.push(isEn
+          ? `🟢 <strong>Clean Book (No Hidden Bags):</strong> Open uPnL ${fmtUsd(totalUpnl, true)} (${upnlPct.toFixed(1)}% of equity).`
+          : `🟢 <strong>帳面透明無深套：</strong>未實現浮盈虧 ${fmtUsd(totalUpnl, true)}（佔淨值 ${upnlPct.toFixed(1)}%），無嚴重隱藏浮虧。`);
       }
 
       // Check 2: Effective Leverage
-      let c2 = { title: "2. 真實有效槓桿（爆倉風險）", level: "green", value: `${leverage.toFixed(2)}x`, desc: "槓桿控制保守（<3x），遇插針行情抗波動能力強。" };
+      let c2 = {
+        title: isEn ? "2. Effective Leverage (Liquidation)" : "2. 真實有效槓桿（爆倉風險）",
+        level: "green",
+        value: `${leverage.toFixed(2)}x`,
+        desc: isEn ? "Conservative effective leverage (<3x); resilient against sudden wick squeezes." : "槓桿控制保守（<3x），遇插針行情抗波動能力強。"
+      };
       if (leverage >= 7) {
         score -= 28;
-        c2 = { title: "2. 真實有效槓桿（爆倉風險）", level: "red", value: `${leverage.toFixed(2)}x`, desc: "🚨 極高槓桿賭命：整體倉位槓桿超過 7 倍，遇劇烈反彈隨時連環爆倉。" };
-        bullets.push(`🔴 <strong>高倍槓桿高危：</strong>真實有效槓桿高達 ${leverage.toFixed(2)}x，小資金散戶跟單極容易被插針掃出場。`);
+        c2 = {
+          title: c2.title,
+          level: "red",
+          value: `${leverage.toFixed(2)}x`,
+          desc: isEn ? "🚨 Extreme Leverage (>7x): High risk of cascading liquidation on macro wicks." : "🚨 極高槓桿賭命：整體倉位槓桿超過 7 倍，遇劇烈反彈隨時連環爆倉。"
+        };
+        bullets.push(isEn
+          ? `🔴 <strong>Dangerous Leverage:</strong> Effective leverage is ${leverage.toFixed(2)}x—retail followers easily get wicked out.`
+          : `🔴 <strong>高倍槓桿高危：</strong>真實有效槓桿高達 ${leverage.toFixed(2)}x，小資金散戶跟單極容易被插針掃出場。`);
       } else if (leverage >= 3) {
         score -= 12;
-        c2 = { title: "2. 真實有效槓桿（爆倉風險）", level: "yellow", value: `${leverage.toFixed(2)}x`, desc: "⚠️ 中高槓桿：屬積極型合約玩家，跟單建議降成 0.3x~0.5x 倉位。" };
-        bullets.push(`🟡 <strong>中高槓桿操作：</strong>目前有效槓桿 ${leverage.toFixed(2)}x，跟單時務必縮小倍數。`);
+        c2 = {
+          title: c2.title,
+          level: "yellow",
+          value: `${leverage.toFixed(2)}x`,
+          desc: isEn ? "⚠️ Mid-High Leverage: Size down to 0.3x–0.5x multiplier if tracking." : "⚠️ 中高槓桿：屬積極型合約玩家，跟單建議降成 0.3x~0.5x 倉位。"
+        };
+        bullets.push(isEn
+          ? `🟡 <strong>Mid-High Leverage:</strong> Currently at ${leverage.toFixed(2)}x; scale down copy sizing.`
+          : `🟡 <strong>中高槓桿操作：</strong>目前有效槓桿 ${leverage.toFixed(2)}x，跟單時務必縮小倍數。`);
       } else {
-        bullets.push(`🟢 <strong>低槓桿風控佳：</strong>有效槓桿僅 ${leverage.toFixed(2)}x，倉位管理相對穩健。`);
+        bullets.push(isEn
+          ? `🟢 <strong>Disciplined Low Leverage:</strong> Only ${leverage.toFixed(2)}x effective exposure.`
+          : `🟢 <strong>低槓桿風控佳：</strong>有效槓桿僅 ${leverage.toFixed(2)}x，倉位管理相對穩健。`);
       }
 
-      // Check 3: Copyability (HFT / Too many positions)
-      let c3 = { title: "3. 散戶可跟單度（節奏與倉數）", level: "green", value: `${positions.length} 倉 · 節奏適中`, desc: "開倉頻率與同時持倉數可控，散戶或跟單機器人較能同步跟上。" };
-      if (positions.length >= 25 || (rapidRatio >= 75 && fills.length >= 200)) {
+      // Check 3: Copyability
+      let c3 = {
+        title: isEn ? "3. Copyability (Cadence & Positions)" : "3. 散戶可跟單度（節奏與倉數）",
+        level: "green",
+        value: isEn ? `${positions.length} pos · Copyable` : `${positions.length} 倉 · 節奏適中`,
+        desc: isEn ? "Manageable open position count & cadence; suitable for copy bots or followers." : "開倉頻率與同時持倉數可控，散戶或跟單機器人較能同步跟上。"
+      };
+      if (positions.length >= 25 || (rapidRatio >= 75 && (fills || []).length >= 200)) {
         score -= 22;
         c3 = {
-          title: "3. 散戶可跟單度（節奏與倉數）",
+          title: c3.title,
           level: "red",
-          value: `${positions.length} 倉 · ${rapidRatio.toFixed(0)}% 高頻`,
-          desc: "🚨 散戶跟不到警告：疑似量化/網格/高頻機器人（倉位過多或秒級進出），手動或延遲跟單必吃滑點。"
+          value: isEn ? `${positions.length} pos · ${rapidRatio.toFixed(0)}% HFT` : `${positions.length} 倉 · ${rapidRatio.toFixed(0)}% 高頻`,
+          desc: isEn ? "🚨 Uncopyable HFT / Grid Bot: Sub-minute execution or 25+ positions causes severe copy slippage." : "🚨 散戶跟不到警告：疑似量化/網格/高頻機器人（倉位過多或秒級進出），延遲跟單必吃滑點。"
         };
-        bullets.push(`🔴 <strong>跟單滑點陷阱：</strong>同時持有 ${positions.length} 個倉位且 ${rapidRatio.toFixed(0)}% 交易間隔 <60 秒，屬機器人級高頻節奏，散戶難以複製。`);
+        bullets.push(isEn
+          ? `🔴 <strong>Slippage Trap:</strong> Holding ${positions.length} positions with ${rapidRatio.toFixed(0)}% sub-60s fills—uncopyable HFT pace.`
+          : `🔴 <strong>跟單滑點陷阱：</strong>同時持有 ${positions.length} 個倉位且 ${rapidRatio.toFixed(0)}% 交易間隔 <60 秒，散戶難以複製。`);
       } else if (positions.length >= 10 || rapidRatio >= 50) {
         score -= 10;
         c3 = {
-          title: "3. 散戶可跟單度（節奏與倉數）",
+          title: c3.title,
           level: "yellow",
-          value: `${positions.length} 倉 · ${rapidRatio.toFixed(0)}% 短線`,
-          desc: "⚠️ 短線頻繁交易：建議僅用自動化 API 限價跟單，不建議人工追單。"
+          value: isEn ? `${positions.length} pos · ${rapidRatio.toFixed(0)}% Fast` : `${positions.length} 倉 · ${rapidRatio.toFixed(0)}% 短線`,
+          desc: isEn ? "⚠️ Fast Intraday Pace: Use automated on-chain bot execution only, not manual chasing." : "⚠️ 短線頻繁交易：建議僅用自動化 Bot 跟單，不建議人工追單。"
         };
-        bullets.push(`🟡 <strong>交易節奏偏快：</strong>近期有 ${rapidRatio.toFixed(0)}% 訂單間隔小於 1 分鐘，需注意跟單滑點。`);
+        bullets.push(isEn
+          ? `🟡 <strong>Fast Cadence:</strong> ${rapidRatio.toFixed(0)}% of orders fire under 60 seconds; watch slippage.`
+          : `🟡 <strong>交易節奏偏快：</strong>近期有 ${rapidRatio.toFixed(0)}% 訂單間隔小於 1 分鐘，需注意跟單滑點。`);
       } else {
-        bullets.push(`🟢 <strong>節奏可追蹤：</strong>目前持倉 ${positions.length} 檔，非極端秒級刷單型，散戶較容易跟上。`);
+        bullets.push(isEn
+          ? `🟢 <strong>Trackable Pace:</strong> ${positions.length} open positions without extreme HFT churning.`
+          : `🟢 <strong>節奏可追蹤：</strong>目前持倉 ${positions.length} 檔，非極端秒級刷單型，散戶較容易跟上。`);
       }
 
       // Check 4: 30d Real Profitability & Fee Drag
       let c4 = {
-        title: "4. 30 天實盤表現 & 手續費侵蝕",
+        title: isEn ? "4. 30D Real PnL & Fee Drag" : "4. 30 天實盤表現 & 手續費侵蝕",
         level: "green",
-        value: `${fmtUsd(monthPnl, true)}`,
-        desc: `近 30 天真實正收益，手續費淨支出 ${fmtUsd(totalFees)}（若為負數代表 Maker 返佣收益）。`
+        value: fmtUsd(monthPnl, true),
+        desc: isEn
+          ? `Positive 30D net profit; recent net fees ${fmtUsd(totalFees)} (negative = Maker rebate earned).`
+          : `近 30 天真實正收益，手續費淨支出 ${fmtUsd(totalFees)}（若為負數代表 Maker 返佣收益）。`
       };
       if (monthPnl < 0) {
         score -= 26;
-        const trapNote = winRate && winRate >= 50 ? "（注意：雖勝率看似 >50%，但實質大虧，屬典型『贏小虧大』假高勝率！）" : "近 30 天實盤淨虧損。";
-        c4 = {
-          title: "4. 30 天實盤表現 & 手續費侵蝕",
-          level: "red",
-          value: `${fmtUsd(monthPnl, true)}`,
-          desc: `🚨 實盤虧損警示：${trapNote}`
-        };
-        bullets.push(`🔴 <strong>近 30 天實盤倒虧 ${fmtUsd(monthPnl, true)}：</strong>${trapNote}`);
+        const trapNote = winRate && winRate >= 50
+          ? (isEn ? "(Warning: >50% WR yet net negative—classic 'win tiny, lose huge' trap!)" : "（注意：雖勝率看似 >50%，但實質大虧，屬典型『贏小虧大』假高勝率！）")
+          : (isEn ? "Net losing over the past 30 days." : "近 30 天實盤淨虧損。");
+        c4 = { title: c4.title, level: "red", value: fmtUsd(monthPnl, true), desc: `🚨 ${trapNote}` };
+        bullets.push(isEn
+          ? `🔴 <strong>30D Net Loss ${fmtUsd(monthPnl, true)}:</strong> ${trapNote}`
+          : `🔴 <strong>近 30 天實盤倒虧 ${fmtUsd(monthPnl, true)}：</strong>${trapNote}`);
       } else if (feeDragRatio > 35) {
         score -= 10;
         c4 = {
-          title: "4. 30 天實盤表現 & 手續費侵蝕",
+          title: c4.title,
           level: "yellow",
-          value: `手續費佔比 ${feeDragRatio.toFixed(0)}%`,
-          desc: `⚠️ 高手續費侵蝕：近 2,000 筆交易產生 ${fmtUsd(totalFees)} 手續費，大幅吃掉獲利空間。`
+          value: isEn ? `Fees ${feeDragRatio.toFixed(0)}%` : `手續費佔比 ${feeDragRatio.toFixed(0)}%`,
+          desc: isEn ? `⚠️ Heavy Fee Drag: Paid ${fmtUsd(totalFees)} in recent fees, eroding net edge.` : `⚠️ 高手續費侵蝕：近 2,000 筆交易產生 ${fmtUsd(totalFees)} 手續費，吃掉獲利空間。`
         };
-        bullets.push(`🟡 <strong>手續費偏高：</strong>累計手續費 ${fmtUsd(totalFees)}，跟單人實際到手報酬會明顯縮水。`);
-      } else if (equity < 100 && fills.length === 0) {
+        bullets.push(isEn
+          ? `🟡 <strong>High Fee Burn:</strong> Paid ${fmtUsd(totalFees)} in fees across recent fills.`
+          : `🟡 <strong>手續費偏高：</strong>累計手續費 ${fmtUsd(totalFees)}，跟單人實際到手報酬會明顯縮水。`);
+      } else if (equity < 100 && (fills || []).length === 0) {
         score = 35;
-        c4 = { title: "4. 30 天實盤表現 & 手續費侵蝕", level: "yellow", value: "無活躍紀錄", desc: "該地址在 Hyperliquid 合約帳戶尚無足夠實盤數據。" };
-        bullets.push(`🟡 <strong>樣本不足：</strong>該錢包在 Hyperliquid 合約帳戶無明顯活躍倉位或成交紀錄。`);
+        c4 = {
+          title: c4.title,
+          level: "yellow",
+          value: isEn ? "Inactive" : "無活躍紀錄",
+          desc: isEn ? "Insufficient Hyperliquid perp trading history on this address." : "該地址在 Hyperliquid 合約帳戶尚無足夠實盤數據。"
+        };
+        bullets.push(isEn
+          ? `🟡 <strong>Insufficient Sample:</strong> No active Hyperliquid perp positions or recent fills.`
+          : `🟡 <strong>樣本不足：</strong>該錢包在 Hyperliquid 合約帳戶無明顯活躍倉位或成交紀錄。`);
       } else {
-        bullets.push(`🟢 <strong>30 天真實正收益：</strong>累計 ${fmtUsd(monthPnl, true)}，近筆平倉勝率 ${winRate !== null ? winRate.toFixed(1) + "%" : "N/A"}。`);
+        bullets.push(isEn
+          ? `🟢 <strong>Verified 30D Profit:</strong> ${fmtUsd(monthPnl, true)} net PnL, closed WR ${winRate !== null ? winRate.toFixed(1) + "%" : "N/A"}.`
+          : `🟢 <strong>30 天真實正收益：</strong>累計 ${fmtUsd(monthPnl, true)}，近筆平倉勝率 ${winRate !== null ? winRate.toFixed(1) + "%" : "N/A"}。`);
       }
 
       score = Math.max(5, Math.min(99, Math.round(score)));
@@ -595,7 +758,7 @@
     function renderSparkline(pnlHist) {
       const box = document.getElementById("svg-chart");
       if (!pnlHist || pnlHist.length < 2) {
-        box.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-slate-500">此地址暫無足夠 30 天損益歷史點位</div>`;
+        box.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-slate-500">${t("此地址暫無足夠 30 天損益歷史點位", "Insufficient 30-day PnL history points for this wallet")}</div>`;
         return;
       }
       const W = 680, H = 150, pad = 16;
@@ -628,13 +791,134 @@
           <path d="${area}" fill="url(#${fillId})"/>
           <polyline fill="none" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="${pts}"/>
           <circle cx="${x(pnlHist.length - 1).toFixed(1)}" cy="${y(last).toFixed(1)}" r="4.5" fill="${stroke}" stroke="#06090f" stroke-width="2"/>
-          <text x="${pad}" y="${pad - 3}" fill="#94a3b8" font-size="10">高點 ${fmtUsd(maxV, true)}</text>
-          <text x="${pad}" y="${H - 2}" fill="#94a3b8" font-size="10">低點 ${fmtUsd(minV, true)}</text>
+          <text x="${pad}" y="${pad - 3}" fill="#94a3b8" font-size="10">${t("高點", "High")} ${fmtUsd(maxV, true)}</text>
+          <text x="${pad}" y="${H - 2}" fill="#94a3b8" font-size="10">${t("低點", "Low")} ${fmtUsd(minV, true)}</text>
         </svg>
       `;
     }
 
+    // ---- Dual-Track In-Place Monetization Actions (On-Chain No-KYC + Bitget 20% Rebate) ----
+    function openHlDiscount(whaleAddr) {
+      const code = CFG.hlReferralCode || "ALPHA4";
+      copyText(
+        whaleAddr || code,
+        t(`✅ 已複製地址/折扣碼（${code}），正在開啟 Hyperliquid 免 KYC 4% 折扣連結…`, `✅ Copied (${code}), opening Hyperliquid No-KYC 4% fee discount link…`)
+      );
+      if (CFG.hlReferralUrl) {
+        window.open(CFG.hlReferralUrl, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function openOnchainCopyBot(whaleAddr) {
+      const cleanAddr = whaleAddr || (lastRawAudit && lastRawAudit.addr) || PRESETS[0].addr;
+      copyText(
+        cleanAddr,
+        t(`✅ 已自動複製巨鯨錢包 ${cleanAddr.slice(0, 8)}…，貼入鏈上跟單 Bot 即可原地追蹤！`, `✅ Copied whale wallet ${cleanAddr.slice(0, 8)}…! Paste into the On-Chain Copy Bot to follow.`)
+      );
+      const rawUrl = CFG.onchainCopyBotUrl || "https://t.me/HyperCopyBot?start=ref_alpha";
+      const finalUrl = rawUrl.includes("{addr}") ? rawUrl.replace("{addr}", encodeURIComponent(cleanAddr)) : rawUrl;
+      window.open(finalUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function renderDualMonetization(r) {
+      const box = document.getElementById("dual-monetization-box");
+      const isEn = I18N && I18N.getLang() === "en";
+      const isGreen = r.light === "green";
+      const hlDisc = CFG.hlUserDiscountPct || "4%";
+      const botName = CFG.onchainCopyBotName || "HyperCopy Bot";
+      const botTier = CFG.onchainBotRebateTierPct || "20%~35%";
+      const bgRebate = CFG.userFeeRebatePct || "20%";
+      const minCap = CFG.minCopyCapitalUsdt || "1,000~2,000";
+      const shortAddr = r.addr.slice(0, 8) + "..." + r.addr.slice(-6);
+      const langParam = I18N ? I18N.getLang() : "zh";
+
+      const onchainBadge = isGreen
+        ? (isEn ? "🟢 GREEN-LIGHT WHALE VERIFIED · NO-KYC WEB3 TRACK" : "🟢 綠燈巨鯨認證通過 · Web3 免 KYC 自託管直通")
+        : (isEn ? "⚠️ CAUTION ON THIS WALLET · ON-CHAIN SELF-CUSTODY TRACK" : "⚠️ 此地址具風險警示 · 鏈上免 KYC 自營省手續費通道");
+
+      const onchainTitle = isGreen
+        ? (isEn ? `🦊 On-Chain No-KYC: Copy ${r.label || shortAddr} or Save ${hlDisc} Fees` : `🦊 鏈上免 KYC 原地跟單此綠燈巨鯨 ／ 領 ${hlDisc} 手續費折扣`)
+        : (isEn ? `🦊 On-Chain No-KYC: Claim ${hlDisc} Hyperliquid Fee Discount` : `🦊 鏈上免 KYC 原地省手續費（或改選上方綠燈巨鯨跟單）`);
+
+      const onchainDesc = isGreen
+        ? (isEn
+            ? `Prefer self-custody without CEX KYC? Connect your Web3 wallet directly on Hyperliquid for a permanent <strong>${hlDisc} fee discount</strong>, or auto-copy <code class="text-cyan-300">${shortAddr}</code> via <strong>${botName}</strong> (set your own max stop-loss!).`
+            : `習慣鏈上自託管、不想做交易所 KYC？直接用錢包啟用 Hyperliquid <strong>${hlDisc} 官方手續費折扣</strong>，或一鍵複製此綠燈巨鯨 <code class="text-cyan-300">${shortAddr}</code> 貼入 <strong>${botName}</strong> 自動跟單！`)
+        : (isEn
+            ? `This wallet triggered leverage/drawdown warnings—we advise against blind copying. You can still lock a <strong>${hlDisc} Hyperliquid fee discount</strong> for your own trades, or audit a Green-Light whale preset above to copy via ${botName}.`
+            : `此錢包檢出浮虧扛單或高倍槓桿警示，不建議直接盲跟此地址！你仍可領取 Hyperliquid <strong>${hlDisc} 手續費折扣</strong>自營開單，或點上方「🟢 綠燈巨鯨」再用 ${botName} 追蹤。`);
+
+      const botBtnLabel = isGreen
+        ? (isEn ? `🤖 Copy Whale 0x & Launch ${botName} [Referral]` : `🤖 複製巨鯨地址 ＋ 啟動鏈上跟單 Bot [推薦連結]`)
+        : (isEn ? `🤖 Open ${botName} (Track Green Whales) [Referral]` : `🤖 開啟鏈上跟單 Bot（建議僅跟綠燈地址）[推薦連結]`);
+
+      box.innerHTML = `
+        <!-- Track A: On-Chain No-KYC Dual Exit (Hyperliquid 4% Referral + On-Chain Copy Bot 20%~35% Referral) -->
+        <div class="rounded-3xl p-6 bg-gradient-to-br from-cyan-950/50 via-slate-900 to-slate-950 border ${isGreen ? "border-emerald-400/55 shadow-lg shadow-emerald-500/10" : "border-cyan-500/35"} flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-[11px] font-black">${onchainBadge}</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-200 text-[10px] font-bold">${isEn ? "[Referral]" : "[推薦連結]"}</span>
+            </div>
+            <h3 class="text-lg font-black text-white leading-snug">${onchainTitle}</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">${onchainDesc}</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="openOnchainCopyBot('${r.addr}')" class="px-3.5 py-3 rounded-xl ${isGreen ? "bg-emerald-500 hover:bg-emerald-400 text-slate-950" : "bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-cyan-500/40"} font-black text-xs transition">
+                ${botBtnLabel}
+              </button>
+              <button type="button" onclick="openHlDiscount('${r.addr}')" class="px-3.5 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs transition">
+                ${isEn ? `🦊 Hyperliquid ${hlDisc} Fee Discount [Referral]` : `🦊 Hyperliquid 免 KYC ${hlDisc} 折扣 [推薦連結]`}
+              </button>
+            </div>
+            <div class="text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-1">
+              <span>${isEn ? `* Disclosed: Bot shares ${botTier} fee commission ($0 loss share · NFA)` : `* 透明揭露：鏈上 Bot 含 ${botTier} 手續費返佣（零吃客損 · 請嚴設止損 NFA）`}</span>
+              <button type="button" onclick="copyText('${r.addr}', '${isEn ? "✅ Copied 0x address!" : "✅ 已複製 0x 錢包地址！"}')" class="text-cyan-300 hover:underline font-mono">${isEn ? "Copy 0x" : "純複製 0x 地址"}</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track B: Bitget 20% Permanent Rebate + Official 100-Seat Private Guard Pool -->
+        <div class="rounded-3xl p-6 bg-gradient-to-br from-emerald-950/55 via-slate-900 to-violet-950/45 border border-emerald-500/45 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 text-[11px] font-black">
+                ${isEn ? "🛡️ $1,000 CREATOR CO-INVESTED · CEX OFFICIAL GUARD POOL" : "🛡️ 頻道主 $1,000 真錢同池 · 免管鏈上私鑰與 Gas"}
+              </span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-200 text-[10px] font-bold">${isEn ? "[Referral]" : "[推薦連結]"}</span>
+            </div>
+            <h3 class="text-lg font-black text-white leading-snug">
+              ${isEn ? `🏦 Bitget ${bgRebate} Fee Rebate + Official Private Guard Pool` : `🏦 Bitget ${bgRebate} 永久退佣 ＋ 官方私域低頻守關池`}
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              ${isEn
+                ? `Don't want whale style-drift risk or seed-phrase management? Lock a permanent <strong>${bgRebate} auto fee rebate</strong> on Bitget—follow our autopsy-verified low-leverage pool (suggested <strong>${minCap} USDT</strong>) or self-trade via API with 0% profit share.`
+                : `不想擔心野生巨鯨突然發瘋扛單，或不想管鏈上私鑰？直接綁碼享永久 <strong>${bgRebate} 手續費自動退佣</strong>：可進 100 席官方私域守關池（建議門檻 <strong>${minCap} USDT</strong>），老手/API 大戶亦可免跟單純拿退佣！`}
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="openProModal('copy')" class="px-3.5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition shadow-lg shadow-emerald-500/20">
+                ${isEn ? `🏦 Bitget ${bgRebate} Rebate + Guard Pool [Referral]` : `🏦 Bitget ${bgRebate} 退佣 ＋ 私域守關池 [推薦連結]`}
+              </button>
+              <a href="./copy.html?lang=${langParam}#fee-calculator" class="px-3.5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-400/40 text-amber-200 font-bold text-xs text-center transition">
+                ${isEn ? "🩸 Whale Fee Bleed Calculator →" : "🩸 算我一年省多少手續費（大戶計算機）"}
+              </a>
+            </div>
+            <div class="text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-1">
+              <span>${isEn ? "* Funds stay in your own Bitget account · $0 fee on losing periods" : "* 資金留自己帳戶 · 虧損 $0 帶單分潤 · 老手免跟單 0 抽成"}</span>
+              <button type="button" onclick="openProModal('tg')" class="text-emerald-300 hover:underline font-semibold">${isEn ? "Join DC/TG Alerts" : "進 DC/TG 領警報"}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderResult(r) {
+      const isEn = I18N && I18N.getLang() === "en";
       const vCard = document.getElementById("verdict-card");
       const vBadge = document.getElementById("verdict-badge");
       const scoreNum = document.getElementById("score-num");
@@ -643,49 +927,58 @@
       if (r.light === "green") {
         vCard.className += "bg-gradient-to-br from-emerald-950/60 via-slate-900 to-slate-950 border-emerald-500/45";
         vBadge.className = "px-3 py-1 rounded-full text-xs font-black bg-emerald-500/20 border border-emerald-400/50 text-emerald-300";
-        vBadge.textContent = "🟢 綠燈認證 · 體質健康可追蹤";
+        vBadge.textContent = isEn ? "🟢 GREEN LIGHT · HEALTHY & TRACKABLE" : "🟢 綠燈認證 · 體質健康可追蹤";
         scoreNum.className = "text-5xl font-black mono text-emerald-400";
       } else if (r.light === "yellow") {
         vCard.className += "bg-gradient-to-br from-amber-950/50 via-slate-900 to-slate-950 border-amber-500/45";
         vBadge.className = "px-3 py-1 rounded-full text-xs font-black bg-amber-500/20 border border-amber-400/50 text-amber-300";
-        vBadge.textContent = "🟡 黃燈警示 · 需降倍數控風險";
+        vBadge.textContent = isEn ? "🟡 YELLOW CAUTION · SIZE DOWN RISK" : "🟡 黃燈警示 · 需降倍數控風險";
         scoreNum.className = "text-5xl font-black mono text-amber-400";
       } else {
         vCard.className += "bg-gradient-to-br from-rose-950/60 via-slate-900 to-slate-950 border-rose-500/45";
         vBadge.className = "px-3 py-1 rounded-full text-xs font-black bg-rose-500/20 border border-rose-400/50 text-rose-300";
-        vBadge.textContent = "🔴 紅燈高危 · 強烈建議避雷";
+        vBadge.textContent = isEn ? "🔴 RED DANGER · HIGH LIQUIDATION / BAG RISK" : "🔴 紅燈高危 · 強烈建議避雷";
         scoreNum.className = "text-5xl font-black mono text-rose-400";
       }
 
-      document.getElementById("scan-time").textContent = "LIVE · " + new Date().toLocaleTimeString("zh-TW", { hour12: false });
-      document.getElementById("trader-label").textContent = r.label || "Hyperliquid 匿名錢包";
+      document.getElementById("scan-time").textContent = "LIVE · " + new Date().toLocaleTimeString(isEn ? "en-US" : "zh-TW", { hour12: false });
+      document.getElementById("trader-label").textContent = r.label || (isEn ? "Hyperliquid Wallet" : "Hyperliquid 匿名錢包");
       document.getElementById("trader-addr").textContent = r.addr;
       document.getElementById("hl-link").href = "https://app.hyperliquid.xyz/explorer/address/" + r.addr;
       scoreNum.textContent = r.score;
       document.getElementById("verdict-bullets").innerHTML = r.bullets.map((b) => `<div class="text-slate-200">${b}</div>`).join("");
 
       document.getElementById("kpi-equity").textContent = fmtUsd(r.equity);
-      document.getElementById("kpi-margin").textContent = `保證金佔用 ${fmtUsd(r.marginUsed)}`;
+      document.getElementById("kpi-margin").textContent = isEn ? `Margin used ${fmtUsd(r.marginUsed)}` : `保證金佔用 ${fmtUsd(r.marginUsed)}`;
 
       const upnlEl = document.getElementById("kpi-upnl");
       upnlEl.textContent = fmtUsd(r.totalUpnl, true);
       upnlEl.className = "text-lg sm:text-xl font-black mono mt-1 " + (r.totalUpnl >= 0 ? "text-emerald-400" : "text-rose-400");
-      document.getElementById("kpi-upnl-pct").textContent = `佔淨值 ${r.upnlPct >= 0 ? "+" : ""}${r.upnlPct.toFixed(1)}%`;
+      document.getElementById("kpi-upnl-pct").textContent = isEn
+        ? `${r.upnlPct >= 0 ? "+" : ""}${r.upnlPct.toFixed(1)}% of equity`
+        : `佔淨值 ${r.upnlPct >= 0 ? "+" : ""}${r.upnlPct.toFixed(1)}%`;
 
       const levEl = document.getElementById("kpi-lev");
       levEl.textContent = r.leverage.toFixed(2) + "x";
       levEl.className = "text-lg sm:text-xl font-black mono mt-1 " + (r.leverage >= 7 ? "text-rose-400" : r.leverage >= 3 ? "text-amber-300" : "text-emerald-400");
-      document.getElementById("kpi-pos-cnt").textContent = `總持倉 ${r.positions.length} 筆 (${fmtUsd(r.totalNtl)})`;
+      document.getElementById("kpi-pos-cnt").textContent = isEn
+        ? `${r.positions.length} open (${fmtUsd(r.totalNtl)})`
+        : `總持倉 ${r.positions.length} 筆 (${fmtUsd(r.totalNtl)})`;
 
       const mEl = document.getElementById("kpi-30d");
       mEl.textContent = fmtUsd(r.monthPnl, true);
       mEl.className = "text-lg sm:text-xl font-black mono mt-1 " + (r.monthPnl >= 0 ? "text-emerald-400" : "text-rose-400");
-      document.getElementById("kpi-wr").textContent = r.winRate !== null ? `近期平倉勝率 ${r.winRate.toFixed(1)}% (${r.closedCount}筆)` : "無近期平倉樣本";
+      document.getElementById("kpi-wr").textContent = r.winRate !== null
+        ? (isEn ? `Closed WR ${r.winRate.toFixed(1)}% (${r.closedCount})` : `近期平倉勝率 ${r.winRate.toFixed(1)}% (${r.closedCount}筆)`)
+        : (isEn ? "No recent closed fills" : "無近期平倉樣本");
 
-      document.getElementById("curve-meta").textContent = `30D 淨損益：${fmtUsd(r.monthPnl, true)} · 採樣點數 ${r.pnlHist.length}`;
+      document.getElementById("curve-meta").textContent = isEn
+        ? `30D Net: ${fmtUsd(r.monthPnl, true)} · ${r.pnlHist.length} pts`
+        : `30D 淨損益：${fmtUsd(r.monthPnl, true)} · 採樣點數 ${r.pnlHist.length}`;
       renderSparkline(r.pnlHist);
 
-      // 4 Audit Cards
+      renderDualMonetization(r);
+
       const colorMap = {
         green: "border-emerald-500/35 bg-emerald-500/5 text-emerald-300",
         yellow: "border-amber-500/35 bg-amber-500/5 text-amber-300",
@@ -703,11 +996,12 @@
         </div>
       `).join("");
 
-      // Open Positions Table
-      document.getElementById("pos-summary").textContent = `共 ${r.positions.length} 筆活躍倉位（僅顯示前 15 大倉位）`;
+      document.getElementById("pos-summary").textContent = isEn
+        ? `${r.positions.length} active positions (showing top 15 by notional)`
+        : `共 ${r.positions.length} 筆活躍倉位（僅顯示前 15 大倉位）`;
       const tbody = document.getElementById("pos-tbody");
       if (!r.positions.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500">目前空倉觀望中（0 筆未平倉合約）</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500">${isEn ? "Currently 100% flat in cash (0 open perp positions)" : "目前空倉觀望中（0 筆未平倉合約）"}</td></tr>`;
       } else {
         tbody.innerHTML = r.positions.slice(0, 15).map((p) => `
           <tr class="hover:bg-slate-900/60">
@@ -719,7 +1013,7 @@
             </td>
             <td class="py-2.5 pr-3 text-slate-200">${fmtUsd(p.posVal)}</td>
             <td class="py-2.5 pr-3 text-slate-300">$${p.entryPx.toLocaleString("en-US", { maximumFractionDigits: 4 })}</td>
-            <td class="py-2.5 pr-3 text-amber-300">${p.liqPx ? "$" + p.liqPx.toLocaleString("en-US", { maximumFractionDigits: 4 }) : "無強平價"}</td>
+            <td class="py-2.5 pr-3 text-amber-300">${p.liqPx ? "$" + p.liqPx.toLocaleString("en-US", { maximumFractionDigits: 4 }) : (isEn ? "None" : "無強平價")}</td>
             <td class="py-2.5 text-right font-bold ${p.upnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${fmtUsd(p.upnl, true)}</td>
           </tr>
         `).join("");
@@ -731,11 +1025,17 @@
     async function runAudit(addr, label = "", skipQuota = false) {
       const clean = (addr || "").trim();
       if (!/^0x[a-fA-F0-9]{40}$/.test(clean)) {
-        showStatus("請輸入正確的 0x 開頭 42 位以太坊 / Hyperliquid 錢包地址！", "error");
+        showStatus(t("請輸入正確的 0x 開頭 42 位以太坊 / Hyperliquid 錢包地址！", "Please enter a valid 42-character 0x Hyperliquid wallet address!"), "error");
         return;
       }
       if (!skipQuota && !consumeQuota()) {
-        showStatus("🔒 今日 5 次基礎查帳額度已用完！進 Discord / Telegram 領取群友福利或點彈窗左下角即可免費補充額度。", "warn");
+        showStatus(
+          t(
+            "🔒 今日 5 次基礎查帳額度已用完！進 Discord / Telegram 領取群友福利或點彈窗左下角即可免費補充額度。",
+            "🔒 Daily 5 free audits used! Join Discord/Telegram or click bottom-left in the popup for +5 free bonus checks."
+          ),
+          "warn"
+        );
         openProModal("quota");
         return;
       }
@@ -753,44 +1053,59 @@
           hlPost({ type: "portfolio", user: clean })
         ]);
         const matched = PRESETS.find((p) => p.addr.toLowerCase() === clean.toLowerCase());
-        const report = analyzeTrader(clean, label || (matched ? matched.name : ""), state, fills, portfolio);
+        const resolvedLabel = label || (matched ? matched.name : "");
+        lastRawAudit = { addr: clean, label: resolvedLabel, state, fills, portfolio };
+        const report = analyzeTrader(clean, resolvedLabel, state, fills, portfolio);
         renderResult(report);
       } catch (err) {
-        showStatus("無法抓取該地址鏈上資料：" + err.message + "（若剛連續點擊過快，請稍候 2 秒再試）", "error");
+        showStatus(
+          t(
+            "無法抓取該地址鏈上資料：" + err.message + "（若剛連續點擊過快，請稍候 2 秒再試）",
+            "Failed to fetch live on-chain data: " + err.message + " (wait 2s and retry if rate-limited)"
+          ),
+          "error"
+        );
       } finally {
         document.getElementById("loading-box").classList.add("hidden");
       }
     }
 
     function openProModal(mode) {
+      activeModalMode = mode || "copy";
+      const isEn = I18N && I18N.getLang() === "en";
       const title = document.getElementById("modal-title");
       const desc = document.getElementById("modal-desc");
       const code = CFG.bitgetInviteCode || "ALPHA20";
       const rebate = CFG.userFeeRebatePct || "20%";
+      const minCap = CFG.minCopyCapitalUsdt || "1,000~2,000";
       document.getElementById("modal-code").textContent = code;
-      document.getElementById("modal-rebate").textContent = `永久減免 ${rebate} 手續費`;
+      document.getElementById("modal-rebate").textContent = isEn ? `Permanent ${rebate} Fee Rebate` : `永久減免 ${rebate} 手續費`;
       document.getElementById("modal-copy-tip").classList.add("hidden");
 
       if (mode === "tg") {
-        title.textContent = "🔔 加入 Discord / TG 戰情群：領巨鯨白名單與風控通知";
-        desc.textContent = "群內免費發放每集 Python 回測腳本、每週紅綠燈掃描出的低槓桿綠燈名單，以及極端行情撤退警報。";
+        title.textContent = isEn ? "🔔 Join Discord / TG: Whale Watchlist & Macro Risk Alerts" : "🔔 加入 Discord / TG 戰情群：領巨鯨白名單與風控通知";
+        desc.textContent = isEn
+          ? "Download open-source Python backtest scripts, weekly Green-Light whale scans, and real-time de-leveraging alerts."
+          : "群內免費發放每集 Python 回測腳本、每週紅綠燈掃描出的低槓桿綠燈名單，以及極端行情撤退警報。";
       } else if (mode === "quota") {
-        title.textContent = "🔓 免費補充查帳額度 ＋ 解鎖自動跟單";
-        desc.textContent = `加入社群即可無限查帳，綁定專屬 Bitget 優惠碼（享 ${rebate} 手續費永久減免）還能領取官方私域自動跟單 8 位口令（亦可點左下角先領 +5 次免費查帳）。`;
+        title.textContent = isEn ? "🔓 Restore Free Audits + Unlock 20% Fee Rebate" : "🔓 免費補充查帳額度 ＋ 解鎖自動跟單";
+        desc.textContent = isEn
+          ? `Join our community for unlimited checks, or bind Bitget code (${code}) for permanent ${rebate} fee cashback + 100-seat Guard Pool access (or click bottom-left for +5 free audits now).`
+          : `加入社群即可無限查帳，綁定專屬 Bitget 優惠碼（享 ${rebate} 手續費永久減免）還能領取官方私域自動跟單 8 位口令（亦可點左下角先領 +5 次免費查帳）。`;
       } else {
-        title.textContent = `⚡ 領 Bitget ${rebate} 手續費減免 ＋ 解鎖官方私域自動跟單`;
-        desc.textContent = "100% 走 Bitget 官方原生 Copy Trading（免交 API、資金留在自己帳戶、頻道主 $1,000 同池陪跑）。填碼註冊後進 DC / TG 貼上 UID，秒發私域跟單口令！";
+        title.textContent = isEn ? `⚡ Claim Bitget ${rebate} Rebate + Official Private Guard Pool` : `⚡ 領 Bitget ${rebate} 手續費退佣 ＋ 解鎖官方私域守關池`;
+        desc.textContent = isEn
+          ? `100% native Bitget Private Copy Trading (funds stay in your own account, $1,000 creator co-invested, suggested ${minCap} USDT). Veteran/API traders also get ${rebate} self-trading rebate with 0% profit share!`
+          : `100% 走 Bitget 官方原生 Copy Trading（免交 API、資金留自己帳戶、頻道主 $1,000 同池陪跑、建議門檻 ${minCap} USDT）；老手/API 大戶綁碼亦享免跟單純拿 ${rebate} 永久退佣！`;
       }
       document.getElementById("pro-modal").classList.remove("hidden");
     }
 
     async function copyModalInviteCode() {
       const code = CFG.bitgetInviteCode || "ALPHA20";
-      try {
-        await navigator.clipboard.writeText(code);
-      } catch (_) {}
+      await copyText(code);
       const tip = document.getElementById("modal-copy-tip");
-      tip.textContent = `✅ 已複製優惠碼 ${code}！註冊時填入即可鎖定手續費減免。`;
+      tip.textContent = t(`✅ 已複製優惠碼 ${code}！註冊時填入即可鎖定手續費減免。`, `✅ Copied code ${code}! Enter at signup to lock your permanent fee rebate.`);
       tip.classList.remove("hidden");
     }
 
@@ -800,7 +1115,7 @@
     }
 
     function goModalCommunity(ch) {
-      const url = ch === "discord" ? CFG.discordInviteUrl : CFG.telegramGroupUrl;
+      const url = I18N ? I18N.getCommunityUrl(ch) : (ch === "discord" ? CFG.discordInviteUrl : CFG.telegramGroupUrl);
       if (url) window.open(url, "_blank", "noopener,noreferrer");
     }
 
@@ -808,25 +1123,27 @@
       document.getElementById("pro-modal").classList.add("hidden");
     }
 
-    // Render Presets
-    const presetEl = document.getElementById("preset-list");
-    presetEl.innerHTML = PRESETS.map((p) => `
-      <button
-        data-addr="${p.addr}"
-        data-name="${p.name}"
-        class="preset-btn text-left p-3 rounded-2xl bg-slate-950/85 hover:bg-slate-900 border border-slate-800 hover:border-emerald-400/60 transition group"
-      >
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-bold text-xs text-white group-hover:text-emerald-300 truncate">${p.name}</span>
-          <span class="text-[11px] font-bold whitespace-nowrap">${p.tag}</span>
-        </div>
-        <div class="text-[11px] text-slate-400 mt-1 truncate">${p.hint}</div>
-      </button>
-    `).join("");
+    function renderPresets() {
+      const isEn = I18N && I18N.getLang() === "en";
+      const presetEl = document.getElementById("preset-list");
+      presetEl.innerHTML = PRESETS.map((p) => `
+        <button
+          data-addr="${p.addr}"
+          data-name="${p.name}"
+          class="preset-btn text-left p-3 rounded-2xl bg-slate-950/85 hover:bg-slate-900 border border-slate-800 hover:border-emerald-400/60 transition group"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-xs text-white group-hover:text-emerald-300 truncate">${p.name}</span>
+            <span class="text-[11px] font-bold whitespace-nowrap">${isEn ? p.tagEn : p.tagZh}</span>
+          </div>
+          <div class="text-[11px] text-slate-400 mt-1 truncate">${isEn ? p.hintEn : p.hintZh}</div>
+        </button>
+      `).join("");
 
-    document.querySelectorAll(".preset-btn").forEach((btn) => {
-      btn.addEventListener("click", () => runAudit(btn.dataset.addr, btn.dataset.name));
-    });
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => runAudit(btn.dataset.addr, btn.dataset.name));
+      });
+    }
 
     document.getElementById("btn-scan").addEventListener("click", () => {
       runAudit(document.getElementById("addr-input").value);
@@ -838,8 +1155,22 @@
       if (e.key === "Escape") closeProModal();
     });
 
+    if (I18N) {
+      I18N.initPage(AUDIT_EN, () => {
+        renderPresets();
+        if (lastRawAudit) {
+          const rep = analyzeTrader(lastRawAudit.addr, lastRawAudit.label, lastRawAudit.state, lastRawAudit.fills, lastRawAudit.portfolio);
+          renderResult(rep);
+        }
+        if (!document.getElementById("pro-modal").classList.contains("hidden")) {
+          openProModal(activeModalMode);
+        }
+      });
+    } else {
+      renderPresets();
+    }
+
     updateQuotaUI();
-    // Auto-run first preset (without consuming quota) so visitors immediately see real live data!
     const urlParams = new URLSearchParams(location.search);
     const initAddr = urlParams.get("addr") || PRESETS[0].addr;
     const initName = urlParams.get("addr") ? "" : PRESETS[0].name;

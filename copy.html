@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>實盤策略驗屍榜 × Bitget 官方自動跟單中心｜鏈上查帳室</title>
+  <title>實盤策略驗屍榜 × 大戶退佣計算機 × Bitget 自動跟單中心｜鏈上查帳室</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./funnel-config.js"></script>
   <style>
@@ -14,16 +14,20 @@
     }
     .glow-card:hover { border-color: rgba(52, 211, 153, 0.45); }
     .mono { font-variant-numeric: tabular-nums; }
-    .filter-pill.active {
+    .filter-pill.active, .mode-pill.active, .rate-pill.active {
       background: #10b981;
       color: #022c22;
       font-weight: 900;
       border-color: #34d399;
     }
+    .drop-active {
+      border-color: #34d399 !important;
+      background: rgba(16, 185, 129, 0.12) !important;
+    }
   </style>
 </head>
 <body class="bg-[#06090f] text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30">
-  <!-- Clean Public To-C Navigation (Internal Partner Pages Hidden) -->
+  <!-- Clean Public To-C Navigation -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#06090f]/92 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <a href="./copy.html" class="flex items-center gap-2.5">
@@ -35,11 +39,18 @@
           <div class="text-[11px] text-slate-400" data-cfg="brandSub">真實數據回測驗屍 × 鏈上透明查帳</div>
         </div>
       </a>
-      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-        <a href="./copy.html" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold shadow-md shadow-emerald-500/20">🔥 策略驗屍榜 &amp; 自動跟單</a>
-        <a href="./audit.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 transition">🚦 3秒鏈上體檢</a>
-        <a href="./disclosure.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/35 transition">⚖️ 利益揭露</a>
-      </nav>
+      <div class="flex flex-wrap items-center gap-2">
+        <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+          <a href="./copy.html" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold shadow-md shadow-emerald-500/20" data-i18n="nav_copy">🔥 策略驗屍榜 &amp; 自動跟單</a>
+          <a href="#fee-calculator" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40 transition" data-i18n="nav_calc">🩸 大戶退佣計算機</a>
+          <a href="./audit.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 transition" data-i18n="nav_audit">🚦 3秒鏈上體檢</a>
+          <a href="./disclosure.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/35 transition" data-i18n="nav_disc">⚖️ 利益揭露</a>
+        </nav>
+        <div class="inline-flex items-center p-0.5 rounded-xl bg-slate-900 border border-slate-700" role="group" aria-label="Language switch">
+          <button type="button" data-lang-btn="zh" class="px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-[11px] transition">繁中</button>
+          <button type="button" data-lang-btn="en" class="px-2 py-1 rounded-lg text-slate-400 hover:text-white font-bold text-[11px] transition">EN</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -51,24 +62,27 @@
     <section class="relative overflow-hidden rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-slate-900 via-[#0c1424] to-emerald-950/45 border border-slate-800 shadow-2xl space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="max-w-3xl space-y-4">
-          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold" data-i18n="hero_badge">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            歷史數據含手續費嚴格驗屍 × Bitget 官方私域 Copy Trading 自動跟跑
+            歷史數據含手續費嚴格驗屍 × 大戶 20% 自動退佣 × Bitget 官方私域跟單
           </div>
-          <h1 class="text-2xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-            90% 機器人不是輸給行情，是死在手續費。<br class="hidden sm:block" />
-            只跟跑<span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">「驗屍倖存」的低頻風控策略</span>
+          <h1 class="text-2xl sm:text-5xl font-black tracking-tight text-white leading-tight" data-i18n="hero_h1">
+            90% 交易者不是輸給行情，是死在手續費。<br class="hidden sm:block" />
+            先止血省回 <span class="text-emerald-400">20% 退佣</span>，再跟跑<span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">「驗屍倖存」低頻策略</span>
           </h1>
-          <p class="text-xs sm:text-base text-slate-300 leading-relaxed">
+          <p class="text-xs sm:text-base text-slate-300 leading-relaxed" data-i18n="hero_p">
             EP 01 實盤拆解證實：高頻 AI 用 <strong class="text-white">$999 本金狂刷 $72,000 倉位（72 倍週轉）</strong>，30 天虧 <strong class="text-rose-400">-21.4%</strong> 慘輸擲硬幣。
-            我們用 Python 把市面熱門戰法逐一扣手續費驗屍，淘汰高頻刷單與馬丁扛單，只把倖存的低槓桿策略放上 <strong class="text-emerald-300">Bitget 官方私域跟單池（頻道主 $1,000 真錢同池陪跑）</strong>。
+            無論你是想找低槓桿守關池自動跟跑（<strong class="text-emerald-300">頻道主 $1,000 真錢同池陪跑</strong>），或是自己手操／跑 API 的高交易量大戶，先用下方計算機 1 秒算出你一年白繳多少手續費。
           </p>
           <div class="flex flex-wrap gap-3 pt-1">
-            <a href="#unlock-steps" class="px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm transition shadow-lg shadow-emerald-500/25">
-              ⚡ 領 <span data-cfg="userFeeRebatePct">20%</span> 手續費減免碼 ＋ 解鎖自動跟單 →
+            <a href="#fee-calculator" class="px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm transition shadow-lg shadow-emerald-500/25" data-i18n="hero_btn_calc">
+              🩸 1 秒算大戶手續費失血 ＋ 領 <span data-cfg="userFeeRebatePct">20%</span> 退佣 →
             </a>
-            <a href="#autopsy-board" class="px-5 py-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-slate-100 font-bold text-xs sm:text-sm border border-slate-700 transition">
-              📊 查看交易戰法真實回測驗屍榜
+            <a href="#unlock-steps" class="px-5 py-3.5 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 font-extrabold text-xs sm:text-sm border border-cyan-400/40 transition" data-i18n="hero_btn_copy">
+              ⚡ 解鎖 100 席官方私域跟單
+            </a>
+            <a href="#autopsy-board" class="px-4 py-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-slate-100 font-bold text-xs sm:text-sm border border-slate-700 transition" data-i18n="hero_btn_board">
+              📊 查看戰法回測驗屍榜
             </a>
           </div>
         </div>
@@ -76,35 +90,168 @@
         <!-- Quick Code & Slot Status Card -->
         <div class="lg:w-80 shrink-0 rounded-2xl bg-slate-950/90 border border-emerald-500/35 p-5 space-y-4">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-emerald-300">Bitget 專屬手續費減免碼</span>
-            <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-200 text-[10px] font-bold">[推薦連結]</span>
+            <span class="font-bold text-emerald-300" data-i18n="card_title">Bitget 專屬手續費減免碼</span>
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-200 text-[10px] font-bold" data-i18n="ref_tag">[推薦連結]</span>
           </div>
           <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-900 border border-slate-700">
             <div>
-              <div class="text-[10px] text-slate-400">註冊邀請碼（點擊右側複製）</div>
-              <div id="hero-code" class="text-xl font-black text-white mono tracking-wider">ALPHA20</div>
+              <div class="text-[10px] text-slate-400" data-i18n="card_code_lbl">註冊邀請碼（自營退佣 / 私域跟單通用）</div>
+              <div id="hero-code" class="text-xl font-black text-white mono tracking-wider" data-cfg="bitgetInviteCode">ALPHA20</div>
             </div>
-            <button onclick="copyInviteCode()" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">
+            <button onclick="copyInviteCode()" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition" data-i18n="btn_copy_one">
               一鍵複製
             </button>
           </div>
           <div class="space-y-1.5 text-xs">
             <div class="flex justify-between text-slate-300">
-              <span>直客手續費永久減免</span>
+              <span data-i18n="card_r1">直客手續費永久自動退佣</span>
               <strong class="text-emerald-400 mono" data-cfg="userFeeRebatePct">20%</strong>
             </div>
             <div class="flex justify-between text-slate-300">
-              <span>頻道主同池真錢陪跑</span>
-              <strong class="text-cyan-300 mono">$<span data-cfg="creatorCoInvestUsdt">1,000</span> USDT</strong>
+              <span data-i18n="card_r2">私域跟單建議門檻（護席次）</span>
+              <strong class="text-cyan-300 mono"><span data-cfg="minCopyCapitalUsdt">1,000~2,000</span> USDT</strong>
             </div>
             <div class="flex justify-between text-slate-300">
-              <span>私域帶單本批剩餘席次</span>
-              <strong class="text-amber-300 mono"><span data-cfg="privateSlotsRemaining">62</span> / <span data-cfg="privateSlotsTotal">100</span> 席</strong>
+              <span data-i18n="card_r3">私域帶單本批剩餘席次</span>
+              <strong class="text-amber-300 mono"><span data-cfg="privateSlotsRemaining">62</span> / <span data-cfg="privateSlotsTotal">100</span> <span data-i18n="seat_unit">席</span></strong>
             </div>
           </div>
-          <p class="text-[11px] text-slate-400 leading-relaxed border-t border-slate-800 pt-2.5">
-            * Bitget 官方私域帶單上限 100 席且退訂不釋放舊名額；為防滑點與測試號佔位，私密跟單口令統一於 DC / TG 驗 UID 後秒發。
+          <p class="text-[11px] text-slate-400 leading-relaxed border-t border-slate-800 pt-2.5" data-i18n="card_note">
+            * 老手 / API 大戶綁碼即享永久 20% 自動退佣（免跟單、0 獲利抽成、不佔 100 席名額）；需自動跟單者於 DC / TG 驗 UID 秒發口令。
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: WHALE FEE BLEED CALCULATOR + VETERAN/API VIP CHANNEL -->
+    <section id="fee-calculator" class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-[#0b1322] to-cyan-950/35 border border-cyan-500/35 shadow-2xl space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="text-xs font-black text-rose-400 uppercase tracking-wider" data-i18n="calc_eyebrow">🩸 WHALE FEE BLEED CALCULATOR · 大戶手續費失血計算機</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold" data-i18n="calc_priv_pill">🔒 100% 瀏覽器本地解析 · 零上傳後端</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white" data-i18n="calc_h2">拉滑桿或拖入交易所 CSV 對帳單：1 秒算出你一年白繳多少手續費</h2>
+          <p class="text-xs text-slate-400" data-i18n="calc_sub">合約開 10x 槓桿、本金 $10,000 每月來回交易 10 趟，月交易量就高達 $2,000,000 USDT——多數中大戶一年不知不覺白送交易所上萬美金。</p>
+        </div>
+        <!-- Mode Switcher -->
+        <div class="inline-flex p-1 rounded-2xl bg-slate-950 border border-slate-800 text-xs self-start">
+          <button type="button" id="tab-mode-slider" onclick="setCalcMode('slider')" class="mode-pill active px-3.5 py-2 rounded-xl transition" data-i18n="mode_slider">🎚️ 月交易量滑桿速算</button>
+          <button type="button" id="tab-mode-csv" onclick="setCalcMode('csv')" class="mode-pill px-3.5 py-2 rounded-xl text-slate-300 transition" data-i18n="mode_csv">📂 本地匯入 CSV 帳單</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left (7 cols): Input Controls (Slider OR Local CSV Dropzone) + Output KPIs -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Mode A: Slider Panel -->
+          <div id="panel-slider" class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 space-y-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <label for="vol-slider" class="text-xs font-bold text-slate-300" data-i18n="lbl_monthly_vol">預估每月合約總交易量（開倉＋平倉含槓桿名目價值）</label>
+              <div id="vol-display" class="text-2xl font-black text-cyan-300 mono">$2,000,000 <span class="text-xs text-slate-400 font-normal">/ mo</span></div>
+            </div>
+
+            <input id="vol-slider" type="range" min="0" max="100" value="52" class="w-full accent-emerald-400 cursor-pointer h-2 bg-slate-800 rounded-lg" />
+
+            <div class="flex flex-wrap gap-2 text-[11px]">
+              <button type="button" onclick="setPresetVolume(250000)" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-semibold transition" data-i18n="pre_250k">$250K / 月（活躍散戶）</button>
+              <button type="button" onclick="setPresetVolume(2000000)" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 font-bold transition" data-i18n="pre_2m">$2M / 月（波段中大戶）</button>
+              <button type="button" onclick="setPresetVolume(6000000)" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 font-bold transition" data-i18n="pre_6m">$6M / 月（日內老手）</button>
+              <button type="button" onclick="setPresetVolume(25000000)" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-bold transition" data-i18n="pre_25m">$25M / 月（量化 API 巨鯨）</button>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slate-400" data-i18n="lbl_fee_tier">你常用的下單費率基準：</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-rate="0.0005" onclick="setFeeRate(0.0005, this)" class="rate-pill active px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] transition" data-i18n="rate_taker">市價 Taker 0.05%</button>
+                <button type="button" data-rate="0.0004" onclick="setFeeRate(0.0004, this)" class="rate-pill px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 text-[11px] transition" data-i18n="rate_blend">混合均費 0.04%</button>
+                <button type="button" data-rate="0.0002" onclick="setFeeRate(0.0002, this)" class="rate-pill px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 text-[11px] transition" data-i18n="rate_maker">限價 Maker 0.02%</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode B: Local CSV Parser Panel -->
+          <div id="panel-csv" class="hidden rounded-2xl bg-slate-950/90 border border-slate-800 p-5 space-y-4">
+            <div
+              id="csv-dropzone"
+              onclick="document.getElementById('csv-file-input').click()"
+              class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-700 hover:border-emerald-400/70 bg-slate-900/60 p-6 text-center space-y-2 transition"
+            >
+              <input id="csv-file-input" type="file" accept=".csv,.txt" multiple class="hidden" />
+              <div class="text-2xl">📂</div>
+              <div class="text-sm font-black text-white" data-i18n="csv_drop_title">拖入 Binance / Bitget / Bybit / OKX / Hyperliquid 成交帳單 CSV</div>
+              <p class="text-xs text-slate-400" data-i18n="csv_drop_sub">
+                支援多檔同時拖入 · 100% 於你的瀏覽器記憶體本地解析（FileReader），<strong class="text-emerald-300">零上傳伺服器，斷網也能算</strong>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <button type="button" onclick="loadSampleWhaleCsv()" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 font-bold transition" data-i18n="csv_btn_demo">
+                ⚡ 沒帶帳單？一鍵載入大戶 30 天真實格式範例 CSV
+              </button>
+              <span id="csv-summary-badge" class="text-[11px] text-slate-400 mono" data-i18n="csv_waiting">尚未載入 CSV（載入後自動覆蓋下方試算結果）</span>
+            </div>
+          </div>
+
+          <!-- 1-Second Calculation Results -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="rounded-2xl bg-rose-950/30 border border-rose-500/35 p-4 space-y-1">
+              <div class="text-[11px] font-bold text-rose-300" data-i18n="res_bleed_lbl">🩸 一年白繳手續費失血</div>
+              <div id="calc-annual-bleed" class="text-2xl sm:text-3xl font-black text-rose-400 mono">$12,000</div>
+              <div id="calc-monthly-bleed" class="text-[11px] text-slate-400 mono">每月失血 $1,000 USDT</div>
+            </div>
+
+            <div class="rounded-2xl bg-emerald-950/40 border border-emerald-400/50 p-4 space-y-1 shadow-lg shadow-emerald-500/10">
+              <div class="text-[11px] font-bold text-emerald-300" data-i18n="res_save_lbl">💰 綁 20% 自動退佣一年省回</div>
+              <div id="calc-annual-save" class="text-2xl sm:text-3xl font-black text-emerald-400 mono">+$2,400</div>
+              <div id="calc-3yr-save" class="text-[11px] text-emerald-200 mono">3 年累計省回 +$7,200 USDT</div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/90 border border-cyan-500/35 p-4 space-y-1">
+              <div class="text-[11px] font-bold text-cyan-300" data-i18n="res_onchain_lbl">🦊 鏈上免 KYC 折扣方案</div>
+              <div id="calc-hl-save" class="text-xl sm:text-2xl font-black text-cyan-300 mono">+$432 / yr</div>
+              <div class="text-[11px] text-slate-400" data-i18n="res_onchain_sub">Hyperliquid 低費率 + <span data-cfg="hlUserDiscountPct">4%</span> 折扣</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right (5 cols): Veteran / API Whale No-Copy VIP Channel -->
+        <div id="vip-whale-card" class="lg:col-span-5 rounded-3xl p-6 bg-gradient-to-br from-amber-950/40 via-slate-950 to-emerald-950/40 border border-amber-400/45 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[11px] font-black" data-i18n="vip_badge">
+                🐋 老手 / 量化 API 大戶「免跟單」VIP 通道
+              </span>
+              <span id="vip-triggered-pill" class="px-2 py-0.5 rounded bg-emerald-500 text-slate-950 text-[10px] font-black" data-i18n="vip_match">已達 VIP 退佣規模</span>
+            </div>
+
+            <h3 class="text-lg sm:text-xl font-black text-white leading-snug" data-i18n="vip_h3">
+              自己手操或跑 API 量化？免進跟單池、0 獲利抽成，直接鎖定永久退佣！
+            </h3>
+
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="vip_desc">
+              很多本金 <strong class="text-white">≥ $<span data-cfg="vipMinCapitalUsdt">10,000</span> USDT</strong> 或高週轉 API 老手不想跟單別人、也不想被抽帶單分潤：只要用專屬碼註冊，<strong>不進跟單池也永久享有 <span data-cfg="userFeeRebatePct">20%</span> 交易手續費自動返現</strong>，且完全不佔用 100 席散戶跟單名額。
+            </p>
+
+            <ul class="text-xs text-slate-200 space-y-1.5 bg-slate-900/75 border border-slate-800 rounded-2xl p-3.5" data-i18n="vip_bullets">
+              <li>✅ <strong>100% 保留你的交易獲利：</strong>純拿手續費自動返現，0% 帶單獲利抽成</li>
+              <li>✅ <strong>支援 CCXT / TradingView / 子母帳戶：</strong>API 高頻與手工合約皆自動退佣</li>
+              <li>✅ <strong>雙軌任選：</strong>CEX 走 Bitget 20% 退佣；鏈上免 KYC 走 Hyperliquid 4% 折扣</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <button type="button" onclick="openExchangeSignup()" class="w-full px-4 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition shadow-lg shadow-amber-500/20" data-i18n="vip_btn_bg">
+              🏦 啟用 Bitget 20% 純退佣帳號（免跟單・API 老手專用）[推薦連結] →
+            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="openHlReferral()" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 font-bold text-[11px] transition" data-i18n="vip_btn_hl">
+                🦊 Hyperliquid 鏈上 4% 折扣 [推薦連結]
+              </button>
+              <button type="button" onclick="copyVipWhaleMessage()" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-400/40 text-amber-200 font-bold text-[11px] transition" data-i18n="vip_btn_dm">
+                📋 複製 VIP 費率對接訊息
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -112,52 +259,54 @@
     <!-- SECTION 1: 4 REASONS TO BIND REFERRAL CODE -->
     <section class="space-y-4">
       <div>
-        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">WHY JOIN PRIVATE POOL · 四重硬核誘因</span>
-        <h2 class="text-xl sm:text-2xl font-black text-white mt-1">為什麼群友都先填專屬優惠碼再進自動跟單池？</h2>
+        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider" data-i18n="s1_eyebrow">WHY JOIN PRIVATE POOL · 四重硬核誘因</span>
+        <h2 class="text-xl sm:text-2xl font-black text-white mt-1" data-i18n="s1_h2">為什麼群友都先填專屬優惠碼再進自動跟單池？</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="glow-card rounded-2xl p-5 space-y-2.5">
-          <div class="text-xs font-black text-emerald-400">01 · 直接止血省成本</div>
-          <h3 class="text-base font-extrabold text-white">永久減免 <span data-cfg="userFeeRebatePct">20%</span> 交易手續費</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            長期跑自動跟單或量化策略，手續費就是最大隱形殺手。綁定專屬優惠碼後，每筆交易手續費直接按比例自動返還至你的帳戶，等於開局就比沒綁碼的人多一層安全墊。
+          <div class="text-xs font-black text-emerald-400" data-i18n="r1_tag">01 · 直接止血省成本</div>
+          <h3 class="text-base font-extrabold text-white" data-i18n="r1_h3">永久減免 <span data-cfg="userFeeRebatePct">20%</span> 交易手續費</h3>
+          <p class="text-xs text-slate-300 leading-relaxed" data-i18n="r1_p">
+            長期跑自動跟單或自營量化策略，手續費就是最大隱形殺手。綁定專屬優惠碼後，每筆交易手續費直接按比例自動返還至你的帳戶，開局就比沒綁碼的人多一層安全墊。
           </p>
         </div>
 
         <div class="glow-card rounded-2xl p-5 space-y-2.5">
-          <div class="text-xs font-black text-cyan-400">02 · Bitget 官方原生跟單</div>
-          <h3 class="text-base font-extrabold text-white">免交 API Key · 資金在自己帳上</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
+          <div class="text-xs font-black text-cyan-400" data-i18n="r2_tag">02 · Bitget 官方原生跟單</div>
+          <h3 class="text-base font-extrabold text-white" data-i18n="r2_h3">免交 API Key · 資金在自己帳上</h3>
+          <p class="text-xs text-slate-300 leading-relaxed" data-i18n="r2_p">
             100% 走 <strong>Bitget 官方 Copy Trading（私域白名單模式）</strong>。你的本金全程留在你自己的 Bitget 帳戶，隨時可設最大止損線或一鍵停止，我們絕不碰你的私鑰、不收資金。
           </p>
         </div>
 
         <div class="glow-card rounded-2xl p-5 space-y-2.5">
-          <div class="text-xs font-black text-violet-400">03 · 雙群秒級風控 ＋ 開源碼</div>
-          <h3 class="text-base font-extrabold text-white">Discord ＋ TG 撤退警報與腳本</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
+          <div class="text-xs font-black text-violet-400" data-i18n="r3_tag">03 · 雙群秒級風控 ＋ 開源碼</div>
+          <h3 class="text-base font-extrabold text-white" data-i18n="r3_h3">Discord ＋ TG 撤退警報與腳本</h3>
+          <p class="text-xs text-slate-300 leading-relaxed" data-i18n="r3_p">
             免費下載每集影片的 Python 回測原始碼與綠燈巨鯨觀察清單；遇到重大宏觀數據或極端插針行情前，群內第一時間同步降槓桿與暫停跟單通知。
           </p>
         </div>
 
         <div class="glow-card rounded-2xl p-5 space-y-2.5">
-          <div class="text-xs font-black text-amber-300">04 · 利益與你完全綁定</div>
-          <h3 class="text-base font-extrabold text-white">$1,000 同池陪跑 · 絕不吃客損</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
+          <div class="text-xs font-black text-amber-300" data-i18n="r4_tag">04 · 利益與你完全綁定</div>
+          <h3 class="text-base font-extrabold text-white" data-i18n="r4_h3">$1,000 同池陪跑 · 絕不吃客損</h3>
+          <p class="text-xs text-slate-300 leading-relaxed" data-i18n="r4_p">
             頻道主真金白銀同池交易，且官方帶單分潤規則為<strong>「跟單者結算有賺錢才抽成、虧損 $0 分潤」</strong>，嚴守 <a href="./disclosure.html" class="text-amber-300 underline">反吃客損 4 硬規則</a>。
           </p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: 3-STEP FAST UNLOCK FUNNEL -->
+    <!-- SECTION 2: 3-STEP FAST UNLOCK FUNNEL (THRESHOLD RAISED TO 1,000~2,000 USDT) -->
     <section id="unlock-steps" class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emerald-950/45 via-slate-900 to-violet-950/35 border border-emerald-500/35 space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
         <div>
-          <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">3-STEP AUTO COPY · 3 分鐘完成自動跟單部署</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">三步領取手續費減免 ＋ 進入 Bitget 官方自動跟單頁</h2>
+          <span class="text-xs font-bold text-amber-300 uppercase tracking-wider" data-i18n="s2_eyebrow">3-STEP AUTO COPY · 3 分鐘完成官方私域自動跟單部署</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1" data-i18n="s2_h2">三步領取手續費減免 ＋ 進入 Bitget 100 席官方私域跟單池</h2>
         </div>
-        <span class="text-xs text-slate-300 mono">建議跟單本金：≥ <strong class="text-emerald-300" data-cfg="minCopyCapitalUsdt">200</strong> USDT（防最小單位漏單）</span>
+        <span class="px-3 py-1.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-xs text-slate-200 mono" data-i18n="s2_cap_badge">
+          私域跟單建議門檻：<strong class="text-emerald-300" data-cfg="minCopyCapitalUsdt">1,000~2,000</strong> USDT（保護 100 席名額・防漏單）
+        </span>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -166,21 +315,21 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-black">STEP 01</span>
-              <span class="text-[11px] text-amber-200 font-semibold">[推薦連結]</span>
+              <span class="text-[11px] text-amber-200 font-semibold" data-i18n="ref_tag_s1">[推薦連結]</span>
             </div>
-            <h3 class="text-lg font-black text-white">填專屬優惠碼註冊 Bitget</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-lg font-black text-white" data-i18n="st1_h3">填專屬優惠碼註冊 Bitget</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="st1_p">
               點擊下方專屬連結註冊（或於 Bitget App 註冊頁手動填入邀請碼 <strong class="text-emerald-300 mono" data-cfg="bitgetInviteCode">ALPHA20</strong>），系統即自動綁定 <strong class="text-white" data-cfg="userFeeRebatePct">20%</strong> 手續費減免資格，並完成 KYC。
             </p>
-            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-400">
-              💡 <strong>為什麼必須用專屬碼？</strong> Bitget 私域帶單已開啟官方「僅限邀請註冊用戶跟單」硬體鎖，未綁碼帳號輸入跟單口令會被系統自動攔截。
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-400" data-i18n="st1_tip">
+              💡 <strong>為什麼必須用專屬碼？</strong> Bitget 私域帶單已開啟官方「僅限邀請註冊用戶跟單」硬體鎖；若你只做自營交易不跟單，綁碼後同樣直接生效永久 20% 退佣。
             </div>
           </div>
           <div class="flex flex-col sm:flex-row gap-2">
-            <button onclick="openExchangeSignup()" class="flex-1 px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs text-center transition shadow-lg shadow-emerald-500/20">
+            <button onclick="openExchangeSignup()" class="flex-1 px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs text-center transition shadow-lg shadow-emerald-500/20" data-i18n="st1_btn_go">
               🚀 前往 Bitget 專屬註冊 →
             </button>
-            <button onclick="copyInviteCode()" class="px-3.5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs transition">
+            <button onclick="copyInviteCode()" class="px-3.5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs transition" data-i18n="st1_btn_cp">
               複製優惠碼
             </button>
           </div>
@@ -191,26 +340,27 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-black">STEP 02</span>
-              <span class="text-[11px] text-slate-400">防 10U 測試號佔滿 100 席</span>
+              <span class="text-[11px] text-amber-300 font-semibold" data-i18n="st2_guard">嚴防小號佔滿 100 席</span>
             </div>
-            <h3 class="text-lg font-black text-white">輸入你的 Bitget UID 產生驗證碼</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              於 Bitget App 左上角頭像複製你的 <strong>UID</strong>，並在合約/跟單帳戶準備好預計跟單資金（建議 ≥ <span data-cfg="minCopyCapitalUsdt">200</span> USDT），於下方一鍵產生審核訊息：
+            <h3 class="text-lg font-black text-white" data-i18n="st2_h3">輸入你的 Bitget UID 產生驗證碼</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="st2_p">
+              Bitget 私域池上限 100 席且退訂不釋放舊名額。請於合約/跟單帳戶準備建議跟單資金（<strong class="text-emerald-300"><span data-cfg="minCopyCapitalUsdt">1,000~2,000</span> USDT</strong>），複製左上角頭像 <strong>UID</strong> 產生審核口令：
             </p>
             <div class="space-y-2">
               <input
                 id="uid-input"
                 type="text"
                 inputmode="numeric"
+                data-i18n-ph="uid_ph"
                 placeholder="輸入你的 Bitget UID（例如：8192039481）"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-mono text-white placeholder:text-slate-500"
               />
-              <div id="uid-preview" class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-[11px] text-slate-400 mono break-all">
+              <div id="uid-preview" class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-[11px] text-slate-400 mono break-all" data-i18n="uid_prev_empty">
                 輸入 UID 後點擊下方按鈕，自動複製完整申請口令…
               </div>
             </div>
           </div>
-          <button onclick="copyUidApplication()" class="w-full px-4 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs transition shadow-lg shadow-cyan-500/20">
+          <button onclick="copyUidApplication()" class="w-full px-4 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs transition shadow-lg shadow-cyan-500/20" data-i18n="st2_btn">
             📋 一鍵複製 UID 審核訊息
           </button>
         </div>
@@ -220,23 +370,23 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="px-2.5 py-1 rounded-lg bg-violet-500/20 text-violet-300 text-xs font-black">STEP 03</span>
-              <span class="text-[11px] text-emerald-300 font-bold">Discord / TG 雙軌並行</span>
+              <span class="text-[11px] text-emerald-300 font-bold" data-i18n="st3_tag">Discord / TG 雙軌並行</span>
             </div>
-            <h3 class="text-lg font-black text-white">進群貼上 UID → 秒領私域自動跟單頁</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-lg font-black text-white" data-i18n="st3_h3">進群貼上 UID → 秒領私域自動跟單頁</h3>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="st3_p">
               任選你習慣的 <strong>Discord</strong> 或 <strong>Telegram</strong> 進入審核區貼上剛剛複製的 UID，核對無誤立即發送<strong>「Bitget 官方私域帶單專屬連結 ＋ 8 位數口令」</strong>：
             </p>
-            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 space-y-1">
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 space-y-1" data-i18n="st3_steps">
               <div>1️⃣ 點開專屬連結自動跳轉 Bitget 官方跟單頁</div>
               <div>2️⃣ 輸入 8 位口令 → 設定單筆比例與<strong>總止損保護線（建議 15%–25%）</strong></div>
               <div>3️⃣ 按下確認，系統即 24 小時全自動同步開平倉！</div>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button onclick="openCommunity('discord')" class="px-3.5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs transition shadow-lg shadow-indigo-500/20">
+            <button onclick="openCommunity('discord')" class="px-3.5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs transition shadow-lg shadow-indigo-500/20" data-i18n="st3_dc">
               🟣 進 Discord 解鎖跟單
             </button>
-            <button onclick="openCommunity('telegram')" class="px-3.5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition shadow-lg shadow-sky-500/20">
+            <button onclick="openCommunity('telegram')" class="px-3.5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition shadow-lg shadow-sky-500/20" data-i18n="st3_tg">
               🔵 進 Telegram 解鎖跟單
             </button>
           </div>
@@ -248,24 +398,22 @@
     <section id="live-pk-board" class="glow-card rounded-3xl p-6 sm:p-8 space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
         <div>
-          <span class="text-xs font-bold text-cyan-300 uppercase tracking-wider">SEASON 01 LIVE ARENA · 3 大 AI vs 低頻守關池 30 天隔離盲測</span>
-          <h2 class="text-2xl font-black text-white mt-1">《ChatGPT vs Claude vs Gemini vs 低頻守關池》戰況儀表板</h2>
+          <span class="text-xs font-bold text-cyan-300 uppercase tracking-wider" data-i18n="pk_eyebrow">SEASON 01 LIVE ARENA · 3 大 AI vs 低頻守關池 30 天隔離盲測</span>
+          <h2 class="text-2xl font-black text-white mt-1" data-i18n="pk_h2">《ChatGPT vs Claude vs Gemini vs 低頻守關池》戰況儀表板</h2>
           <p class="text-xs text-slate-400 mt-1" id="pk-meta-text">起始本金各 $1,000 USDT · 強制計入雙邊手續費與滑點 · 由自動化腳本 ai_pk_daily_runner.py 產出</p>
         </div>
-        <a href="#unlock-steps" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 font-black text-xs transition whitespace-nowrap">
+        <a href="#unlock-steps" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 font-black text-xs transition whitespace-nowrap" data-i18n="pk_cta">
           🛡️ 領 20% 減免碼跟跑「低頻守關池」 →
         </a>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Left: 5 Contestant Cards & Fee Erosion Bars -->
         <div id="pk-cards-box" class="lg:col-span-7 space-y-2.5"></div>
 
-        <!-- Right: Multi-Line SVG Trend & Key Takeaway -->
         <div class="lg:col-span-5 rounded-2xl bg-slate-950/90 border border-slate-800 p-5 flex flex-col justify-between gap-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-white">📈 近期淨值走勢對比（USDT）</span>
+              <span class="text-xs font-extrabold text-white" data-i18n="pk_chart_title">📈 近期淨值走勢對比（USDT）</span>
               <span id="pk-btc-delta" class="text-[11px] font-mono text-rose-300">同期 BTC -17.60%</span>
             </div>
             <div id="pk-svg-chart" class="w-full h-48"></div>
@@ -273,8 +421,8 @@
           </div>
 
           <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-slate-200 leading-relaxed space-y-1">
-            <div class="font-black text-amber-300">💡 為什麼高頻 AI 賺再多也很危險？</div>
-            <p class="text-[11px] text-slate-300">
+            <div class="font-black text-amber-300" data-i18n="pk_tip_t">💡 為什麼高頻 AI 賺再多也很危險？</div>
+            <p class="text-[11px] text-slate-300" data-i18n="pk_tip_p">
               看上方手續費血條：<strong class="text-white">ChatGPT 30 天狂刷 79 筆，光手續費就噴掉 $110.72（吃掉 11.1% 本金）</strong>；而同場 BTC 大跌 <strong class="text-rose-300">-17.60%</strong> 期間，<strong class="text-emerald-300">低頻風控守關池（含 Bitget 20% 減免）僅出手 8 次、手續費僅 $7.57、空倉避險將回撤鎖在 12.87%</strong>！
             </p>
           </div>
@@ -286,15 +434,15 @@
     <section id="autopsy-board" class="space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">STRATEGY AUTOPSY LEADERBOARD · 6,570 根真實 4H K 線嚴格驗屍</span>
-          <h2 class="text-2xl font-black text-white mt-1">《AI 與熱門交易戰法真實回測驗屍榜》</h2>
-          <p class="text-xs text-slate-400 mt-1">所有策略一律以 $1,000 本金計入雙邊手續費、滑點與隨機擲硬幣基準測試；過不了基準一律標紅淘汰，絕不拿未驗證策略開跟單。</p>
+          <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider" data-i18n="ab_eyebrow">STRATEGY AUTOPSY LEADERBOARD · 6,570 根真實 4H K 線嚴格驗屍</span>
+          <h2 class="text-2xl font-black text-white mt-1" data-i18n="ab_h2">《AI 與熱門交易戰法真實回測驗屍榜》</h2>
+          <p class="text-xs text-slate-400 mt-1" data-i18n="ab_sub">所有策略一律以 $1,000 本金計入雙邊手續費、滑點與隨機擲硬幣基準測試；過不了基準一律標紅淘汰，絕不拿未驗證策略開跟單。</p>
         </div>
         <div class="flex flex-wrap gap-2 text-xs">
-          <button data-filter="all" class="filter-pill active px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 transition">全部實測 (9)</button>
-          <button data-filter="pass" class="filter-pill px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-emerald-300 transition">🟢 驗屍倖存・開放跟單 (1)</button>
-          <button data-filter="fail" class="filter-pill px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-rose-300 transition">🔴 已驗屍淘汰 (7)</button>
-          <button data-filter="bench" class="filter-pill px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 transition">⚪ 擲硬幣基準 (1)</button>
+          <button data-filter="all" class="filter-pill active px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 transition" data-i18n="flt_all">全部實測 (9)</button>
+          <button data-filter="pass" class="filter-pill px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-emerald-300 transition" data-i18n="flt_pass">🟢 驗屍倖存・開放跟單 (1)</button>
+          <button data-filter="fail" class="filter-pill px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-rose-300 transition" data-i18n="flt_fail">🔴 已驗屍淘汰 (7)</button>
+          <button data-filter="bench" class="filter-pill px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 transition" data-i18n="flt_bench">⚪ 擲硬幣基準 (1)</button>
         </div>
       </div>
 
@@ -302,17 +450,17 @@
         <table class="w-full text-left text-xs min-w-[880px]">
           <thead class="bg-slate-900/90 text-slate-400 border-b border-slate-800">
             <tr>
-              <th class="p-4">評級 / 集數</th>
-              <th class="p-4">策略 / 機器人名稱</th>
-              <th class="p-4">測試區間與真實樣本</th>
-              <th class="p-4">實測淨報酬（含費）</th>
-              <th class="p-4">手續費磨損 / 致命傷診斷</th>
-              <th class="p-4 text-right">操作 / 原始碼</th>
+              <th class="p-4" data-i18n="th_grade">評級 / 集數</th>
+              <th class="p-4" data-i18n="th_name">策略 / 機器人名稱</th>
+              <th class="p-4" data-i18n="th_win">測試區間與真實樣本</th>
+              <th class="p-4" data-i18n="th_net">實測淨報酬（含費）</th>
+              <th class="p-4" data-i18n="th_diag">手續費磨損 / 致命傷診斷</th>
+              <th class="p-4 text-right" data-i18n="th_act">操作 / 原始碼</th>
             </tr>
           </thead>
           <tbody id="autopsy-tbody" class="divide-y divide-slate-800/80 mono">
             <!-- Row 1: Survivor (+79.08%) -->
-            <tr data-cat="pass" class="bg-emerald-950/20 hover:bg-emerald-950/35 transition">
+            <tr data-cat="pass" class="bg-emerald-950/20 hover:bg-emerald-950/35 transition" data-i18n="row_1">
               <td class="p-4">
                 <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-black text-[11px]">🟢 驗屍倖存</span>
                 <div class="text-[10px] text-slate-400 mt-1">Season 01 主力池</div>
@@ -340,7 +488,7 @@
             </tr>
 
             <!-- Row 2: Coin flip benchmark -->
-            <tr data-cat="bench" class="hover:bg-slate-900/60 transition">
+            <tr data-cat="bench" class="hover:bg-slate-900/60 transition" data-i18n="row_2">
               <td class="p-4">
                 <span class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-bold text-[11px]">⚪ 照妖鏡基準</span>
                 <div class="text-[10px] text-slate-400 mt-1">EP 01 / EP 03 對照</div>
@@ -368,7 +516,7 @@
             </tr>
 
             <!-- Row 3: BeeBots Fail -->
-            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition" data-i18n="row_3">
               <td class="p-4">
                 <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 驗屍淘汰</span>
                 <div class="text-[10px] text-slate-400 mt-1">EP 01 拆解主角</div>
@@ -394,7 +542,7 @@
             </tr>
 
             <!-- Row 4: EMA 9/21 Fail -->
-            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition" data-i18n="row_4">
               <td class="p-4">
                 <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 驗屍淘汰</span>
                 <div class="text-[10px] text-slate-400 mt-1">EP 03 指標驗屍 #1</div>
@@ -422,7 +570,7 @@
             </tr>
 
             <!-- Row 5: RSI 30/70 Fail -->
-            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition" data-i18n="row_5">
               <td class="p-4">
                 <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 驗屍淘汰</span>
                 <div class="text-[10px] text-slate-400 mt-1">EP 03 指標驗屍 #2</div>
@@ -450,7 +598,7 @@
             </tr>
 
             <!-- Row 6: Bollinger 20,2 Fail -->
-            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition" data-i18n="row_6">
               <td class="p-4">
                 <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 驗屍淘汰</span>
                 <div class="text-[10px] text-slate-400 mt-1">EP 03 指標驗屍 #3</div>
@@ -478,7 +626,7 @@
             </tr>
 
             <!-- Row 7: MACD Auto Flip Fail -->
-            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition" data-i18n="row_7">
               <td class="p-4">
                 <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 驗屍淘汰</span>
                 <div class="text-[10px] text-slate-400 mt-1">EP 03 指標驗屍 #4</div>
@@ -506,7 +654,7 @@
             </tr>
 
             <!-- Row 8: Martingale Trap -->
-            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition" data-i18n="row_8">
               <td class="p-4">
                 <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 驗屍淘汰</span>
                 <div class="text-[10px] text-slate-400 mt-1">帶單廣場常見陷阱</div>
@@ -534,7 +682,7 @@
             </tr>
 
             <!-- Row 9: Phishing Scam Bots -->
-            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition" data-i18n="row_9">
               <td class="p-4">
                 <span class="px-2.5 py-1 rounded-full bg-rose-600/30 border border-rose-400 text-rose-200 font-black text-[11px]">🚨 詐騙警報</span>
                 <div class="text-[10px] text-slate-400 mt-1">15 支矩陣號打假</div>
@@ -566,8 +714,8 @@
     <!-- SECTION 4: RISK CONTROL & FAQ -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
       <div class="glow-card rounded-3xl p-6 space-y-3">
-        <h3 class="text-base font-black text-white">🛡️ 跟單前必讀：我們要求每位群友必設的 3 道保命符</h3>
-        <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+        <h3 class="text-base font-black text-white" data-i18n="s4_l_h3">🛡️ 跟單前必讀：我們要求每位群友必設的 3 道保命符</h3>
+        <ul class="text-xs text-slate-300 space-y-2 leading-relaxed" data-i18n="s4_l_ul">
           <li>• <strong class="text-white">1. 只用閒置風險資金：</strong>量化與趨勢策略必有連續回撤期（Drawdown），嚴禁借貸或拿生活費跟單。</li>
           <li>• <strong class="text-white">2. 在 Bitget 跟單頁必設「最大止損比例」：</strong>進群領取口令時會附圖文教學，請務必在自己的 Bitget 跟單設定中勾選帳戶總止損線（例如 15%–25%），把最終風控權握在自己手裡。</li>
           <li>• <strong class="text-white">3. 不神化勝率、看長期盈虧比：</strong>趨勢突破策略勝率通常落在 40%–52%，靠「小虧砍單、大波段鎖利」拉開正期望值，無法接受單筆正常停損者請勿跟單。</li>
@@ -575,18 +723,18 @@
       </div>
 
       <div class="glow-card rounded-3xl p-6 space-y-3">
-        <h3 class="text-base font-black text-white">⚖️ 透明利益揭露與免綁碼替代方案（NFA）</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          本頁標示 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-200">[推薦連結]</code> 之按鈕為 Bitget 合夥人推廣連結（總額度 <span data-cfg="partnerTotalTierPct">50%</span>：其中 <strong class="text-emerald-300" data-cfg="userFeeRebatePct">20%</strong> 設定為用戶交易手續費自動減免返還，餘額為團隊工具維護分潤；官方帶單僅於跟單者結算獲利時依平台規則分潤，<strong>絕不接吃客損 / B-Book 虧損分成</strong>）。
+        <h3 class="text-base font-black text-white" data-i18n="s4_r_h3">⚖️ 透明利益揭露與免綁碼替代方案（NFA）</h3>
+        <p class="text-xs text-slate-300 leading-relaxed" data-i18n="s4_r_p1">
+          本頁標示 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-200">[推薦連結]</code> 之按鈕為 Bitget 合夥人推廣連結（總額度 <span data-cfg="partnerTotalTierPct">50%</span>：其中 <strong class="text-emerald-300" data-cfg="userFeeRebatePct">20%</strong> 設定為用戶交易手續費自動減免返還，餘額為團隊工具維護分潤；官方帶單僅於跟單者結算獲利時依平台規則分潤，老手自營通道 0 獲利抽成，<strong>絕不接吃客損 / B-Book 虧損分成</strong>）及 Hyperliquid 官方 <span data-cfg="hlUserDiscountPct">4%</span> 手續費折扣連結。
         </p>
-        <p class="text-xs text-slate-400 leading-relaxed">
-          不想綁定任何推薦碼？你依然可以 100% 免費無限制閱讀本頁所有戰法驗屍數據、使用 <a href="./audit.html" class="text-emerald-400 underline">3 秒紅綠燈鏈上體檢站</a>，並進群免費下載開源 Python 回測腳本自行研究。所有內容均非投資建議（NFA），亦不涉及台美股證券投顧業務。詳見 <a href="./disclosure.html" class="text-amber-300 underline">《完整利益揭露與透明原則》</a>。
+        <p class="text-xs text-slate-400 leading-relaxed" data-i18n="s4_r_p2">
+          不想綁定任何推薦碼？你依然可以 100% 免費無限制使用本頁大戶手續費計算機（本地解析 CSV 零上傳）、閱讀所有戰法驗屍數據、使用 <a href="./audit.html" class="text-emerald-400 underline">3 秒紅綠燈鏈上體檢站</a>，並進群免費下載開源 Python 回測腳本。所有內容均非投資建議（NFA），詳見 <a href="./disclosure.html" class="text-amber-300 underline">《完整利益揭露與透明原則》</a>。
         </p>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-800/80 py-6 text-center text-[11px] text-slate-500">
+  <footer class="border-t border-slate-800/80 py-6 text-center text-[11px] text-slate-500" data-i18n="footer_html">
     公開歷史數據回測與鏈上查帳研究站 · 非投資建議（NFA）·
     <a href="./copy.html" class="text-emerald-400 hover:underline">策略驗屍榜 &amp; 自動跟單</a> ·
     <a href="./audit.html" class="hover:text-slate-300">3秒鏈上體檢</a> ·
@@ -595,26 +743,214 @@
 
   <script>
     const CFG = window.FUNNEL_CONFIG || {};
+    const I18N = window.FUNNEL_I18N;
+    const t = (zh, en) => (I18N && I18N.getLang() === "en" ? en : zh);
 
-    function applyConfig() {
-      document.querySelectorAll("[data-cfg]").forEach((el) => {
-        const k = el.getAttribute("data-cfg");
-        if (CFG[k] !== undefined && CFG[k] !== "") {
-          el.textContent = CFG[k];
-        }
-      });
-      if (CFG.bitgetInviteCode) {
-        document.getElementById("hero-code").textContent = CFG.bitgetInviteCode;
-      }
-    }
+    const COPY_EN = {
+      __title: "Strategy Autopsy × Whale Fee Bleed Calculator × Official Copy Pool | On-Chain Autopsy Lab",
+      nav_copy: "🔥 Strategy Autopsy & Copy Pool",
+      nav_calc: "🩸 Whale Fee Calculator",
+      nav_audit: "🚦 3-Sec Whale Audit",
+      nav_disc: "⚖️ Disclosure",
+      hero_badge: '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Fee-Adjusted Backtest Autopsy × 20% Auto Fee Rebate × Official Bitget Private Pool',
+      hero_h1: '90% of Traders Don\'t Lose to Price—They Bleed Out to Fees.<br class="hidden sm:block" />Reclaim <span class="text-emerald-400">20% Fee Rebate</span> &amp; Follow <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Autopsy-Verified Low-Freq Strategies</span>',
+      hero_p: 'EP 01 live proof: a high-frequency AI churned <strong class="text-white">$72,000 notional on $999 capital (72x turnover)</strong> and lost <strong class="text-rose-400">-21.4%</strong> in 30 days—beaten by a random coin flip. Whether you want hands-free low-leverage copy trading (<strong class="text-emerald-300">$1,000 creator skin-in-the-game</strong>) or pure 20% fee rebates for your own high-volume / API trades, measure your annual fee bleed in 1 second below.',
+      hero_btn_calc: '🩸 1-Sec Whale Fee Bleed Calculator + <span data-cfg="userFeeRebatePct">20%</span> Rebate →',
+      hero_btn_copy: "⚡ Unlock 100-Seat Private Copy Pool",
+      hero_btn_board: "📊 View Strategy Autopsy Leaderboard",
+      card_title: "Bitget Exclusive Fee Rebate Code",
+      ref_tag: "[Referral]",
+      ref_tag_s1: "[Referral]",
+      card_code_lbl: "Invite Code (Valid for Self-Trading VIP & Copy Pool)",
+      btn_copy_one: "Copy Code",
+      card_r1: "Permanent Auto Fee Rebate",
+      card_r2: "Suggested Copy Capital",
+      card_r3: "Private Pool Seats Remaining",
+      seat_unit: "left",
+      card_note: "* Self-directed & API whales get permanent 20% auto fee rebates immediately without joining the copy pool (0% profit cut, doesn't use the 100 seats). Copy-pool passcodes are issued via DC/TG after UID check.",
+      calc_eyebrow: "🩸 WHALE FEE BLEED CALCULATOR · STOP OVERPAYING EXCHANGES",
+      calc_priv_pill: "🔒 100% Local Browser Parsing · Zero Server Upload",
+      calc_h2: "Drag the Slider or Drop Your Exchange CSV: See Your 1-Year Fee Bleed in 1 Second",
+      calc_sub: "At 10x leverage, $10,000 margin traded 10 round-trips/month = $2,000,000 monthly notional volume—silently draining $10,000+ a year in standard Taker fees.",
+      mode_slider: "🎚️ Monthly Volume Slider",
+      mode_csv: "📂 Local CSV Statement Parser",
+      lbl_monthly_vol: "Estimated Monthly Perpetual Trading Volume (Open + Close Leveraged Notional)",
+      pre_250k: "$250K / mo (Active Retail)",
+      pre_2m: "$2M / mo (Swing Trader)",
+      pre_6m: "$6M / mo (Intraday Pro)",
+      pre_25m: "$25M / mo (Quant / API Whale)",
+      lbl_fee_tier: "Baseline Execution Fee Tier:",
+      rate_taker: "Market Taker 0.05%",
+      rate_blend: "Blended 0.04%",
+      rate_maker: "Limit Maker 0.02%",
+      csv_drop_title: "Drop Binance / Bitget / Bybit / OKX / Hyperliquid Trade CSV Here",
+      csv_drop_sub: 'Multi-file supported · Parsed 100% inside local browser memory (FileReader) — <strong class="text-emerald-300">zero uploads, works completely offline</strong>',
+      csv_btn_demo: "⚡ No CSV handy? Load Realistic 30-Day Whale Demo CSV",
+      csv_waiting: "No CSV loaded yet (loading a CSV overrides the estimate below)",
+      res_bleed_lbl: "🩸 1-Year Exchange Fee Bleed",
+      res_save_lbl: "💰 Saved/Yr with 20% Auto-Rebate",
+      res_onchain_lbl: "🦊 On-Chain No-KYC Option",
+      res_onchain_sub: 'Hyperliquid low base fee + <span data-cfg="hlUserDiscountPct">4%</span> off',
+      vip_badge: "🐋 Veteran / API Whale No-Copy VIP Track",
+      vip_match: "VIP Rebate Tier Active",
+      vip_h3: "Trade Your Own Edge or Quant API? Skip Copy Trading—Keep 100% PnL + Lock 20% Fee Rebate!",
+      vip_desc: 'Experienced traders (<strong class="text-white">≥ $<span data-cfg="vipMinCapitalUsdt">10,000</span> USDT</strong> or high-turnover API bots) don\'t need to copy anyone or share 10% profit: registering with our partner code activates <strong>permanent <span data-cfg="userFeeRebatePct">20%</span> auto fee cashback on all self-directed trades</strong> without consuming our 100 retail copy seats.',
+      vip_bullets: `
+        <li>✅ <strong>Keep 100% of Your Trading Profits:</strong> Pure trading-fee cashback, 0% copy profit share</li>
+        <li>✅ <strong>CCXT / TradingView / Sub-Accounts Ready:</strong> Works on API bots &amp; manual perps</li>
+        <li>✅ <strong>Dual Venue Choice:</strong> Bitget 20% CEX rebate OR Hyperliquid 4% No-KYC on-chain discount</li>
+      `,
+      vip_btn_bg: "🏦 Activate Bitget 20% Self-Trading Rebate (No Copy · API Ready) [Referral] →",
+      vip_btn_hl: "🦊 Hyperliquid 4% On-Chain Discount [Referral]",
+      vip_btn_dm: "📋 Copy VIP Tier Concierge Message",
+      s1_eyebrow: "WHY JOIN PRIVATE POOL · 4 HARDCORE ADVANTAGES",
+      s1_h2: "Why Smart Viewers Bind the Rebate Code Before Entering the Guard Pool",
+      r1_tag: "01 · Instant Cost Stop-Loss",
+      r1_h3: 'Permanent <span data-cfg="userFeeRebatePct">20%</span> Trading Fee Rebate',
+      r1_p: "Fee drag is the #1 silent killer of systematic traders. Binding the partner code automatically rebates 20% of every trade's fee straight back to your account.",
+      r2_tag: "02 · Official Native Copy Engine",
+      r2_h3: "No API Keys Handed Over · Self-Custody in Your CEX Account",
+      r2_p: "100% powered by <strong>Bitget Official Private Copy Trading</strong>. Funds stay in your own account; set a hard account stop-loss or pause in one click anytime.",
+      r3_tag: "03 · Live Risk Alerts + Open Code",
+      r3_h3: "Discord + TG Macro Alerts & Python Scripts",
+      r3_p: "Download every episode's Python backtest engine and green-light whale watchlist for free, plus get pre-CPI/FOMC de-leveraging alerts in real time.",
+      r4_tag: "04 · 100% Aligned Incentives",
+      r4_h3: "$1,000 Co-Invested · Zero Predatory B-Book",
+      r4_p: 'Creator trades real capital in the exact same pool. Official copy profit-sharing charges <strong>$0 when followers are in drawdown</strong>, governed by our <a href="./disclosure.html" class="text-amber-300 underline">4 Anti-Predatory Rules</a>.',
+      s2_eyebrow: "3-STEP AUTO COPY · DEPLOY IN 3 MINUTES",
+      s2_h2: "3 Steps to Lock Your 20% Fee Rebate & Join the 100-Seat Private Guard Pool",
+      s2_cap_badge: 'Suggested Copy Capital: <strong class="text-emerald-300" data-cfg="minCopyCapitalUsdt">1,000~2,000</strong> USDT (Protects 100 Seats &amp; Lot Precision)',
+      st1_h3: "Register on Bitget with Partner Code",
+      st1_p: 'Sign up via the link below (or enter code <strong class="text-emerald-300 mono" data-cfg="bitgetInviteCode">ALPHA20</strong> in the Bitget App) to permanently bind your <strong class="text-white" data-cfg="userFeeRebatePct">20%</strong> fee rebate and complete KYC.',
+      st1_tip: "💡 <strong>Why is the code required?</strong> Our Bitget Private Pool enables the official invite-only hardware lock. Self-directed traders also get the 20% auto-rebate immediately upon binding.",
+      st1_btn_go: "🚀 Sign Up on Bitget →",
+      st1_btn_cp: "Copy Code",
+      st2_guard: "Protects 100 Lifetime Seats",
+      st2_h3: "Enter Your Bitget UID to Generate Verification",
+      st2_p: 'Bitget private pools cap at 100 lifetime seats. Fund your futures/copy wallet with <strong class="text-emerald-300"><span data-cfg="minCopyCapitalUsdt">1,000~2,000</span> USDT</strong>, copy your numeric <strong>UID</strong>, and generate your verification message:',
+      uid_ph: "Enter your numeric Bitget UID (e.g. 8192039481)",
+      uid_prev_empty: "Enter your UID and click below to copy your verification request…",
+      st2_btn: "📋 Copy UID Verification Message",
+      st3_tag: "Discord & Telegram Live",
+      st3_h3: "Paste UID in Discord/TG → Receive 8-Digit Pool Passcode",
+      st3_p: 'Paste your copied UID message into our <strong>Discord</strong> or <strong>Telegram</strong> verification channel to receive the <strong>official Bitget private copy link + 8-digit passcode</strong>:',
+      st3_steps: `
+        <div>1️⃣ Open the official Bitget private copy link</div>
+        <div>2️⃣ Enter the 8-digit passcode → set allocation &amp; <strong>Hard Total Stop-Loss (15%–25% recommended)</strong></div>
+        <div>3️⃣ Confirm to sync entries &amp; exits automatically 24/7!</div>
+      `,
+      st3_dc: "🟣 Verify on Discord",
+      st3_tg: "🔵 Verify on Telegram",
+      pk_eyebrow: "SEASON 01 LIVE ARENA · 3 LLMs vs LOW-FREQ GUARD POOL (30D BLIND TEST)",
+      pk_h2: "ChatGPT vs Claude vs Gemini vs Low-Freq Guard Pool Scoreboard",
+      pk_cta: "🛡️ Lock 20% Rebate & Follow Guard Pool →",
+      pk_chart_title: "📈 30-Day Net Equity Curve (USDT)",
+      pk_tip_t: "💡 Why High-Frequency AI Bots Bleed Out Over Time",
+      pk_tip_p: 'Look at the fee bars: <strong class="text-white">ChatGPT fired 79 trades in 30 days and burned $110.72 in fees alone (11.1% of principal!)</strong>. While BTC plunged <strong class="text-rose-300">-17.60%</strong>, our <strong class="text-emerald-300">Low-Freq Guard Pool (with 20% Bitget rebate) took only 8 trades, paid just $7.57 in fees, and capped max drawdown at 12.87%</strong>!',
+      ab_eyebrow: "STRATEGY AUTOPSY LEADERBOARD · 6,570 REAL 4H CANDLES TESTED",
+      ab_h2: "AI & Viral Trading Strategy Fee-Adjusted Autopsy Leaderboard",
+      ab_sub: "Every strategy starts with $1,000, full round-trip fees, slippage, and a 10,000-run random coin-flip benchmark. Anything losing to a coin flip is eliminated.",
+      flt_all: "All Tested (9)",
+      flt_pass: "🟢 Autopsy Survivor · Open (1)",
+      flt_fail: "🔴 Eliminated (7)",
+      flt_bench: "⚪ Coin-Flip Benchmark (1)",
+      th_grade: "Verdict / Episode",
+      th_name: "Strategy / Bot Name",
+      th_win: "Test Window & Sample",
+      th_net: "Net Return (After Fees)",
+      th_diag: "Fee Drag / Cause of Death",
+      th_act: "Action / Code",
+      row_1: `
+        <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-black text-[11px]">🟢 SURVIVOR</span><div class="text-[10px] text-slate-400 mt-1">Season 01 Guard Pool</div></td>
+        <td class="p-4 font-sans"><div class="font-black text-sm text-white">Low-Freq Trend Filter + ATR Ratchet Trailing Stop</div><div class="text-[11px] text-emerald-300 mt-0.5">BTC / ETH liquid majors only · ≤ 2x–3x lev · Hard stop-loss</div></td>
+        <td class="p-4 text-slate-300 font-sans">2023-12 ~ 2026-12 (3Y)<br/><span class="text-cyan-300 font-bold">6,570 4H candles + $1,000 live</span></td>
+        <td class="p-4"><div class="text-sm font-black text-emerald-400">+79.08% ($1,790.81)</div><div class="text-[11px] text-emerald-300 font-sans">With 20% rebate: <strong>$1,829.66 (+$38.85)</strong></div></td>
+        <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed"><strong>Only 67 trades in 3 years (23.55% MDD)!</strong> Sits flat through chop &amp; bear regimes; ratchets winners with zero Martingale averaging down.</td>
+        <td class="p-4 text-right font-sans"><a href="#unlock-steps" class="inline-block px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">⚡ Unlock Copy Pool</a></td>
+      `,
+      row_2: `
+        <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-bold text-[11px]">⚪ BENCHMARK</span><div class="text-[10px] text-slate-400 mt-1">EP 01 / EP 03 Baseline</div></td>
+        <td class="p-4 font-sans"><div class="font-bold text-sm text-white">Python 10,000-Run Random Coin-Flip Bot</div><div class="text-[11px] text-slate-400 mt-0.5">Random Long/Short/Flat (full 2-way fees &amp; slippage)</div></td>
+        <td class="p-4 text-slate-300">30D Daily &amp; 3Y 4H<br/><span class="text-[11px] text-slate-400 font-sans">Monte Carlo Control Group</span></td>
+        <td class="p-4"><div class="text-sm font-black text-cyan-300">30D -2.82% / 3Y -25.71%</div><div class="text-[11px] text-slate-400 font-sans">31.9% random runs profitable</div></td>
+        <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed"><strong>Beat high-freq AI (-21.4%) 100% of the time &amp; crushed 4 viral YT indicators over 3 years!</strong></td>
+        <td class="p-4 text-right font-sans"><button onclick="openCommunity('discord')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-xs border border-slate-700 transition">Get Python Code</button></td>
+      `,
+      row_3: `
+        <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 ELIMINATED</span><div class="text-[10px] text-slate-400 mt-1">EP 01 Case Study</div></td>
+        <td class="p-4 font-sans"><div class="font-bold text-sm text-white">High-Freq Multi-Agent AI Bot (BeeBots / Jev)</div><div class="text-[11px] text-slate-400 mt-0.5">300 checks/min + LLM rewrote rules 29 times</div></td>
+        <td class="p-4 text-slate-300">2026-09-25 ~ 10-25<br/><span class="text-[11px] text-slate-400 font-sans">$999 Live Money (Creator Magic)</span></td>
+        <td class="p-4"><div class="text-sm font-black text-rose-400">-21.4% (-25.4% w/ API)</div><div class="text-[11px] text-slate-400 font-sans">40% WR · Ended at $785.16</div></td>
+        <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed"><strong>Churned $72,000 volume on $999 (72.1x turnover)!</strong> Fees exceeded gross edge by 4.6x—death by a thousand cuts.</td>
+        <td class="p-4 text-right font-sans"><span class="px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-300 text-[11px] font-bold">Do Not Copy</span></td>
+      `,
+      row_4: `
+        <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 ELIMINATED</span><div class="text-[10px] text-slate-400 mt-1">EP 03 Autopsy #1</div></td>
+        <td class="p-4 font-sans"><div class="font-bold text-sm text-white">Viral EMA 9/21 Golden/Death Cross Auto-Flip</div><div class="text-[11px] text-slate-400 mt-0.5">Classic YouTube dual-EMA always-in-market flip</div></td>
+        <td class="p-4 text-slate-300">2023-12 ~ 2026-12 (3Y)<br/><span class="text-[11px] text-slate-400 font-sans">6,570 BTCUSDT 4H candles</span></td>
+        <td class="p-4"><div class="text-sm font-black text-rose-400">-44.48% ($555.21)</div><div class="text-[11px] text-slate-400 font-sans">29.9% WR · 69.64% MDD</div></td>
+        <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed"><strong>292 trades burned $489.31 in fees (nearly 50% of principal)!</strong> Pure charity work for the exchange.</td>
+        <td class="p-4 text-right font-sans"><button onclick="openCommunity('discord')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition">Full Report</button></td>
+      `,
+      row_5: `
+        <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 ELIMINATED</span><div class="text-[10px] text-slate-400 mt-1">EP 03 Autopsy #2</div></td>
+        <td class="p-4 font-sans"><div class="font-bold text-sm text-white">RSI 30/70 Mean-Reversion Knife-Catcher</div><div class="text-[11px] text-slate-400 mt-0.5">Retail favorite "high win-rate" counter-trend setup</div></td>
+        <td class="p-4 text-slate-300">2023-12 ~ 2026-12 (3Y)<br/><span class="text-[11px] text-slate-400 font-sans">6,570 BTCUSDT 4H candles</span></td>
+        <td class="p-4"><div class="text-sm font-black text-rose-400">-53.14% ($468.56)</div><div class="text-[11px] text-amber-300 font-sans">61.7% Win Rate yet -53%!</div></td>
+        <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed"><strong>Proof high win-rate can still bankrupt you:</strong> won 61.7% of 94 trades, then got steamrolled during breakout trends (64.66% MDD).</td>
+        <td class="p-4 text-right font-sans"><button onclick="openCommunity('discord')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition">Full Report</button></td>
+      `,
+      row_6: `
+        <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 ELIMINATED</span><div class="text-[10px] text-slate-400 mt-1">EP 03 Autopsy #3</div></td>
+        <td class="p-4 font-sans"><div class="font-bold text-sm text-white">Bollinger Bands (20, 2σ) Band-Fade Bot</div><div class="text-[11px] text-slate-400 mt-0.5">Common range-grid &amp; fade bot logic</div></td>
+        <td class="p-4 text-slate-300">2023-12 ~ 2026-12 (3Y)<br/><span class="text-[11px] text-slate-400 font-sans">6,570 BTCUSDT 4H candles</span></td>
+        <td class="p-4"><div class="text-sm font-black text-rose-400">-69.43% ($305.66)</div><div class="text-[11px] text-amber-300 font-sans">63.8% WR · 74.40% MDD</div></td>
+        <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">Scalps 1%–2% wins in chop for a 63.8% win rate, then surrenders 3 years of gains in a single BTC breakout impulse.</td>
+        <td class="p-4 text-right font-sans"><button onclick="openCommunity('discord')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition">Full Report</button></td>
+      `,
+      row_7: `
+        <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 ELIMINATED</span><div class="text-[10px] text-slate-400 mt-1">EP 03 Autopsy #4</div></td>
+        <td class="p-4 font-sans"><div class="font-bold text-sm text-white">MACD Histogram Zero-Cross Auto-Reversal</div><div class="text-[11px] text-slate-400 mt-0.5">Unfiltered long/short flip on every histogram cross</div></td>
+        <td class="p-4 text-slate-300">2023-12 ~ 2026-12 (3Y)<br/><span class="text-[11px] text-slate-400 font-sans">6,570 BTCUSDT 4H candles</span></td>
+        <td class="p-4"><div class="text-sm font-black text-rose-400">-69.45% ($305.54)</div><div class="text-[11px] text-slate-400 font-sans">503 trades · 77.48% MDD</div></td>
+        <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed"><strong>Whipsawed 503 times in sideways chop, burning $395.74 in fees!</strong> Unfiltered MACD automation is slow account suicide.</td>
+        <td class="p-4 text-right font-sans"><button onclick="openCommunity('discord')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition">Full Report</button></td>
+      `,
+      row_8: `
+        <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 ELIMINATED</span><div class="text-[10px] text-slate-400 mt-1">Copy-Plaza Trap</div></td>
+        <td class="p-4 font-sans"><div class="font-bold text-sm text-white">No-Stop Martingale "95% Win-Rate Fake Guru"</div><div class="text-[11px] text-slate-400 mt-0.5">Clips tiny wins · averages down infinitely on losers</div></td>
+        <td class="p-4 text-slate-300 font-sans">Live On-Chain Audit<br/><span class="text-[11px] text-slate-400">Hyperliquid High-Lev Sample</span></td>
+        <td class="p-4"><div class="text-sm font-black text-rose-400">-100% Liquidation</div><div class="text-[11px] text-slate-400 font-sans">Hidden uPnL dwarfs realized wins</div></td>
+        <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">Shows &gt;90% closed win rate while hiding massive unrealized losses until one macro candle liquidates every follower.</td>
+        <td class="p-4 text-right font-sans"><a href="./audit.html" class="inline-block px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold text-xs border border-emerald-500/35 transition">🚦 Audit Wallet</a></td>
+      `,
+      row_9: `
+        <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-rose-600/30 border border-rose-400 text-rose-200 font-black text-[11px]">🚨 SCAM ALERT</span><div class="text-[10px] text-slate-400 mt-1">15 Scam Channels Exposed</div></td>
+        <td class="p-4 font-sans"><div class="font-bold text-sm text-white">YouTube "ChatGPT Ethereum Remix MEV Arbitrage Bot"</div><div class="text-[11px] text-rose-300 mt-0.5">Lures victims into deploying malicious Solidity in Remix IDE</div></td>
+        <td class="p-4 text-slate-300 font-sans">Static Bytecode Audit<br/><span class="text-[11px] text-slate-400">15 tr.ee phishing clones</span></td>
+        <td class="p-4"><div class="text-sm font-black text-rose-400">-100% Instant Drain</div><div class="text-[11px] text-slate-400 font-sans">Funds routed straight to scammer</div></td>
+        <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">Zero MEV logic inside! The <code>start()</code> function concatenates a hidden attacker wallet and drains 100% of deposited ETH.</td>
+        <td class="p-4 text-right font-sans"><span class="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-200 text-[11px] font-black">Never Deploy</span></td>
+      `,
+      s4_l_h3: "🛡️ 3 Mandatory Risk Guardrails Before Following Any Strategy",
+      s4_l_ul: `
+        <li>• <strong class="text-white">1. Risk Capital Only:</strong> Every systematic trend strategy endures multi-week drawdowns. Never trade with borrowed money or living expenses.</li>
+        <li>• <strong class="text-white">2. Set a Hard Account Stop-Loss on Bitget:</strong> Always enable the native Max Stop-Loss % (e.g., 15%–25%) in your Bitget copy settings so you hold final risk authority.</li>
+        <li>• <strong class="text-white">3. Expectancy Over Win Rate:</strong> Trend systems typically win 40%–52% of trades, relying on small cut losses and asymmetric trend captures.</li>
+      `,
+      s4_r_h3: "⚖️ Transparent Affiliate Disclosure & Code-Free Alternatives (NFA)",
+      s4_r_p1: 'Buttons labeled <code class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-200">[Referral]</code> are partner links for Bitget (<span data-cfg="partnerTotalTierPct">50%</span> total tier: <strong class="text-emerald-300" data-cfg="userFeeRebatePct">20%</strong> returned directly to you as permanent fee cashback, remainder funds tool ops; copy profit-share applies only on net profitable settlement periods; 0% profit cut on VIP self-trading; <strong>zero B-Book loss sharing</strong>) and Hyperliquid (<span data-cfg="hlUserDiscountPct">4%</span> fee discount).',
+      s4_r_p2: 'Prefer not to use referral codes? You can still use our local CSV Fee Calculator, full Strategy Autopsy table, <a href="./audit.html" class="text-emerald-400 underline">3-Sec On-Chain Whale Auditor</a>, and open-source Python scripts 100% free. Nothing here is financial advice (NFA). See <a href="./disclosure.html" class="text-amber-300 underline">Full Disclosure</a>.',
+      footer_html: 'Public Strategy Backtest &amp; On-Chain Audit Lab · Not Financial Advice (NFA) · <a href="./copy.html" class="text-emerald-400 hover:underline">Strategy Autopsy &amp; Copy Pool</a> · <a href="./audit.html" class="hover:text-slate-300">3-Sec Whale Audit</a> · <a href="./disclosure.html" class="text-amber-300 hover:underline">Disclosure</a>'
+    };
 
     let toastTimer = null;
     function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.remove("hidden");
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add("hidden"), 3600);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3800);
     }
 
     async function copyText(str, okMsg) {
@@ -633,21 +969,377 @@
 
     function copyInviteCode() {
       const code = CFG.bitgetInviteCode || "ALPHA20";
-      copyText(code, `✅ 已複製 Bitget 專屬優惠碼：${code}（享 ${CFG.userFeeRebatePct || "20%"} 手續費減免）`);
+      const reb = CFG.userFeeRebatePct || "20%";
+      copyText(
+        code,
+        t(`✅ 已複製 Bitget 專屬優惠碼：${code}（享永久 ${reb} 手續費自動退佣）`, `✅ Copied Bitget code: ${code} (Permanent ${reb} auto fee rebate)`)
+      );
     }
 
     function openExchangeSignup() {
       const code = CFG.bitgetInviteCode || "ALPHA20";
-      copyText(code, `✅ 已自動複製優惠碼 ${code}，正在開啟 Bitget 註冊頁…`);
+      copyText(
+        code,
+        t(`✅ 已自動複製優惠碼 ${code}，正在開啟 Bitget 註冊頁…`, `✅ Auto-copied code ${code}, opening Bitget signup…`)
+      );
       if (CFG.bitgetRegisterUrl) {
         window.open(CFG.bitgetRegisterUrl, "_blank", "noopener,noreferrer");
       }
     }
 
+    function openHlReferral() {
+      const code = CFG.hlReferralCode || "ALPHA4";
+      copyText(
+        code,
+        t(`✅ 已複製 Hyperliquid 折扣碼 ${code}，正在開啟鏈上免 KYC 交易頁…`, `✅ Copied Hyperliquid code ${code}, opening No-KYC on-chain app…`)
+      );
+      if (CFG.hlReferralUrl) {
+        window.open(CFG.hlReferralUrl, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    // ---- Whale Fee Bleed Calculator (Dual Mode: Slider + 100% Local Browser CSV Parser) ----
+    const calcState = {
+      mode: "slider",
+      monthlyVol: 2000000,
+      feeRate: (Number(CFG.defaultTakerFeePct) || 0.05) / 100,
+      csvLoaded: false,
+      csvAnnualBleed: 0,
+      csvMonthlyBleed: 0,
+      csvMonthlyVol: 0,
+      csvSummaryZh: "",
+      csvSummaryEn: ""
+    };
+
+    function sliderPosToVolume(pos) {
+      // Smooth exponential mapping: 0 -> $50,000 ; 52 -> ~$2,000,000 ; 100 -> $50,000,000
+      const minLog = Math.log(50000);
+      const maxLog = Math.log(50000000);
+      const raw = Math.exp(minLog + (Number(pos) / 100) * (maxLog - minLog));
+      if (raw < 500000) return Math.round(raw / 25000) * 25000;
+      if (raw < 5000000) return Math.round(raw / 100000) * 100000;
+      return Math.round(raw / 500000) * 500000;
+    }
+
+    function volumeToSliderPos(vol) {
+      const minLog = Math.log(50000);
+      const maxLog = Math.log(50000000);
+      const clamped = Math.max(50000, Math.min(50000000, vol));
+      return Math.round(((Math.log(clamped) - minLog) / (maxLog - minLog)) * 100);
+    }
+
+    function fmtMoney(n) {
+      return "$" + Math.round(n).toLocaleString("en-US");
+    }
+
+    function renderCalculator() {
+      const rebateRate = Number(CFG.userFeeRebateRate) || 0.20;
+      const hlDiscRate = (parseFloat(CFG.hlUserDiscountPct) || 4) / 100;
+      let annualBleed = 0;
+      let monthlyBleed = 0;
+      let activeMonthlyVol = calcState.monthlyVol;
+
+      if (calcState.mode === "csv" && calcState.csvLoaded) {
+        annualBleed = calcState.csvAnnualBleed;
+        monthlyBleed = calcState.csvMonthlyBleed;
+        activeMonthlyVol = calcState.csvMonthlyVol || (monthlyBleed / Math.max(0.0001, calcState.feeRate));
+        document.getElementById("csv-summary-badge").textContent = t(calcState.csvSummaryZh, calcState.csvSummaryEn);
+        document.getElementById("csv-summary-badge").className = "text-[11px] text-emerald-300 font-bold mono";
+      } else {
+        monthlyBleed = calcState.monthlyVol * calcState.feeRate;
+        annualBleed = monthlyBleed * 12;
+        if (!calcState.csvLoaded) {
+          const badge = document.getElementById("csv-summary-badge");
+          badge.textContent = t("尚未載入 CSV（載入後自動覆蓋下方試算結果）", "No CSV loaded yet (loading a CSV overrides the estimate below)");
+          badge.className = "text-[11px] text-slate-400 mono";
+        }
+      }
+
+      const annualSave = annualBleed * rebateRate;
+      const save3Yr = annualSave * 3;
+      // Hyperliquid base Taker is ~0.045% (vs 0.05% CEX) + 4% referral discount -> ~13.6% total savings vs 0.05% CEX, or direct 4% discount on actual HL volume
+      const hlAnnualCost = activeMonthlyVol * 12 * 0.00045 * (1 - hlDiscRate);
+      const hlSave = Math.max(annualBleed * hlDiscRate, annualBleed - hlAnnualCost);
+
+      document.getElementById("vol-display").innerHTML = `${fmtMoney(calcState.monthlyVol)} <span class="text-xs text-slate-400 font-normal">${t("/ 月", "/ mo")}</span>`;
+      document.getElementById("calc-annual-bleed").textContent = fmtMoney(annualBleed);
+      document.getElementById("calc-monthly-bleed").textContent = t(`平均每月失血 ${fmtMoney(monthlyBleed)} USDT`, `Avg ${fmtMoney(monthlyBleed)} USDT bled / mo`);
+      document.getElementById("calc-annual-save").textContent = "+" + fmtMoney(annualSave);
+      document.getElementById("calc-3yr-save").textContent = t(`3 年累計省回 +${fmtMoney(save3Yr)} USDT`, `3-Year cumulative +${fmtMoney(save3Yr)} USDT`);
+      document.getElementById("calc-hl-save").textContent = `+${fmtMoney(hlSave)} / ${t("年", "yr")}`;
+
+      const vipThreshold = Number(CFG.vipMonthlyVolThresholdUsdt) || 1000000;
+      const isVipScale = activeMonthlyVol >= vipThreshold || annualBleed >= 4800;
+      const vipPill = document.getElementById("vip-triggered-pill");
+      const vipCard = document.getElementById("vip-whale-card");
+      if (isVipScale) {
+        vipPill.classList.remove("hidden");
+        vipPill.textContent = t("🔥 已達 VIP 大戶退佣規模", "🔥 VIP Whale Tier Unlocked");
+        vipCard.classList.add("ring-2", "ring-amber-400/60");
+      } else {
+        vipPill.classList.add("hidden");
+        vipCard.classList.remove("ring-2", "ring-amber-400/60");
+      }
+    }
+
+    function setCalcMode(mode) {
+      calcState.mode = mode;
+      document.getElementById("tab-mode-slider").classList.toggle("active", mode === "slider");
+      document.getElementById("tab-mode-csv").classList.toggle("active", mode === "csv");
+      document.getElementById("panel-slider").classList.toggle("hidden", mode !== "slider");
+      document.getElementById("panel-csv").classList.toggle("hidden", mode !== "csv");
+      renderCalculator();
+    }
+
+    function setPresetVolume(vol) {
+      calcState.mode = "slider";
+      calcState.monthlyVol = vol;
+      document.getElementById("vol-slider").value = volumeToSliderPos(vol);
+      setCalcMode("slider");
+    }
+
+    function setFeeRate(rate, btnEl) {
+      calcState.feeRate = rate;
+      document.querySelectorAll(".rate-pill").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderCalculator();
+    }
+
+    document.getElementById("vol-slider").addEventListener("input", (e) => {
+      calcState.monthlyVol = sliderPosToVolume(e.target.value);
+      renderCalculator();
+    });
+
+    // ---- 100% Client-Side Multi-Exchange CSV Parser (Zero Network Calls) ----
+    function splitCsvLine(line, delim) {
+      const out = [];
+      let cur = "";
+      let inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+          else { inQ = !inQ; }
+        } else if (ch === delim && !inQ) {
+          out.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function cleanNumber(raw) {
+      if (raw === undefined || raw === null) return NaN;
+      const cleaned = String(raw).replace(/,/g, "").replace(/[A-Za-z\u4e00-\u9fa5$%\s]+$/g, "").replace(/^\$/, "").trim();
+      if (!cleaned) return NaN;
+      return Number(cleaned);
+    }
+
+    function parseTimestampMs(raw) {
+      if (!raw) return NaN;
+      const s = String(raw).trim();
+      if (/^\d{13}$/.test(s)) return Number(s);
+      if (/^\d{10}$/.test(s)) return Number(s) * 1000;
+      const tMs = Date.parse(s.replace(/\./g, "-"));
+      return isFinite(tMs) ? tMs : NaN;
+    }
+
+    function parseExchangeCsvTexts(texts) {
+      let totalRows = 0;
+      let rawFees = [];
+      let nonUsdEstimatedRows = 0;
+      let totalVolUsd = 0;
+      let minTs = Infinity;
+      let maxTs = -Infinity;
+
+      for (const rawText of texts) {
+        const lines = String(rawText || "").replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim().length > 0);
+        if (lines.length < 2) continue;
+
+        let headerIdx = -1;
+        let delim = ",";
+        let headers = [];
+
+        for (let i = 0; i < Math.min(15, lines.length); i++) {
+          const candDelim = lines[i].includes("\t") ? "\t" : (lines[i].split(";").length > lines[i].split(",").length ? ";" : ",");
+          const cols = splitCsvLine(lines[i], candDelim);
+          const joined = cols.join("|").toLowerCase();
+          if (cols.length >= 2 && /(fee|commission|手續費|手续费|turnover|quote|notional|成交額|成交金额|price|成交價)/.test(joined)) {
+            headerIdx = i;
+            delim = candDelim;
+            headers = cols.map((h) => h.replace(/^["']|["']$/g, "").trim());
+            break;
+          }
+        }
+        if (headerIdx < 0) continue;
+
+        const findCol = (rx, excludeRx) => headers.findIndex((h) => rx.test(h) && (!excludeRx || !excludeRx.test(h)));
+        const feeIdx = findCol(/fee|commission|手續費|手续费/i, /asset|coin|ccy|currency|幣種|币种|rate|費率|费率|funding|資金|资金/i);
+        const feeAssetIdx = findCol(/fee[\s_]*(asset|coin|ccy|currency)|commission[\s_]*(asset|coin)|手續費幣種|手续费币种/i);
+        const volIdx = findCol(/quote[\s_]*qty|turnover|notional|filled[\s_]*value|exec[\s_]*value|trade[\s_]*value|amount.*usdt|total|value|成交額|成交金额|交易額|成交總額/i, /fee|手續費|手续费/i);
+        const priceIdx = findCol(/^(avg[\s_]*)?price|exec[\s_]*price|fill[\s_]*price|成交價|成交均價|價格|均價/i);
+        const qtyIdx = findCol(/^(executed|filled|qty|quantity|size|amount|成交量|成交數量|數量|数量)/i, /quote|usdt|value|額|额/i);
+        const timeIdx = findCol(/time|date|created|timestamp|時間|时间|日期/i);
+
+        const fileFees = [];
+        for (let r = headerIdx + 1; r < lines.length; r++) {
+          const cols = splitCsvLine(lines[r], delim);
+          if (cols.length < 2) continue;
+
+          let rowVol = volIdx >= 0 ? Math.abs(cleanNumber(cols[volIdx])) : NaN;
+          if (!isFinite(rowVol) && priceIdx >= 0 && qtyIdx >= 0) {
+            const p = Math.abs(cleanNumber(cols[priceIdx]));
+            const q = Math.abs(cleanNumber(cols[qtyIdx]));
+            if (isFinite(p) && isFinite(q)) rowVol = p * q;
+          }
+          if (isFinite(rowVol) && rowVol > 0) totalVolUsd += rowVol;
+
+          let feeVal = feeIdx >= 0 ? cleanNumber(cols[feeIdx]) : NaN;
+          const assetRaw = feeAssetIdx >= 0 ? String(cols[feeAssetIdx] || "").toUpperCase().trim() : "";
+          const inlineAssetMatch = feeIdx >= 0 ? String(cols[feeIdx] || "").toUpperCase().match(/[A-Z]{3,6}$/) : null;
+          const feeAsset = assetRaw || (inlineAssetMatch ? inlineAssetMatch[0] : "USDT");
+          const isUsdAsset = !feeAsset || /^(USD|USDT|USDC|FDUSD|BUSD|DAI)$/.test(feeAsset);
+
+          if (isFinite(feeVal)) {
+            if (isUsdAsset) {
+              fileFees.push(feeVal);
+              totalRows++;
+            } else if (isFinite(rowVol) && rowVol > 0) {
+              fileFees.push(rowVol * 0.00045);
+              nonUsdEstimatedRows++;
+              totalRows++;
+            }
+          } else if (feeIdx < 0 && isFinite(rowVol) && rowVol > 0) {
+            fileFees.push(rowVol * calcState.feeRate);
+            totalRows++;
+          }
+
+          if (timeIdx >= 0) {
+            const ts = parseTimestampMs(cols[timeIdx]);
+            if (isFinite(ts)) {
+              if (ts < minTs) minTs = ts;
+              if (ts > maxTs) maxTs = ts;
+            }
+          }
+        }
+
+        // Normalize exchange fee sign convention (OKX/Bybit export fees paid as negative numbers; Binance/Bitget/HL export positive)
+        const negCnt = fileFees.filter((v) => v < 0).length;
+        const posCnt = fileFees.filter((v) => v > 0).length;
+        const signFlip = negCnt > posCnt ? -1 : 1;
+        for (const fv of fileFees) rawFees.push(fv * signFlip);
+      }
+
+      const netFeeUsd = Math.max(0, rawFees.reduce((a, b) => a + b, 0));
+      let spanDays = 30;
+      if (isFinite(minTs) && isFinite(maxTs) && maxTs >= minTs) {
+        spanDays = Math.max(1, Math.round((maxTs - minTs) / 86400000) || 1);
+      }
+      const annualFactor = 365 / spanDays;
+      const annualBleed = netFeeUsd * annualFactor;
+      const monthlyBleed = annualBleed / 12;
+      const monthlyVol = totalVolUsd > 0 ? (totalVolUsd * annualFactor) / 12 : monthlyBleed / Math.max(0.0001, calcState.feeRate);
+
+      return { totalRows, netFeeUsd, spanDays, annualBleed, monthlyBleed, monthlyVol, nonUsdEstimatedRows };
+    }
+
+    function applyParsedCsvResult(res) {
+      if (!res || res.totalRows === 0 || res.netFeeUsd <= 0) {
+        showToast(t("⚠️ 未偵測到有效手續費或成交額欄位，請確認匯出的是交易所成交明細 CSV", "⚠️ Could not detect valid Fee or Turnover columns in this CSV."));
+        return;
+      }
+      calcState.csvLoaded = true;
+      calcState.mode = "csv";
+      calcState.csvAnnualBleed = res.annualBleed;
+      calcState.csvMonthlyBleed = res.monthlyBleed;
+      calcState.csvMonthlyVol = res.monthlyVol;
+      const estNoteZh = res.nonUsdEstimatedRows > 0 ? `（含 ${res.nonUsdEstimatedRows} 筆平台幣手續費折算）` : "";
+      const estNoteEn = res.nonUsdEstimatedRows > 0 ? ` (${res.nonUsdEstimatedRows} non-USD fee rows estimated)` : "";
+      calcState.csvSummaryZh = `✅ 已本地解析 ${res.totalRows} 筆成交（區間 ${res.spanDays} 天）· 帳單實付 $${res.netFeeUsd.toFixed(2)} USDT${estNoteZh}`;
+      calcState.csvSummaryEn = `✅ Parsed ${res.totalRows} fills locally (${res.spanDays}d span) · Statement fee $${res.netFeeUsd.toFixed(2)} USDT${estNoteEn}`;
+      setCalcMode("csv");
+      showToast(t(`✅ 本地解析完成！帳單實付 $${res.netFeeUsd.toFixed(2)}，折算一年失血 ${fmtMoney(res.annualBleed)}`, `✅ Local CSV parsed! Statement fee $${res.netFeeUsd.toFixed(2)} → ${fmtMoney(res.annualBleed)}/yr bleed`));
+    }
+
+    function handleCsvFiles(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f && f.size > 0);
+      if (!files.length) return;
+      Promise.all(
+        files.map(
+          (f) =>
+            new Promise((resolve) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result || ""));
+              reader.onerror = () => resolve("");
+              reader.readAsText(f, "utf-8");
+            })
+        )
+      ).then((texts) => applyParsedCsvResult(parseExchangeCsvTexts(texts)));
+    }
+
+    document.getElementById("csv-file-input").addEventListener("change", (e) => handleCsvFiles(e.target.files));
+
+    const dropzone = document.getElementById("csv-dropzone");
+    ["dragenter", "dragover"].forEach((ev) =>
+      dropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("drop-active");
+      })
+    );
+    ["dragleave", "drop"].forEach((ev) =>
+      dropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("drop-active");
+      })
+    );
+    dropzone.addEventListener("drop", (e) => {
+      if (e.dataTransfer && e.dataTransfer.files) handleCsvFiles(e.dataTransfer.files);
+    });
+
+    function loadSampleWhaleCsv() {
+      const sampleCsv = [
+        "Date(UTC),Symbol,Side,Price,Quantity,Quote_Qty,Fee,Fee_Asset",
+        "2026-12-01 09:12:00,BTCUSDT,BUY,58200,4.5,261900,130.95,USDT",
+        "2026-12-05 14:30:00,BTCUSDT,SELL,59400,4.5,267300,133.65,USDT",
+        "2026-12-10 21:05:00,ETHUSDT,SELL,3120,95,296400,148.20,USDT",
+        "2026-12-15 03:40:00,ETHUSDT,BUY,2980,95,283100,141.55,USDT",
+        "2026-12-19 16:22:00,BTCUSDT,SELL,54100,6.0,324600,162.30,USDT",
+        "2026-12-24 11:18:00,BTCUSDT,BUY,51200,6.0,307200,153.60,USDT",
+        "2026-12-28 20:45:00,SOLUSDT,BUY,185,1800,333000,166.50,USDT",
+        "2026-12-30 18:10:00,SOLUSDT,SELL,194,1800,349200,174.60,USDT"
+      ].join("\n");
+      applyParsedCsvResult(parseExchangeCsvTexts([sampleCsv]));
+    }
+
+    function copyVipWhaleMessage() {
+      const code = CFG.bitgetInviteCode || "ALPHA20";
+      const reb = CFG.userFeeRebatePct || "20%";
+      const handle = CFG.telegramVerifyHandle || "@alpha_autopsy_admin";
+      const volText = fmtMoney(calcState.mode === "csv" && calcState.csvLoaded ? calcState.csvMonthlyVol : calcState.monthlyVol);
+      const msg = t(
+        `【VIP 老手 / API 大戶純退佣對接】你好 ${handle}，我已完成專屬碼（${code}）綁定，預估月交易量約 ${volText} USDT（免進私域跟單池，走自營/API 永久 ${reb} 自動退佣通道），請協助核對 UID 退佣生效狀態與官方 VIP 費率階梯！`,
+        `[VIP Whale / API Self-Trading Rebate] Hi ${handle}, I registered with partner code (${code}), est. monthly volume ~${volText} USDT (self-directed / API track, no copy-pool seat needed). Please confirm my ${reb} permanent fee rebate & VIP tier status!`
+      );
+      copyText(
+        msg,
+        t(`✅ 已複製 VIP 大戶對接訊息！可直接至 Telegram (${handle}) 或 Discord 貼上核對。`, `✅ Copied VIP concierge message! Paste it to ${handle} on Telegram or Discord.`)
+      );
+    }
+
+    // ---- UID Copy Pool Verification Generator ----
     function buildUidMessage() {
       const raw = (document.getElementById("uid-input").value || "").trim();
+      const code = CFG.bitgetInviteCode || "ALPHA20";
+      const cap = CFG.minCopyCapitalUsdt || "1,000~2,000";
+      if (I18N && I18N.getLang() === "en") {
+        const uid = raw || "[YOUR_BITGET_UID]";
+        return `[Private Copy Pool Verification] My Bitget UID: ${uid} | Registered with partner code (${code}) & funded (${cap} USDT suggested tier). Please verify and issue the official private copy link & 8-digit passcode!`;
+      }
       const uid = raw || "【請填入你的Bitget_UID】";
-      return `【申請解鎖 Bitget 私域自動跟單】我的 Bitget UID：${uid}｜已使用專屬優惠碼（${CFG.bitgetInviteCode || "ALPHA20"}）完成註冊，請審核並核發私域帶單連結與 8 位跟單口令！`;
+      return `【申請解鎖 Bitget 私域自動跟單】我的 Bitget UID：${uid}｜已使用專屬優惠碼（${code}）完成註冊並備妥跟單資金（建議門檻 ${cap} USDT），請審核並核發私域帶單連結與 8 位跟單口令！`;
     }
 
     document.getElementById("uid-input").addEventListener("input", () => {
@@ -657,20 +1349,21 @@
     function copyUidApplication() {
       const raw = (document.getElementById("uid-input").value || "").trim();
       if (!/^\d{5,15}$/.test(raw)) {
-        showToast("⚠️ 請先輸入正確的 Bitget 數字 UID（可在 Bitget App 左上角頭像查看）！");
+        showToast(t("⚠️ 請先輸入正確的 Bitget 數字 UID（可在 Bitget App 左上角頭像查看）！", "⚠️ Please enter a valid numeric Bitget UID (found under your top-left profile icon)!"));
         document.getElementById("uid-input").focus();
         return;
       }
       const msg = buildUidMessage();
       document.getElementById("uid-preview").textContent = msg;
-      copyText(msg, "✅ 已複製 UID 審核訊息！現在點右側 STEP 03 進 Discord 或 Telegram 貼上即可秒領跟單口令。");
+      copyText(
+        msg,
+        t("✅ 已複製 UID 審核訊息！現在點右側 STEP 03 進 Discord 或 Telegram 貼上即可秒領跟單口令。", "✅ Copied UID verification message! Open Discord or Telegram in STEP 03 to receive your passcode.")
+      );
     }
 
     function openCommunity(channel) {
-      const url = channel === "discord" ? CFG.discordInviteUrl : CFG.telegramGroupUrl;
-      if (url) {
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
+      const url = I18N ? I18N.getCommunityUrl(channel) : (channel === "discord" ? CFG.discordInviteUrl : CFG.telegramGroupUrl);
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
     }
 
     // Filter tabs
@@ -686,7 +1379,7 @@
     });
 
     // ---- Live 3-AI PK Scoreboard Renderer ----
-    const PK_FALLBACK = {
+    let latestPkData = {
       day_number: 30,
       window_start: "2026-11-29 04:00",
       window_end: "2026-12-29 03:00",
@@ -709,18 +1402,37 @@
       ai_gemini: "#fb7185"
     };
 
+    const ROLE_NAMES_EN = {
+      ai_claude: "Claude (Swing Momentum)",
+      ai_gpt: "ChatGPT (High-Freq Scalper)",
+      alpha_guard: "Low-Freq Guard Pool (w/ 20% Rebate)",
+      btc_hodl: "BTC Buy & Hold (Control)",
+      ai_gemini: "Gemini (Mean Reversion)"
+    };
+
+    function translatePos(pos) {
+      if (!I18N || I18N.getLang() !== "en") return pos;
+      if (String(pos).includes("LONG")) return "LONG";
+      if (String(pos).includes("SHORT")) return "SHORT";
+      return "FLAT (Cash)";
+    }
+
     function renderPkBoard(data) {
       if (!data || !Array.isArray(data.leaderboard)) return;
+      latestPkData = data;
+      const isEn = I18N && I18N.getLang() === "en";
       const metaEl = document.getElementById("pk-meta-text");
       if (metaEl) {
-        metaEl.textContent = `Day ${data.day_number || 30} 結算區間：${data.window_start || ""} ~ ${data.window_end || ""} UTC · 起始本金各 $1,000 USDT（含雙邊手續費與滑點）`;
+        metaEl.textContent = isEn
+          ? `Day ${data.day_number || 30} Window: ${data.window_start || ""} ~ ${data.window_end || ""} UTC · $1,000 Initial Capital Each (2-way fees & slippage included)`
+          : `Day ${data.day_number || 30} 結算區間：${data.window_start || ""} ~ ${data.window_end || ""} UTC · 起始本金各 $1,000 USDT（含雙邊手續費與滑點）`;
       }
       if (data.btc_start_price && data.btc_end_price) {
         const pct = (((data.btc_end_price - data.btc_start_price) / data.btc_start_price) * 100).toFixed(2);
         const bd = document.getElementById("pk-btc-delta");
-        if (bd) bd.textContent = `同期 BTC ${pct > 0 ? "+" : ""}${pct}%`;
+        if (bd) bd.textContent = isEn ? `BTC Same Period ${pct > 0 ? "+" : ""}${pct}%` : `同期 BTC ${pct > 0 ? "+" : ""}${pct}%`;
       }
-      const maxFee = Math.max(120, ...data.leaderboard.map(x => x.fees_paid_usd || 0));
+      const maxFee = Math.max(120, ...data.leaderboard.map((x) => x.fees_paid_usd || 0));
       const box = document.getElementById("pk-cards-box");
       if (box) {
         box.innerHTML = data.leaderboard.map((item, idx) => {
@@ -728,72 +1440,85 @@
           const isGuard = item.role_tag === "alpha_guard";
           const sign = item.return_pct >= 0 ? "+" : "";
           const feeWidth = Math.min(100, Math.round(((item.fees_paid_usd || 0) / maxFee) * 100));
+          const dispName = isEn ? (ROLE_NAMES_EN[item.role_tag] || item.name) : item.name;
+          const guardPill = isGuard
+            ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black">${isEn ? "Private Pool Baseline" : "私域跟單基準"}</span>`
+            : "";
           return `
             <div class="p-3.5 rounded-2xl border ${isGuard ? "bg-emerald-950/30 border-emerald-500/50" : "bg-slate-950/85 border-slate-800"} space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-lg font-black flex items-center justify-center text-[11px]" style="background:${color}22;color:${color}">#${idx + 1}</span>
-                  <span class="font-extrabold text-white">${item.name}</span>
-                  ${isGuard ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black">私域跟單基準</span>' : ""}
+                  <span class="font-extrabold text-white">${dispName}</span>
+                  ${guardPill}
                 </div>
                 <div class="mono font-black text-sm ${item.return_pct >= 0 ? "text-emerald-400" : "text-rose-400"}">
                   $${Number(item.equity_usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${sign}${item.return_pct}%)
                 </div>
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 mono">
-                <span>最大回撤 MDD：<strong class="text-slate-200">${item.max_drawdown_pct}%</strong> · 出手 <strong class="text-slate-200">${item.trade_count}</strong> 次 · 狀態：${item.current_position}</span>
-                <span class="${item.fees_paid_usd > 60 ? "text-rose-300 font-bold" : "text-slate-300"}">累計手續費：$${Number(item.fees_paid_usd).toFixed(2)}</span>
+                <span>${isEn ? "MDD" : "最大回撤 MDD"}: <strong class="text-slate-200">${item.max_drawdown_pct}%</strong> · ${isEn ? "Trades" : "出手"} <strong class="text-slate-200">${item.trade_count}</strong> · ${translatePos(item.current_position)}</span>
+                <span class="${item.fees_paid_usd > 60 ? "text-rose-300 font-bold" : "text-slate-300"}">${isEn ? "Fees Paid" : "累計手續費"}: $${Number(item.fees_paid_usd).toFixed(2)}</span>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden" title="手續費磨損血條">
+              <div class="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden">
                 <div class="h-full rounded-full ${item.fees_paid_usd > 60 ? "bg-rose-500" : "bg-emerald-400"}" style="width:${feeWidth}%"></div>
               </div>
             </div>`;
         }).join("");
       }
 
-      // Render 5-line SVG chart (prepend initial 1000 anchor so full 30d divergence is clear)
       const svgBox = document.getElementById("pk-svg-chart");
       const legBox = document.getElementById("pk-legend");
       if (svgBox) {
-        const series = data.leaderboard.map(it => ({
-          name: it.name.split(" ")[0],
+        const series = data.leaderboard.map((it) => ({
+          role: it.role_tag,
+          name: (isEn ? (ROLE_NAMES_EN[it.role_tag] || it.name) : it.name).split(" ")[0],
           color: ROLE_COLORS[it.role_tag] || "#38bdf8",
           pts: [1000, ...(Array.isArray(it.equity_tail) && it.equity_tail.length ? it.equity_tail : [it.equity_usd])]
         }));
-        const allVals = series.flatMap(s => s.pts);
+        const allVals = series.flatMap((s) => s.pts);
         const minV = Math.min(500, ...allVals) * 0.96;
         const maxV = Math.max(1380, ...allVals) * 1.03;
         const W = 420, H = 180, padX = 12, padY = 14;
-        const yOf = v => padY + (1 - (v - minV) / Math.max(1, maxV - minV)) * (H - padY * 2);
+        const yOf = (v) => padY + (1 - (v - minV) / Math.max(1, maxV - minV)) * (H - padY * 2);
         const y1000 = yOf(1000).toFixed(1);
-        const lines = series.map(s => {
+        const lines = series.map((s) => {
           const n = Math.max(2, s.pts.length);
           const d = s.pts.map((v, i) => {
             const x = (padX + (i / (n - 1)) * (W - padX * 2)).toFixed(1);
             const y = yOf(v).toFixed(1);
             return `${i === 0 ? "M" : "L"}${x},${y}`;
           }).join(" ");
-          return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.name === "低頻風控守關池" ? "3" : "2"}" stroke-linecap="round" />`;
+          return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.role === "alpha_guard" ? "3" : "2"}" stroke-linecap="round" />`;
         }).join("");
         svgBox.innerHTML = `
           <svg viewBox="0 0 ${W} ${H}" class="w-full h-full">
             <line x1="${padX}" y1="${y1000}" x2="${W - padX}" y2="${y1000}" stroke="#334155" stroke-dasharray="4 4" stroke-width="1" />
-            <text x="${padX + 4}" y="${Math.max(12, y1000 - 5)}" fill="#64748b" font-size="10" font-family="monospace">$1,000 起始本金線</text>
+            <text x="${padX + 4}" y="${Math.max(12, y1000 - 5)}" fill="#64748b" font-size="10" font-family="monospace">${isEn ? "$1,000 Starting Line" : "$1,000 起始本金線"}</text>
             ${lines}
           </svg>`;
         if (legBox) {
-          legBox.innerHTML = series.map(s => `<span class="inline-flex items-center gap-1 text-slate-300"><span class="w-2.5 h-2.5 rounded-full" style="background:${s.color}"></span>${s.name}</span>`).join("");
+          legBox.innerHTML = series.map((s) => `<span class="inline-flex items-center gap-1 text-slate-300"><span class="w-2.5 h-2.5 rounded-full" style="background:${s.color}"></span>${s.name}</span>`).join("");
         }
       }
     }
 
-    renderPkBoard(PK_FALLBACK);
-    fetch("./data/pk_scoreboard.json")
-      .then(r => (r.ok ? r.json() : null))
-      .then(d => { if (d) renderPkBoard(d); })
-      .catch(() => {});
+    if (I18N) {
+      I18N.initPage(COPY_EN, () => {
+        renderCalculator();
+        renderPkBoard(latestPkData);
+        const uidVal = (document.getElementById("uid-input").value || "").trim();
+        if (uidVal) document.getElementById("uid-preview").textContent = buildUidMessage();
+      });
+    } else {
+      renderCalculator();
+      renderPkBoard(latestPkData);
+    }
 
-    applyConfig();
+    fetch("./data/pk_scoreboard.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d) renderPkBoard(d); })
+      .catch(() => {});
   </script>
 </body>
 </html>
