@@ -1,0 +1,83 @@
+{
+  "generated_at_utc": "2026-12-29T03:41:44Z",
+  "symbol": "BTCUSDT",
+  "interval": "1h",
+  "day_number": 30,
+  "initial_usd": 1000.0,
+  "window_start": "2026-11-29 04:00",
+  "window_end": "2026-12-29 03:00",
+  "btc_start_price": 59332.37,
+  "btc_end_price": 49122.82,
+  "leaderboard": [
+    {
+      "name": "Claude (波段動量型)",
+      "role_tag": "ai_claude",
+      "initial_usd": 1000.0,
+      "equity_usd": 1324.71,
+      "return_pct": 32.47,
+      "day_change_pct": -1.05,
+      "max_drawdown_pct": 9.37,
+      "trade_count": 25,
+      "win_rate_pct": 41.7,
+      "fees_paid_usd": 38.94,
+      "current_position": "做多 LONG",
+      "equity_tail": [1337.09, 1338.24, 1342.26, 1338.66, 1336.52, 1337.47, 1335.36, 1325.77, 1325.77, 1325.77, 1325.77, 1324.71]
+    },
+    {
+      "name": "ChatGPT (高頻短線型)",
+      "role_tag": "ai_gpt",
+      "initial_usd": 1000.0,
+      "equity_usd": 1225.78,
+      "return_pct": 22.58,
+      "day_change_pct": -0.19,
+      "max_drawdown_pct": 17.18,
+      "trade_count": 79,
+      "win_rate_pct": 32.1,
+      "fees_paid_usd": 110.72,
+      "current_position": "做多 LONG",
+      "equity_tail": [1226.32, 1225.34, 1219.71, 1215.48, 1214.5, 1213.65, 1215.55, 1223.32, 1221.31, 1221.94, 1219.97, 1225.78]
+    },
+    {
+      "name": "低頻風控守關池 (含20%減免)",
+      "role_tag": "alpha_guard",
+      "initial_usd": 1000.0,
+      "equity_usd": 955.98,
+      "return_pct": -4.4,
+      "day_change_pct": 0.0,
+      "max_drawdown_pct": 12.87,
+      "trade_count": 8,
+      "win_rate_pct": 37.5,
+      "fees_paid_usd": 7.57,
+      "current_position": "空倉觀望 FLAT",
+      "equity_tail": [955.98, 955.98, 955.98, 955.98, 955.98, 955.98, 955.98, 955.98, 955.98, 955.98, 955.98, 955.98]
+    },
+    {
+      "name": "BTC 買入躺平 (對照組)",
+      "role_tag": "btc_hodl",
+      "initial_usd": 1000.0,
+      "equity_usd": 824.03,
+      "return_pct": -17.6,
+      "day_change_pct": 1.08,
+      "max_drawdown_pct": 32.58,
+      "trade_count": 1,
+      "win_rate_pct": 0.0,
+      "fees_paid_usd": 0.6,
+      "current_position": "做多 LONG",
+      "equity_tail": [816.12, 815.42, 812.97, 815.15, 816.45, 815.88, 817.16, 822.38, 821.03, 821.45, 820.13, 824.03]
+    },
+    {
+      "name": "Gemini (均值回歸型)",
+      "role_tag": "ai_gemini",
+      "initial_usd": 1000.0,
+      "equity_usd": 568.46,
+      "return_pct": -43.15,
+      "day_change_pct": -0.37,
+      "max_drawdown_pct": 44.27,
+      "trade_count": 39,
+      "win_rate_pct": 31.6,
+      "fees_paid_usd": 31.39,
+      "current_position": "做空 SHORT",
+      "equity_tail": [571.21, 570.72, 569.01, 570.08, 570.08, 570.08, 570.08, 569.62, 570.56, 570.26, 571.18, 568.46]
+    }
+  ]
+}

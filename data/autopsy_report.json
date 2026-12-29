@@ -1,0 +1,51 @@
+{
+  "symbol": "BTCUSDT",
+  "interval": "4h",
+  "candles_count": 6570,
+  "window": "2023-12-30 ~ 2026-12-29",
+  "initial_usd": 1000.0,
+  "coinflip_median_usd": 742.9,
+  "coinflip_median_return_pct": -25.71,
+  "strategies": [
+    {
+      "strategy": "低頻趨勢過濾 + ATR 動態鎖利",
+      "verdict": "✅ 存活通過",
+      "diagnosis": "放棄震盪雜訊、極低換手率，熊市空倉避開大回撤",
+      "standard_fee_result": { "final_usd": 1790.81, "return_pct": 79.08, "max_dd_pct": 23.55, "trades": 67, "win_rate_pct": 41.8, "fees_usd": 182.15 },
+      "with_bitget_20pct_rebate_final_usd": 1829.66,
+      "rebate_saved_equity_usd": 38.85
+    },
+    {
+      "strategy": "網紅短線 EMA 9/21 交叉",
+      "verdict": "💀 驗屍淘汰",
+      "diagnosis": "換手率過高，利潤幾乎全數貢獻給交易所手續費",
+      "standard_fee_result": { "final_usd": 555.21, "return_pct": -44.48, "max_dd_pct": 69.64, "trades": 292, "win_rate_pct": 29.9, "fees_usd": 489.31 },
+      "with_bitget_20pct_rebate_final_usd": 609.59,
+      "rebate_saved_equity_usd": 54.38
+    },
+    {
+      "strategy": "RSI 超賣抄底摸頂 (30/70)",
+      "verdict": "💀 驗屍淘汰",
+      "diagnosis": "散戶最愛逆勢抄底，遇單邊暴跌/暴漲容易連環止損",
+      "standard_fee_result": { "final_usd": 468.56, "return_pct": -53.14, "max_dd_pct": 64.66, "trades": 94, "win_rate_pct": 61.7, "fees_usd": 122.09 },
+      "with_bitget_20pct_rebate_final_usd": 482.89,
+      "rebate_saved_equity_usd": 14.33
+    },
+    {
+      "strategy": "布林通道 (20,2σ) 逆勢回歸",
+      "verdict": "💀 驗屍淘汰",
+      "diagnosis": "盤整期小賺、趨勢噴發段大賠扛單",
+      "standard_fee_result": { "final_usd": 305.66, "return_pct": -69.43, "max_dd_pct": 74.4, "trades": 258, "win_rate_pct": 63.8, "fees_usd": 194.83 },
+      "with_bitget_20pct_rebate_final_usd": 331.94,
+      "rebate_saved_equity_usd": 26.28
+    },
+    {
+      "strategy": "MACD 金叉死叉全自動反手",
+      "verdict": "💀 驗屍淘汰",
+      "diagnosis": "震盪盤反覆巴臉，雙邊手續費磨損極重",
+      "standard_fee_result": { "final_usd": 305.54, "return_pct": -69.45, "max_dd_pct": 77.48, "trades": 503, "win_rate_pct": 34.3, "fees_usd": 395.74 },
+      "with_bitget_20pct_rebate_final_usd": 358.95,
+      "rebate_saved_equity_usd": 53.41
+    }
+  ]
+}

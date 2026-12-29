@@ -244,55 +244,93 @@
       </div>
     </section>
 
+    <!-- SECTION 2.5: LIVE 3-AI VS GUARD POOL SCOREBOARD & FEE EROSION WIDGET -->
+    <section id="live-pk-board" class="glow-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold text-cyan-300 uppercase tracking-wider">SEASON 01 LIVE ARENA · 3 大 AI vs 低頻守關池 30 天隔離盲測</span>
+          <h2 class="text-2xl font-black text-white mt-1">《ChatGPT vs Claude vs Gemini vs 低頻守關池》戰況儀表板</h2>
+          <p class="text-xs text-slate-400 mt-1" id="pk-meta-text">起始本金各 $1,000 USDT · 強制計入雙邊手續費與滑點 · 由自動化腳本 ai_pk_daily_runner.py 產出</p>
+        </div>
+        <a href="#unlock-steps" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 font-black text-xs transition whitespace-nowrap">
+          🛡️ 領 20% 減免碼跟跑「低頻守關池」 →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: 5 Contestant Cards & Fee Erosion Bars -->
+        <div id="pk-cards-box" class="lg:col-span-7 space-y-2.5"></div>
+
+        <!-- Right: Multi-Line SVG Trend & Key Takeaway -->
+        <div class="lg:col-span-5 rounded-2xl bg-slate-950/90 border border-slate-800 p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-white">📈 近期淨值走勢對比（USDT）</span>
+              <span id="pk-btc-delta" class="text-[11px] font-mono text-rose-300">同期 BTC -17.60%</span>
+            </div>
+            <div id="pk-svg-chart" class="w-full h-48"></div>
+            <div id="pk-legend" class="flex flex-wrap gap-2 pt-1 text-[11px]"></div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-slate-200 leading-relaxed space-y-1">
+            <div class="font-black text-amber-300">💡 為什麼高頻 AI 賺再多也很危險？</div>
+            <p class="text-[11px] text-slate-300">
+              看上方手續費血條：<strong class="text-white">ChatGPT 30 天狂刷 79 筆，光手續費就噴掉 $110.72（吃掉 11.1% 本金）</strong>；而同場 BTC 大跌 <strong class="text-rose-300">-17.60%</strong> 期間，<strong class="text-emerald-300">低頻風控守關池（含 Bitget 20% 減免）僅出手 8 次、手續費僅 $7.57、空倉避險將回撤鎖在 12.87%</strong>！
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 3: STRATEGY AUTOPSY LEADERBOARD (FREE VALUE MOAT) -->
     <section id="autopsy-board" class="space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">STRATEGY AUTOPSY LEADERBOARD · 每集更新</span>
+          <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">STRATEGY AUTOPSY LEADERBOARD · 6,570 根真實 4H K 線嚴格驗屍</span>
           <h2 class="text-2xl font-black text-white mt-1">《AI 與熱門交易戰法真實回測驗屍榜》</h2>
-          <p class="text-xs text-slate-400 mt-1">所有策略一律計入雙邊手續費與隨機擲硬幣基準測試；過不了基準一律標紅淘汰，絕不拿未驗證策略開跟單。</p>
+          <p class="text-xs text-slate-400 mt-1">所有策略一律以 $1,000 本金計入雙邊手續費、滑點與隨機擲硬幣基準測試；過不了基準一律標紅淘汰，絕不拿未驗證策略開跟單。</p>
         </div>
         <div class="flex flex-wrap gap-2 text-xs">
-          <button data-filter="all" class="filter-pill active px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 transition">全部實測 (5)</button>
+          <button data-filter="all" class="filter-pill active px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 transition">全部實測 (9)</button>
           <button data-filter="pass" class="filter-pill px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-emerald-300 transition">🟢 驗屍倖存・開放跟單 (1)</button>
-          <button data-filter="fail" class="filter-pill px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-rose-300 transition">🔴 已驗屍淘汰 (3)</button>
+          <button data-filter="fail" class="filter-pill px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-rose-300 transition">🔴 已驗屍淘汰 (7)</button>
           <button data-filter="bench" class="filter-pill px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 transition">⚪ 擲硬幣基準 (1)</button>
         </div>
       </div>
 
       <div class="glow-card rounded-3xl overflow-x-auto">
-        <table class="w-full text-left text-xs min-w-[820px]">
+        <table class="w-full text-left text-xs min-w-[880px]">
           <thead class="bg-slate-900/90 text-slate-400 border-b border-slate-800">
             <tr>
               <th class="p-4">評級 / 集數</th>
               <th class="p-4">策略 / 機器人名稱</th>
-              <th class="p-4">測試區間與樣本</th>
+              <th class="p-4">測試區間與真實樣本</th>
               <th class="p-4">實測淨報酬（含費）</th>
-              <th class="p-4">週轉率 / 致命傷診斷</th>
+              <th class="p-4">手續費磨損 / 致命傷診斷</th>
               <th class="p-4 text-right">操作 / 原始碼</th>
             </tr>
           </thead>
           <tbody id="autopsy-tbody" class="divide-y divide-slate-800/80 mono">
-            <!-- Row 1: Survivor -->
+            <!-- Row 1: Survivor (+79.08%) -->
             <tr data-cat="pass" class="bg-emerald-950/20 hover:bg-emerald-950/35 transition">
               <td class="p-4">
                 <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-black text-[11px]">🟢 驗屍倖存</span>
                 <div class="text-[10px] text-slate-400 mt-1">Season 01 主力池</div>
               </td>
               <td class="p-4 font-sans">
-                <div class="font-black text-sm text-white">低頻趨勢突破 ＋ ATR 階梯鎖利策略</div>
+                <div class="font-black text-sm text-white">低頻趨勢過濾 ＋ ATR 動態階梯鎖利策略</div>
                 <div class="text-[11px] text-emerald-300 mt-0.5">僅做 BTC / ETH 主流流動性 · 槓桿 ≤ 2x–3x · 單筆硬停損</div>
               </td>
               <td class="p-4 text-slate-300 font-sans">
-                多輪牛熊歷史回測 ＋<br/>
-                <span class="text-cyan-300 font-bold">$1,000 真錢同池實盤追蹤</span>
+                2023-12 ~ 2026-12 (3年)<br/>
+                <span class="text-cyan-300 font-bold">6,570 根 4h K線 ＋ $1,000 陪跑</span>
               </td>
               <td class="p-4">
-                <div class="text-sm font-black text-emerald-400">低頻正期望值</div>
-                <div class="text-[11px] text-slate-400 font-sans">嚴控月週轉 &lt; 8x 降手續費</div>
+                <div class="text-sm font-black text-emerald-400">+79.08% ($1,790.81)</div>
+                <div class="text-[11px] text-emerald-300 font-sans">綁 20% 減免升至 <strong>$1,829.66 (+$38.85)</strong></div>
               </td>
               <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">
-                改良自高讚量化社群「65% 動態鎖利棘輪（Profit-Locking Ratchet）」，杜絕大賺單抱到倒虧、絕不馬丁攤平扛單。
+                <strong>3 年僅出手 67 次（最大回撤 23.55%）！</strong> 放棄震盪雜訊、熊市空倉避險，靠動態鎖利棘輪拉開盈虧比，絕不馬丁扛單。
               </td>
               <td class="p-4 text-right font-sans">
                 <a href="#unlock-steps" class="inline-block px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">
@@ -305,22 +343,22 @@
             <tr data-cat="bench" class="hover:bg-slate-900/60 transition">
               <td class="p-4">
                 <span class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-bold text-[11px]">⚪ 照妖鏡基準</span>
-                <div class="text-[10px] text-slate-400 mt-1">EP 01 對照組</div>
+                <div class="text-[10px] text-slate-400 mt-1">EP 01 / EP 03 對照</div>
               </td>
               <td class="p-4 font-sans">
-                <div class="font-bold text-sm text-white">Python 10,000 組隨機擲硬幣機器人 ＋ BTC 躺平</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">每日隨機多/空/觀望（扣單邊 0.10% 手續費）</div>
+                <div class="font-bold text-sm text-white">Python 10,000 組隨機擲硬幣機器人</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">隨機多/空/觀望（強制扣雙邊手續費與滑點）</div>
               </td>
               <td class="p-4 text-slate-300">
-                2026-09-25 ~ 10-25<br/>
-                <span class="text-[11px] text-slate-400 font-sans">Binance BTCUSDT 日線</span>
+                30天日線 &amp; 3年 4h K線<br/>
+                <span class="text-[11px] text-slate-400 font-sans">蒙地卡羅隨機對照組</span>
               </td>
               <td class="p-4">
-                <div class="text-sm font-black text-cyan-300">中位數 -2.82%</div>
-                <div class="text-[11px] text-slate-400 font-sans">31.9% 隨機賺錢 · 躺平 -4.69%</div>
+                <div class="text-sm font-black text-cyan-300">30天 -2.82% / 3年 -25.71%</div>
+                <div class="text-[11px] text-slate-400 font-sans">30天 31.9% 隨機獲利</div>
               </td>
               <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">
-                <strong>100% 贏過高頻 AI（-21.4%）！</strong> 證明不先扣手續費與隨機基準對照，看到 35% 機器人獲利截圖只是倖存者偏差。
+                <strong>100% 贏過高頻 AI（-21.4%），3 年也贏過 4 大網紅指標！</strong> 過不了擲硬幣基準的戰法一律淘汰。
               </td>
               <td class="p-4 text-right font-sans">
                 <button onclick="openCommunity('discord')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-xs border border-slate-700 transition">
@@ -355,7 +393,119 @@
               </td>
             </tr>
 
-            <!-- Row 4: Martingale Trap -->
+            <!-- Row 4: EMA 9/21 Fail -->
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+              <td class="p-4">
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 驗屍淘汰</span>
+                <div class="text-[10px] text-slate-400 mt-1">EP 03 指標驗屍 #1</div>
+              </td>
+              <td class="p-4 font-sans">
+                <div class="font-bold text-sm text-white">網紅短線 EMA 9/21 金叉死叉交叉策略</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">YouTube 教學最常見雙均線無腦反手</div>
+              </td>
+              <td class="p-4 text-slate-300">
+                2023-12 ~ 2026-12 (3年)<br/>
+                <span class="text-[11px] text-slate-400 font-sans">6,570 根 BTCUSDT 4h K線</span>
+              </td>
+              <td class="p-4">
+                <div class="text-sm font-black text-rose-400">-44.48% ($555.21)</div>
+                <div class="text-[11px] text-slate-400 font-sans">勝率僅 29.9% · MDD 69.64%</div>
+              </td>
+              <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">
+                <strong>292 筆交易被扣掉 $489.31 手續費（吃掉近半本金）！</strong> 利潤全數打工送給交易所（若有 20% 減免可少虧 $54.38）。
+              </td>
+              <td class="p-4 text-right font-sans">
+                <button onclick="openCommunity('discord')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition">
+                  領驗屍報告
+                </button>
+              </td>
+            </tr>
+
+            <!-- Row 5: RSI 30/70 Fail -->
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+              <td class="p-4">
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 驗屍淘汰</span>
+                <div class="text-[10px] text-slate-400 mt-1">EP 03 指標驗屍 #2</div>
+              </td>
+              <td class="p-4 font-sans">
+                <div class="font-bold text-sm text-white">RSI 超賣抄底摸頂 (30 買 / 70 賣) 逆勢戰法</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">散戶最愛「高勝率」逆勢接刀指標</div>
+              </td>
+              <td class="p-4 text-slate-300">
+                2023-12 ~ 2026-12 (3年)<br/>
+                <span class="text-[11px] text-slate-400 font-sans">6,570 根 BTCUSDT 4h K線</span>
+              </td>
+              <td class="p-4">
+                <div class="text-sm font-black text-rose-400">-53.14% ($468.56)</div>
+                <div class="text-[11px] text-amber-300 font-sans">勝率高達 61.7% 卻腰斬！</div>
+              </td>
+              <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">
+                <strong>高勝率假象鐵證！</strong> 雖然 94 筆交易贏了 61.7%，但遇到單邊主升/主跌段連環爆損，最大回撤高達 64.66%。
+              </td>
+              <td class="p-4 text-right font-sans">
+                <button onclick="openCommunity('discord')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition">
+                  領驗屍報告
+                </button>
+              </td>
+            </tr>
+
+            <!-- Row 6: Bollinger 20,2 Fail -->
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+              <td class="p-4">
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 驗屍淘汰</span>
+                <div class="text-[10px] text-slate-400 mt-1">EP 03 指標驗屍 #3</div>
+              </td>
+              <td class="p-4 font-sans">
+                <div class="font-bold text-sm text-white">布林通道 (20, 2σ) 碰上下軌均值回歸機器人</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">震盪網格與逆勢刷單常用邏輯</div>
+              </td>
+              <td class="p-4 text-slate-300">
+                2023-12 ~ 2026-12 (3年)<br/>
+                <span class="text-[11px] text-slate-400 font-sans">6,570 根 BTCUSDT 4h K線</span>
+              </td>
+              <td class="p-4">
+                <div class="text-sm font-black text-rose-400">-69.43% ($305.66)</div>
+                <div class="text-[11px] text-amber-300 font-sans">勝率 63.8% · MDD 74.40%</div>
+              </td>
+              <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">
+                盤整期小賺 1%–2% 刷出 63.8% 漂亮勝率，一旦遇上比特幣突破噴發直接把三年利潤一次吐光外加倒虧七成。
+              </td>
+              <td class="p-4 text-right font-sans">
+                <button onclick="openCommunity('discord')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition">
+                  領驗屍報告
+                </button>
+              </td>
+            </tr>
+
+            <!-- Row 7: MACD Auto Flip Fail -->
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+              <td class="p-4">
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 驗屍淘汰</span>
+                <div class="text-[10px] text-slate-400 mt-1">EP 03 指標驗屍 #4</div>
+              </td>
+              <td class="p-4 font-sans">
+                <div class="font-bold text-sm text-white">MACD 柱狀圖金叉死叉全自動反手策略</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">無趨勢濾網、訊號一翻轉立刻多空反手</div>
+              </td>
+              <td class="p-4 text-slate-300">
+                2023-12 ~ 2026-12 (3年)<br/>
+                <span class="text-[11px] text-slate-400 font-sans">6,570 根 BTCUSDT 4h K線</span>
+              </td>
+              <td class="p-4">
+                <div class="text-sm font-black text-rose-400">-69.45% ($305.54)</div>
+                <div class="text-[11px] text-slate-400 font-sans">503 筆交易 · MDD 77.48%</div>
+              </td>
+              <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">
+                <strong>震盪盤反覆巴臉 503 次，手續費噴掉 $395.74！</strong> 沒加波動率濾網的純 MACD 自動交易等於慢性自殺。
+              </td>
+              <td class="p-4 text-right font-sans">
+                <button onclick="openCommunity('discord')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition">
+                  領驗屍報告
+                </button>
+              </td>
+            </tr>
+
+            <!-- Row 8: Martingale Trap -->
             <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
               <td class="p-4">
                 <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 驗屍淘汰</span>
@@ -374,7 +524,7 @@
                 <div class="text-[11px] text-slate-400 font-sans">未實現浮虧遠大於已實現獲利</div>
               </td>
               <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">
-                帳面已平倉勝率 >90%，但手裡偷扛巨額未實現浮虧，遇到一根單邊大 K 線直接連帶跟單者一起強平歸零。
+                帳面已平倉勝率 &gt;90%，但手裡偷扛巨額未實現浮虧，遇到一根單邊大 K 線直接連帶跟單者一起強平歸零。
               </td>
               <td class="p-4 text-right font-sans">
                 <a href="./audit.html" class="inline-block px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold text-xs border border-emerald-500/35 transition">
@@ -383,7 +533,7 @@
               </td>
             </tr>
 
-            <!-- Row 5: Phishing Scam Bots -->
+            <!-- Row 9: Phishing Scam Bots -->
             <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
               <td class="p-4">
                 <span class="px-2.5 py-1 rounded-full bg-rose-600/30 border border-rose-400 text-rose-200 font-black text-[11px]">🚨 詐騙警報</span>
@@ -534,6 +684,114 @@
         });
       });
     });
+
+    // ---- Live 3-AI PK Scoreboard Renderer ----
+    const PK_FALLBACK = {
+      day_number: 30,
+      window_start: "2026-11-29 04:00",
+      window_end: "2026-12-29 03:00",
+      btc_start_price: 59332.37,
+      btc_end_price: 49122.82,
+      leaderboard: [
+        { name: "Claude (波段動量型)", role_tag: "ai_claude", equity_usd: 1324.71, return_pct: 32.47, max_drawdown_pct: 9.37, trade_count: 25, fees_paid_usd: 38.94, current_position: "做多 LONG", equity_tail: [1337.09,1338.24,1342.26,1338.66,1336.52,1337.47,1335.36,1325.77,1325.77,1325.77,1325.77,1324.71] },
+        { name: "ChatGPT (高頻短線型)", role_tag: "ai_gpt", equity_usd: 1225.78, return_pct: 22.58, max_drawdown_pct: 17.18, trade_count: 79, fees_paid_usd: 110.72, current_position: "做多 LONG", equity_tail: [1226.32,1225.34,1219.71,1215.48,1214.5,1213.65,1215.55,1223.32,1221.31,1221.94,1219.97,1225.78] },
+        { name: "低頻風控守關池 (含20%減免)", role_tag: "alpha_guard", equity_usd: 955.98, return_pct: -4.40, max_drawdown_pct: 12.87, trade_count: 8, fees_paid_usd: 7.57, current_position: "空倉觀望 FLAT", equity_tail: [955.98,955.98,955.98,955.98,955.98,955.98,955.98,955.98,955.98,955.98,955.98,955.98] },
+        { name: "BTC 買入躺平 (對照組)", role_tag: "btc_hodl", equity_usd: 824.03, return_pct: -17.60, max_drawdown_pct: 32.58, trade_count: 1, fees_paid_usd: 0.60, current_position: "做多 LONG", equity_tail: [816.12,815.42,812.97,815.15,816.45,815.88,817.16,822.38,821.03,821.45,820.13,824.03] },
+        { name: "Gemini (均值回歸型)", role_tag: "ai_gemini", equity_usd: 568.46, return_pct: -43.15, max_drawdown_pct: 44.27, trade_count: 39, fees_paid_usd: 31.39, current_position: "做空 SHORT", equity_tail: [571.21,570.72,569.01,570.08,570.08,570.08,570.08,569.62,570.56,570.26,571.18,568.46] }
+      ]
+    };
+
+    const ROLE_COLORS = {
+      ai_claude: "#22d3ee",
+      ai_gpt: "#a78bfa",
+      alpha_guard: "#34d399",
+      btc_hodl: "#94a3b8",
+      ai_gemini: "#fb7185"
+    };
+
+    function renderPkBoard(data) {
+      if (!data || !Array.isArray(data.leaderboard)) return;
+      const metaEl = document.getElementById("pk-meta-text");
+      if (metaEl) {
+        metaEl.textContent = `Day ${data.day_number || 30} 結算區間：${data.window_start || ""} ~ ${data.window_end || ""} UTC · 起始本金各 $1,000 USDT（含雙邊手續費與滑點）`;
+      }
+      if (data.btc_start_price && data.btc_end_price) {
+        const pct = (((data.btc_end_price - data.btc_start_price) / data.btc_start_price) * 100).toFixed(2);
+        const bd = document.getElementById("pk-btc-delta");
+        if (bd) bd.textContent = `同期 BTC ${pct > 0 ? "+" : ""}${pct}%`;
+      }
+      const maxFee = Math.max(120, ...data.leaderboard.map(x => x.fees_paid_usd || 0));
+      const box = document.getElementById("pk-cards-box");
+      if (box) {
+        box.innerHTML = data.leaderboard.map((item, idx) => {
+          const color = ROLE_COLORS[item.role_tag] || "#38bdf8";
+          const isGuard = item.role_tag === "alpha_guard";
+          const sign = item.return_pct >= 0 ? "+" : "";
+          const feeWidth = Math.min(100, Math.round(((item.fees_paid_usd || 0) / maxFee) * 100));
+          return `
+            <div class="p-3.5 rounded-2xl border ${isGuard ? "bg-emerald-950/30 border-emerald-500/50" : "bg-slate-950/85 border-slate-800"} space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg font-black flex items-center justify-center text-[11px]" style="background:${color}22;color:${color}">#${idx + 1}</span>
+                  <span class="font-extrabold text-white">${item.name}</span>
+                  ${isGuard ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black">私域跟單基準</span>' : ""}
+                </div>
+                <div class="mono font-black text-sm ${item.return_pct >= 0 ? "text-emerald-400" : "text-rose-400"}">
+                  $${Number(item.equity_usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${sign}${item.return_pct}%)
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 mono">
+                <span>最大回撤 MDD：<strong class="text-slate-200">${item.max_drawdown_pct}%</strong> · 出手 <strong class="text-slate-200">${item.trade_count}</strong> 次 · 狀態：${item.current_position}</span>
+                <span class="${item.fees_paid_usd > 60 ? "text-rose-300 font-bold" : "text-slate-300"}">累計手續費：$${Number(item.fees_paid_usd).toFixed(2)}</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden" title="手續費磨損血條">
+                <div class="h-full rounded-full ${item.fees_paid_usd > 60 ? "bg-rose-500" : "bg-emerald-400"}" style="width:${feeWidth}%"></div>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      // Render 5-line SVG chart (prepend initial 1000 anchor so full 30d divergence is clear)
+      const svgBox = document.getElementById("pk-svg-chart");
+      const legBox = document.getElementById("pk-legend");
+      if (svgBox) {
+        const series = data.leaderboard.map(it => ({
+          name: it.name.split(" ")[0],
+          color: ROLE_COLORS[it.role_tag] || "#38bdf8",
+          pts: [1000, ...(Array.isArray(it.equity_tail) && it.equity_tail.length ? it.equity_tail : [it.equity_usd])]
+        }));
+        const allVals = series.flatMap(s => s.pts);
+        const minV = Math.min(500, ...allVals) * 0.96;
+        const maxV = Math.max(1380, ...allVals) * 1.03;
+        const W = 420, H = 180, padX = 12, padY = 14;
+        const yOf = v => padY + (1 - (v - minV) / Math.max(1, maxV - minV)) * (H - padY * 2);
+        const y1000 = yOf(1000).toFixed(1);
+        const lines = series.map(s => {
+          const n = Math.max(2, s.pts.length);
+          const d = s.pts.map((v, i) => {
+            const x = (padX + (i / (n - 1)) * (W - padX * 2)).toFixed(1);
+            const y = yOf(v).toFixed(1);
+            return `${i === 0 ? "M" : "L"}${x},${y}`;
+          }).join(" ");
+          return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.name === "低頻風控守關池" ? "3" : "2"}" stroke-linecap="round" />`;
+        }).join("");
+        svgBox.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-full">
+            <line x1="${padX}" y1="${y1000}" x2="${W - padX}" y2="${y1000}" stroke="#334155" stroke-dasharray="4 4" stroke-width="1" />
+            <text x="${padX + 4}" y="${Math.max(12, y1000 - 5)}" fill="#64748b" font-size="10" font-family="monospace">$1,000 起始本金線</text>
+            ${lines}
+          </svg>`;
+        if (legBox) {
+          legBox.innerHTML = series.map(s => `<span class="inline-flex items-center gap-1 text-slate-300"><span class="w-2.5 h-2.5 rounded-full" style="background:${s.color}"></span>${s.name}</span>`).join("");
+        }
+      }
+    }
+
+    renderPkBoard(PK_FALLBACK);
+    fetch("./data/pk_scoreboard.json")
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { if (d) renderPkBoard(d); })
+      .catch(() => {});
 
     applyConfig();
   </script>
