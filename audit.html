@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3 秒紅綠燈鏈上體檢站 MVP｜Hyperliquid 聰明錢 × 打假雷達</title>
+  <title>3 秒紅綠燈鏈上體檢站｜鏈上查帳室</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./funnel-config.js"></script>
   <style>
     html { scroll-behavior: smooth; }
     .glow-card {
@@ -16,23 +17,21 @@
   </style>
 </head>
 <body class="bg-[#06090f] text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30">
-  <!-- Unified 4-Page Top Navigation -->
+  <!-- Clean Public To-C Top Navigation -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#06090f]/92 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <a href="./index.html" class="flex items-center gap-2.5">
+      <a href="./copy.html" class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center font-black text-slate-950 text-xs shadow-lg shadow-emerald-500/20">
-          ALPHA
+          REAL
         </div>
         <div>
-          <div class="font-extrabold text-sm sm:text-base tracking-tight text-white leading-tight">聰明錢打假雷達 · 實戰體檢站</div>
+          <div class="font-extrabold text-sm sm:text-base tracking-tight text-white leading-tight">3 秒紅綠燈鏈上體檢站</div>
           <div class="text-[11px] text-slate-400">直連 Hyperliquid 主網公開 API · 100% 即時鏈上查帳</div>
         </div>
       </a>
       <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-        <a href="./index.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">商業藍圖</a>
-        <a href="./audit.html" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold shadow-md shadow-emerald-500/20">🚦 3秒體檢 MVP</a>
-        <a href="./report.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">數據戰情室</a>
-        <a href="./topics100.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">Top 100 題庫</a>
+        <a href="./copy.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 transition">🔥 策略驗屍榜 &amp; 自動跟單</a>
+        <a href="./audit.html" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold shadow-md shadow-emerald-500/20">🚦 3秒鏈上體檢</a>
         <a href="./disclosure.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/35 transition">⚖️ 利益揭露</a>
       </nav>
     </div>
@@ -58,11 +57,11 @@
         <!-- Free Quota Pill -->
         <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-slate-950/90 border border-slate-800 text-xs self-start lg:self-end">
           <div>
-            <div class="text-slate-400 text-[11px]">今日免費體檢額度</div>
-            <div class="font-extrabold text-white mono"><span id="quota-left" class="text-emerald-400">3</span> / 3 次</div>
+            <div class="text-slate-400 text-[11px]">今日免費查帳額度</div>
+            <div class="font-extrabold text-white mono"><span id="quota-left" class="text-emerald-400">5</span> / 5 次</div>
           </div>
-          <button id="btn-reset-quota" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-300 font-semibold transition" title="合夥人簡報展示用">
-            重置展示額度
+          <button id="btn-reset-quota" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-[11px] text-emerald-300 font-bold transition">
+            ⚡ 進群無限查＋跟單
           </button>
         </div>
       </div>
@@ -194,96 +193,130 @@
         </div>
       </div>
 
-      <!-- Monetization Conversion Strip (Layer 3 + Layer 4 Demo) -->
+      <!-- Real To-C Bitget Copy Trading Conversion Strip -->
       <div class="rounded-3xl p-6 bg-gradient-to-r from-emerald-950/60 via-slate-900 to-violet-950/50 border border-emerald-500/30 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
         <div class="space-y-1.5">
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[11px] font-bold">
-            💰 商業閉環實戰入口（Layer 3 Pro 訂閱 ＋ Layer 4 終身返佣）
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">
+            ⚡ 頻道主 $1,000 真錢同池 · Bitget 官方私域 Copy Trading
           </span>
-          <h3 class="text-lg font-black text-white">想在這個錢包開倉 / 平倉的 1 秒內收到 Telegram 推播？</h3>
+          <h3 class="text-lg font-black text-white">查完發現市面上大多是高頻刷單或扛單假大神？</h3>
           <p class="text-xs text-slate-300">
-            Pro 會員（$29/月）享無限次打假體檢 ＋ 每週認證 Top 20 綠燈聰明錢 ＋ TG 秒通知 Bot；或<strong>使用團隊邀請碼交易即可免費解鎖 Pro</strong>。
+            填寫頻道專屬 Bitget 優惠碼享 <strong>永久手續費自動減免</strong>，進 Discord / Telegram 貼 UID 即可免費領取<strong>「驗屍倖存低頻策略」官方自動跟單口令 ＋ 無限查帳額度</strong>。
           </p>
         </div>
         <div class="flex flex-wrap gap-2.5">
           <button onclick="openProModal('tg')" class="px-4 py-2.5 rounded-xl bg-violet-500 hover:bg-violet-400 text-white font-bold text-xs transition shadow-lg shadow-violet-500/20">
-            🔔 訂閱 TG 秒通知 (Pro)
+            🔔 進 DC / TG 領風控警報
           </button>
           <button onclick="openProModal('copy')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition shadow-lg shadow-emerald-500/20">
-            ⚡ 綁定返佣碼免費解鎖＋跟單
+            ⚡ 領手續費減免碼 ＋ 自動跟單
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Season 1 Live Battle Teaser -->
+    <!-- Season 1 Live Battle Banner -->
     <section class="glow-card rounded-3xl p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">SEASON 01 · 第 1 季 30 天真錢實盤戰況看板（Week 3 上線模板）</span>
-          <h2 class="text-xl font-black text-white mt-0.5">AI 炒幣機器人 vs 綠燈認證聰明錢 vs 買 BTC 躺平</h2>
+          <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">SEASON 01 · 真實歷史數據驗屍 vs 實盤同池追蹤</span>
+          <h2 class="text-xl font-black text-white mt-0.5">高頻 AI 機器人 vs 低頻驗屍倖存策略 vs 買 BTC 躺平</h2>
         </div>
-        <a href="./index.html#roadmap" class="text-xs font-bold text-emerald-400 hover:underline">查看 30 天冷啟動計畫 →</a>
+        <a href="./copy.html#autopsy-board" class="text-xs font-bold text-emerald-400 hover:underline">前往完整戰法驗屍榜與跟單中心 →</a>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
         <div class="p-4 rounded-2xl bg-slate-950/90 border border-rose-500/30 space-y-2">
           <div class="flex justify-between items-center">
-            <span class="font-bold text-rose-300">🤖 選手 A：高頻 AI 交易機器人</span>
-            <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">對照基準</span>
+            <span class="font-bold text-rose-300">🤖 高頻 AI 交易機器人 (BeeBots)</span>
+            <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">驗屍淘汰</span>
           </div>
-          <div class="text-2xl font-black text-rose-400 mono">-21.4% <span class="text-xs font-normal text-slate-400">(BeeBots 30d 歷史實測)</span></div>
-          <p class="text-slate-400">痛點：頻繁進出被手續費＋API 費吃光，本金 $999 剩 $785.16。</p>
+          <div class="text-2xl font-black text-rose-400 mono">-21.4% <span class="text-xs font-normal text-slate-400">(30d 實盤結算)</span></div>
+          <p class="text-slate-400">$999 本金狂刷 $72,000 倉位（72.1x 週轉），被手續費＋API 費吃光，剩 $785.16。</p>
         </div>
         <div class="p-4 rounded-2xl bg-slate-950/90 border border-emerald-500/30 space-y-2">
           <div class="flex justify-between items-center">
-            <span class="font-bold text-emerald-300">🐋 選手 B：綠燈篩選 Hyperliquid 巨鯨</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">即將開賽</span>
+            <span class="font-bold text-emerald-300">🛡️ 低頻趨勢突破 ＋ ATR 鎖利</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Bitget 私域開放</span>
           </div>
-          <div class="text-2xl font-black text-emerald-400 mono">$1,000 <span class="text-xs font-normal text-slate-400">實盤籌備中</span></div>
-          <p class="text-slate-400">由本站紅綠燈引擎嚴選：槓桿 &lt;3x、無惡性扛單、持倉週期散戶跟得到。</p>
+          <div class="text-2xl font-black text-emerald-400 mono">$1,000 <span class="text-xs font-normal text-slate-400">同池陪跑中</span></div>
+          <p class="text-slate-400">槓桿 ≤2x–3x、單筆硬停損、零馬丁扛單，綁定減免碼進群驗 UID 一鍵自動跟跑。</p>
         </div>
         <div class="p-4 rounded-2xl bg-slate-950/90 border border-cyan-500/30 space-y-2">
           <div class="flex justify-between items-center">
-            <span class="font-bold text-cyan-300">🪙 選手 C：買比特幣躺平 (HODL)</span>
-            <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">魔鬼對照組</span>
+            <span class="font-bold text-cyan-300">🪙 買比特幣躺平 / 隨機擲硬幣</span>
+            <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">照妖鏡基準</span>
           </div>
-          <div class="text-2xl font-black text-cyan-400 mono">-3.6% <span class="text-xs font-normal text-slate-400">(同期躺平基準)</span></div>
-          <p class="text-slate-400">如果 AI 與大神都打不贏買 BTC 睡覺，這集影片本身就會直接大爆！</p>
+          <div class="text-2xl font-black text-cyan-400 mono">-4.69% <span class="text-xs font-normal text-slate-400">(同期 Binance 日線)</span></div>
+          <p class="text-slate-400">同期 10,000 組扣手續費擲硬幣中位數 -2.82%（31.9% 獲利），100% 贏過高頻 AI！</p>
         </div>
       </div>
     </section>
 
     <p class="text-[11px] text-slate-500 text-center pb-4">
-      ⚠️ NFA 免責聲明：本站所有數據皆即時抓取自 Hyperliquid 公開主網 API，僅供鏈上公開帳本資訊檢視與教育研究用途，不構成任何投資建議、帶單邀約或獲利保證。
+      ⚠️ NFA 免責聲明：本站所有數據皆即時抓取自 Hyperliquid 公開主網 API，僅供鏈上公開帳本資訊檢視與教育研究用途，不構成任何投資建議、帶單邀約或獲利保證。詳見 <a href="./disclosure.html" class="text-amber-300 underline">利益揭露</a>。
     </p>
   </main>
 
-  <!-- Pro / Referral Conversion Modal -->
+  <footer class="border-t border-slate-800/80 py-6 text-center text-[11px] text-slate-500">
+    公開歷史數據回測與鏈上查帳研究站 · 非投資建議（NFA）·
+    <a href="./copy.html" class="hover:text-slate-300">策略驗屍榜 &amp; 自動跟單</a> ·
+    <a href="./audit.html" class="text-emerald-400 hover:underline">3秒鏈上體檢</a> ·
+    <a href="./disclosure.html" class="text-amber-300 hover:underline">利益揭露</a>
+  </footer>
+
+  <!-- Real To-C Bitget + Discord/TG Conversion Modal -->
   <div id="pro-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-md w-full rounded-3xl bg-slate-900 border border-slate-700 p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
-        <span id="modal-tag" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">MVP 變現入口預覽</span>
+        <span id="modal-tag" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Bitget 官方私域跟單 × 群友專屬福利</span>
         <button onclick="closeProModal()" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
       </div>
       <h3 id="modal-title" class="text-xl font-black text-white"></h3>
       <p id="modal-desc" class="text-xs text-slate-300 leading-relaxed"></p>
-      <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 text-xs text-slate-300">
-        <div class="font-bold text-emerald-400">✅ 正式上線後此按鈕將串接：</div>
-        <div>1. Telegram Bot 頻道一鍵綁定（Webhook 即時推播該錢包開平倉）</div>
-        <div>2. Stripe / USDT 月費訂閱金流（$29/月）</div>
-        <div>3. 團隊專屬 OKX / Hyperliquid / GMGN 返佣邀請碼（輸入 UID 自動免費開通 Pro）</div>
+
+      <!-- Invite Code Copy Box -->
+      <div class="p-3.5 rounded-2xl bg-slate-950 border border-emerald-500/35 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400">Bitget 專屬手續費減免碼 <span class="text-amber-200">[推薦連結]</span></span>
+          <span id="modal-rebate" class="font-bold text-emerald-400">永久省 20% 手續費</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+          <code id="modal-code" class="text-base font-black text-white mono">ALPHA20</code>
+          <button onclick="copyModalInviteCode()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">
+            複製優惠碼
+          </button>
+        </div>
+        <div id="modal-copy-tip" class="hidden text-[11px] text-emerald-300 font-bold"></div>
       </div>
-      <div class="flex justify-end gap-2">
-        <button onclick="closeProModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">關閉預覽</button>
-        <a href="./index.html#calculator" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black">回藍圖試算月收益 →</a>
+
+      <div class="grid grid-cols-1 gap-2 text-xs">
+        <button onclick="goModalBitget()" class="w-full px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition shadow-lg shadow-emerald-500/20">
+          🚀 Step 1：前往 Bitget 填碼註冊（領手續費減免）
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="goModalCommunity('discord')" class="px-3 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold transition">
+            🟣 進 Discord 領跟單口令
+          </button>
+          <button onclick="goModalCommunity('telegram')" class="px-3 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black transition">
+            🔵 進 Telegram 戰情群
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-1 border-t border-slate-800">
+        <button onclick="unlockFreeBonusChecks()" class="text-[11px] text-cyan-300 hover:underline font-semibold">
+          先領今日額外 +5 次免費查帳額度
+        </button>
+        <a href="./copy.html#unlock-steps" class="text-xs font-black text-emerald-400 hover:underline">看完整 3 步跟單教學 →</a>
       </div>
     </div>
   </div>
 
   <script>
     const HL_API = "https://api.hyperliquid.xyz/info";
-    const QUOTA_KEY = "alpha_audit_quota_v1";
-    const DAILY_LIMIT = 3;
+    const QUOTA_KEY = "alpha_audit_quota_v2";
+    const DAILY_LIMIT = 5;
+    const CFG = window.FUNNEL_CONFIG || {};
 
     // Real verified Hyperliquid mainnet leaderboard addresses (live-queried on click)
     const PRESETS = [
@@ -364,11 +397,16 @@
     }
 
     document.getElementById("btn-reset-quota").addEventListener("click", () => {
+      openProModal("copy");
+    });
+
+    function unlockFreeBonusChecks() {
       const today = new Date().toISOString().slice(0, 10);
       localStorage.setItem(QUOTA_KEY, JSON.stringify({ date: today, used: 0 }));
       updateQuotaUI();
-      showStatus("已重置今日 3 次展示額度，可繼續實測任何 Hyperliquid 錢包！", "info");
-    });
+      closeProModal();
+      showStatus("✅ 已為你補充今日 5 次免費鏈上查帳額度！若想跟跑低頻驗屍倖存策略，隨時點下方按鈕領取 Bitget 減免碼與跟單口令。", "info");
+    }
 
     function showStatus(msg, type = "error") {
       const box = document.getElementById("status-box");
@@ -697,7 +735,7 @@
         return;
       }
       if (!skipQuota && !consumeQuota()) {
-        showStatus("🔒 今日 3 次免費額度已用完！點右上角「重置展示額度」繼續體驗，或升級 Pro 解鎖無限次打假查詢。", "warn");
+        showStatus("🔒 今日 5 次基礎查帳額度已用完！進 Discord / Telegram 領取群友福利或點彈窗左下角即可免費補充額度。", "warn");
         openProModal("quota");
         return;
       }
@@ -727,17 +765,43 @@
     function openProModal(mode) {
       const title = document.getElementById("modal-title");
       const desc = document.getElementById("modal-desc");
+      const code = CFG.bitgetInviteCode || "ALPHA20";
+      const rebate = CFG.userFeeRebatePct || "20%";
+      document.getElementById("modal-code").textContent = code;
+      document.getElementById("modal-rebate").textContent = `永久減免 ${rebate} 手續費`;
+      document.getElementById("modal-copy-tip").classList.add("hidden");
+
       if (mode === "tg") {
-        title.textContent = "🔔 開啟 Telegram 巨鯨開倉秒通知";
-        desc.textContent = "只要這位 Hyperliquid 錢包一有開倉、加倉或減倉動作，系統 1 秒內自動推播幣種、方向、槓桿與均價到你的 Telegram。";
+        title.textContent = "🔔 加入 Discord / TG 戰情群：領巨鯨白名單與風控通知";
+        desc.textContent = "群內免費發放每集 Python 回測腳本、每週紅綠燈掃描出的低槓桿綠燈名單，以及極端行情撤退警報。";
       } else if (mode === "quota") {
-        title.textContent = "🔒 今日 3 次免費體檢額度已用完";
-        desc.textContent = "這就是我們的免費引流 → Pro 訂閱漏斗！觀眾每天可免費查 3 次，想無限打假＋領取 Top 20 認證綠燈榜單，可選擇月費 $29 或綁定交易所返佣碼免費開通。";
+        title.textContent = "🔓 免費補充查帳額度 ＋ 解鎖自動跟單";
+        desc.textContent = `加入社群即可無限查帳，綁定專屬 Bitget 優惠碼（享 ${rebate} 手續費永久減免）還能領取官方私域自動跟單 8 位口令（亦可點左下角先領 +5 次免費查帳）。`;
       } else {
-        title.textContent = "⚡ 綁定返佣碼：免費解鎖 Pro ＋ 一鍵跟單";
-        desc.textContent = "觀眾透過我們的 Hyperliquid / OKX / GMGN 專屬邀請碼註冊並交易，不需花 $29 月費即可免費開通 Pro 全功能，團隊同步賺取 20%~40% 終身手續費返佣。";
+        title.textContent = `⚡ 領 Bitget ${rebate} 手續費減免 ＋ 解鎖官方私域自動跟單`;
+        desc.textContent = "100% 走 Bitget 官方原生 Copy Trading（免交 API、資金留在自己帳戶、頻道主 $1,000 同池陪跑）。填碼註冊後進 DC / TG 貼上 UID，秒發私域跟單口令！";
       }
       document.getElementById("pro-modal").classList.remove("hidden");
+    }
+
+    async function copyModalInviteCode() {
+      const code = CFG.bitgetInviteCode || "ALPHA20";
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch (_) {}
+      const tip = document.getElementById("modal-copy-tip");
+      tip.textContent = `✅ 已複製優惠碼 ${code}！註冊時填入即可鎖定手續費減免。`;
+      tip.classList.remove("hidden");
+    }
+
+    function goModalBitget() {
+      copyModalInviteCode();
+      if (CFG.bitgetRegisterUrl) window.open(CFG.bitgetRegisterUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function goModalCommunity(ch) {
+      const url = ch === "discord" ? CFG.discordInviteUrl : CFG.telegramGroupUrl;
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
     }
 
     function closeProModal() {

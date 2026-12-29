@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>實盤策略驗屍榜 × Bitget 官方自動跟單中心｜鏈上查帳室</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./funnel-config.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .glow-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(51, 65, 85, 0.72);
+    }
+    .glow-card:hover { border-color: rgba(52, 211, 153, 0.45); }
+    .mono { font-variant-numeric: tabular-nums; }
+    .filter-pill.active {
+      background: #10b981;
+      color: #022c22;
+      font-weight: 900;
+      border-color: #34d399;
+    }
+  </style>
+</head>
+<body class="bg-[#06090f] text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30">
+  <!-- Clean Public To-C Navigation (Internal Partner Pages Hidden) -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#06090f]/92 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="./copy.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center font-black text-slate-950 text-xs shadow-lg shadow-emerald-500/20">
+          REAL
+        </div>
+        <div>
+          <div class="font-extrabold text-sm sm:text-base tracking-tight text-white leading-tight" data-cfg="brandName">鏈上查帳室</div>
+          <div class="text-[11px] text-slate-400" data-cfg="brandSub">真實數據回測驗屍 × 鏈上透明查帳</div>
+        </div>
+      </a>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+        <a href="./copy.html" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold shadow-md shadow-emerald-500/20">🔥 策略驗屍榜 &amp; 自動跟單</a>
+        <a href="./audit.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 transition">🚦 3秒鏈上體檢</a>
+        <a href="./disclosure.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/35 transition">⚖️ 利益揭露</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-2xl bg-emerald-500 text-slate-950 text-xs font-black shadow-2xl shadow-emerald-500/30"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+    <!-- HERO -->
+    <section class="relative overflow-hidden rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-slate-900 via-[#0c1424] to-emerald-950/45 border border-slate-800 shadow-2xl space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            歷史數據含手續費嚴格驗屍 × Bitget 官方私域 Copy Trading 自動跟跑
+          </div>
+          <h1 class="text-2xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+            90% 機器人不是輸給行情，是死在手續費。<br class="hidden sm:block" />
+            只跟跑<span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">「驗屍倖存」的低頻風控策略</span>
+          </h1>
+          <p class="text-xs sm:text-base text-slate-300 leading-relaxed">
+            EP 01 實盤拆解證實：高頻 AI 用 <strong class="text-white">$999 本金狂刷 $72,000 倉位（72 倍週轉）</strong>，30 天虧 <strong class="text-rose-400">-21.4%</strong> 慘輸擲硬幣。
+            我們用 Python 把市面熱門戰法逐一扣手續費驗屍，淘汰高頻刷單與馬丁扛單，只把倖存的低槓桿策略放上 <strong class="text-emerald-300">Bitget 官方私域跟單池（頻道主 $1,000 真錢同池陪跑）</strong>。
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#unlock-steps" class="px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm transition shadow-lg shadow-emerald-500/25">
+              ⚡ 領 <span data-cfg="userFeeRebatePct">20%</span> 手續費減免碼 ＋ 解鎖自動跟單 →
+            </a>
+            <a href="#autopsy-board" class="px-5 py-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-slate-100 font-bold text-xs sm:text-sm border border-slate-700 transition">
+              📊 查看交易戰法真實回測驗屍榜
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Code & Slot Status Card -->
+        <div class="lg:w-80 shrink-0 rounded-2xl bg-slate-950/90 border border-emerald-500/35 p-5 space-y-4">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-emerald-300">Bitget 專屬手續費減免碼</span>
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-200 text-[10px] font-bold">[推薦連結]</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-900 border border-slate-700">
+            <div>
+              <div class="text-[10px] text-slate-400">註冊邀請碼（點擊右側複製）</div>
+              <div id="hero-code" class="text-xl font-black text-white mono tracking-wider">ALPHA20</div>
+            </div>
+            <button onclick="copyInviteCode()" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">
+              一鍵複製
+            </button>
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between text-slate-300">
+              <span>直客手續費永久減免</span>
+              <strong class="text-emerald-400 mono" data-cfg="userFeeRebatePct">20%</strong>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>頻道主同池真錢陪跑</span>
+              <strong class="text-cyan-300 mono">$<span data-cfg="creatorCoInvestUsdt">1,000</span> USDT</strong>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>私域帶單本批剩餘席次</span>
+              <strong class="text-amber-300 mono"><span data-cfg="privateSlotsRemaining">62</span> / <span data-cfg="privateSlotsTotal">100</span> 席</strong>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed border-t border-slate-800 pt-2.5">
+            * Bitget 官方私域帶單上限 100 席且退訂不釋放舊名額；為防滑點與測試號佔位，私密跟單口令統一於 DC / TG 驗 UID 後秒發。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 4 REASONS TO BIND REFERRAL CODE -->
+    <section class="space-y-4">
+      <div>
+        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">WHY JOIN PRIVATE POOL · 四重硬核誘因</span>
+        <h2 class="text-xl sm:text-2xl font-black text-white mt-1">為什麼群友都先填專屬優惠碼再進自動跟單池？</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glow-card rounded-2xl p-5 space-y-2.5">
+          <div class="text-xs font-black text-emerald-400">01 · 直接止血省成本</div>
+          <h3 class="text-base font-extrabold text-white">永久減免 <span data-cfg="userFeeRebatePct">20%</span> 交易手續費</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            長期跑自動跟單或量化策略，手續費就是最大隱形殺手。綁定專屬優惠碼後，每筆交易手續費直接按比例自動返還至你的帳戶，等於開局就比沒綁碼的人多一層安全墊。
+          </p>
+        </div>
+
+        <div class="glow-card rounded-2xl p-5 space-y-2.5">
+          <div class="text-xs font-black text-cyan-400">02 · Bitget 官方原生跟單</div>
+          <h3 class="text-base font-extrabold text-white">免交 API Key · 資金在自己帳上</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            100% 走 <strong>Bitget 官方 Copy Trading（私域白名單模式）</strong>。你的本金全程留在你自己的 Bitget 帳戶，隨時可設最大止損線或一鍵停止，我們絕不碰你的私鑰、不收資金。
+          </p>
+        </div>
+
+        <div class="glow-card rounded-2xl p-5 space-y-2.5">
+          <div class="text-xs font-black text-violet-400">03 · 雙群秒級風控 ＋ 開源碼</div>
+          <h3 class="text-base font-extrabold text-white">Discord ＋ TG 撤退警報與腳本</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            免費下載每集影片的 Python 回測原始碼與綠燈巨鯨觀察清單；遇到重大宏觀數據或極端插針行情前，群內第一時間同步降槓桿與暫停跟單通知。
+          </p>
+        </div>
+
+        <div class="glow-card rounded-2xl p-5 space-y-2.5">
+          <div class="text-xs font-black text-amber-300">04 · 利益與你完全綁定</div>
+          <h3 class="text-base font-extrabold text-white">$1,000 同池陪跑 · 絕不吃客損</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            頻道主真金白銀同池交易，且官方帶單分潤規則為<strong>「跟單者結算有賺錢才抽成、虧損 $0 分潤」</strong>，嚴守 <a href="./disclosure.html" class="text-amber-300 underline">反吃客損 4 硬規則</a>。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 3-STEP FAST UNLOCK FUNNEL -->
+    <section id="unlock-steps" class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emerald-950/45 via-slate-900 to-violet-950/35 border border-emerald-500/35 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">3-STEP AUTO COPY · 3 分鐘完成自動跟單部署</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">三步領取手續費減免 ＋ 進入 Bitget 官方自動跟單頁</h2>
+        </div>
+        <span class="text-xs text-slate-300 mono">建議跟單本金：≥ <strong class="text-emerald-300" data-cfg="minCopyCapitalUsdt">200</strong> USDT（防最小單位漏單）</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- STEP 1 -->
+        <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-black">STEP 01</span>
+              <span class="text-[11px] text-amber-200 font-semibold">[推薦連結]</span>
+            </div>
+            <h3 class="text-lg font-black text-white">填專屬優惠碼註冊 Bitget</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              點擊下方專屬連結註冊（或於 Bitget App 註冊頁手動填入邀請碼 <strong class="text-emerald-300 mono" data-cfg="bitgetInviteCode">ALPHA20</strong>），系統即自動綁定 <strong class="text-white" data-cfg="userFeeRebatePct">20%</strong> 手續費減免資格，並完成 KYC。
+            </p>
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-400">
+              💡 <strong>為什麼必須用專屬碼？</strong> Bitget 私域帶單已開啟官方「僅限邀請註冊用戶跟單」硬體鎖，未綁碼帳號輸入跟單口令會被系統自動攔截。
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button onclick="openExchangeSignup()" class="flex-1 px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs text-center transition shadow-lg shadow-emerald-500/20">
+              🚀 前往 Bitget 專屬註冊 →
+            </button>
+            <button onclick="copyInviteCode()" class="px-3.5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs transition">
+              複製優惠碼
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-black">STEP 02</span>
+              <span class="text-[11px] text-slate-400">防 10U 測試號佔滿 100 席</span>
+            </div>
+            <h3 class="text-lg font-black text-white">輸入你的 Bitget UID 產生驗證碼</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              於 Bitget App 左上角頭像複製你的 <strong>UID</strong>，並在合約/跟單帳戶準備好預計跟單資金（建議 ≥ <span data-cfg="minCopyCapitalUsdt">200</span> USDT），於下方一鍵產生審核訊息：
+            </p>
+            <div class="space-y-2">
+              <input
+                id="uid-input"
+                type="text"
+                inputmode="numeric"
+                placeholder="輸入你的 Bitget UID（例如：8192039481）"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-mono text-white placeholder:text-slate-500"
+              />
+              <div id="uid-preview" class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-[11px] text-slate-400 mono break-all">
+                輸入 UID 後點擊下方按鈕，自動複製完整申請口令…
+              </div>
+            </div>
+          </div>
+          <button onclick="copyUidApplication()" class="w-full px-4 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs transition shadow-lg shadow-cyan-500/20">
+            📋 一鍵複製 UID 審核訊息
+          </button>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-violet-500/20 text-violet-300 text-xs font-black">STEP 03</span>
+              <span class="text-[11px] text-emerald-300 font-bold">Discord / TG 雙軌並行</span>
+            </div>
+            <h3 class="text-lg font-black text-white">進群貼上 UID → 秒領私域自動跟單頁</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              任選你習慣的 <strong>Discord</strong> 或 <strong>Telegram</strong> 進入審核區貼上剛剛複製的 UID，核對無誤立即發送<strong>「Bitget 官方私域帶單專屬連結 ＋ 8 位數口令」</strong>：
+            </p>
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 space-y-1">
+              <div>1️⃣ 點開專屬連結自動跳轉 Bitget 官方跟單頁</div>
+              <div>2️⃣ 輸入 8 位口令 → 設定單筆比例與<strong>總止損保護線（建議 15%–25%）</strong></div>
+              <div>3️⃣ 按下確認，系統即 24 小時全自動同步開平倉！</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button onclick="openCommunity('discord')" class="px-3.5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs transition shadow-lg shadow-indigo-500/20">
+              🟣 進 Discord 解鎖跟單
+            </button>
+            <button onclick="openCommunity('telegram')" class="px-3.5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition shadow-lg shadow-sky-500/20">
+              🔵 進 Telegram 解鎖跟單
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: STRATEGY AUTOPSY LEADERBOARD (FREE VALUE MOAT) -->
+    <section id="autopsy-board" class="space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">STRATEGY AUTOPSY LEADERBOARD · 每集更新</span>
+          <h2 class="text-2xl font-black text-white mt-1">《AI 與熱門交易戰法真實回測驗屍榜》</h2>
+          <p class="text-xs text-slate-400 mt-1">所有策略一律計入雙邊手續費與隨機擲硬幣基準測試；過不了基準一律標紅淘汰，絕不拿未驗證策略開跟單。</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button data-filter="all" class="filter-pill active px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 transition">全部實測 (5)</button>
+          <button data-filter="pass" class="filter-pill px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-emerald-300 transition">🟢 驗屍倖存・開放跟單 (1)</button>
+          <button data-filter="fail" class="filter-pill px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-rose-300 transition">🔴 已驗屍淘汰 (3)</button>
+          <button data-filter="bench" class="filter-pill px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 transition">⚪ 擲硬幣基準 (1)</button>
+        </div>
+      </div>
+
+      <div class="glow-card rounded-3xl overflow-x-auto">
+        <table class="w-full text-left text-xs min-w-[820px]">
+          <thead class="bg-slate-900/90 text-slate-400 border-b border-slate-800">
+            <tr>
+              <th class="p-4">評級 / 集數</th>
+              <th class="p-4">策略 / 機器人名稱</th>
+              <th class="p-4">測試區間與樣本</th>
+              <th class="p-4">實測淨報酬（含費）</th>
+              <th class="p-4">週轉率 / 致命傷診斷</th>
+              <th class="p-4 text-right">操作 / 原始碼</th>
+            </tr>
+          </thead>
+          <tbody id="autopsy-tbody" class="divide-y divide-slate-800/80 mono">
+            <!-- Row 1: Survivor -->
+            <tr data-cat="pass" class="bg-emerald-950/20 hover:bg-emerald-950/35 transition">
+              <td class="p-4">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-black text-[11px]">🟢 驗屍倖存</span>
+                <div class="text-[10px] text-slate-400 mt-1">Season 01 主力池</div>
+              </td>
+              <td class="p-4 font-sans">
+                <div class="font-black text-sm text-white">低頻趨勢突破 ＋ ATR 階梯鎖利策略</div>
+                <div class="text-[11px] text-emerald-300 mt-0.5">僅做 BTC / ETH 主流流動性 · 槓桿 ≤ 2x–3x · 單筆硬停損</div>
+              </td>
+              <td class="p-4 text-slate-300 font-sans">
+                多輪牛熊歷史回測 ＋<br/>
+                <span class="text-cyan-300 font-bold">$1,000 真錢同池實盤追蹤</span>
+              </td>
+              <td class="p-4">
+                <div class="text-sm font-black text-emerald-400">低頻正期望值</div>
+                <div class="text-[11px] text-slate-400 font-sans">嚴控月週轉 &lt; 8x 降手續費</div>
+              </td>
+              <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">
+                改良自高讚量化社群「65% 動態鎖利棘輪（Profit-Locking Ratchet）」，杜絕大賺單抱到倒虧、絕不馬丁攤平扛單。
+              </td>
+              <td class="p-4 text-right font-sans">
+                <a href="#unlock-steps" class="inline-block px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">
+                  ⚡ 綁碼解鎖跟單
+                </a>
+              </td>
+            </tr>
+
+            <!-- Row 2: Coin flip benchmark -->
+            <tr data-cat="bench" class="hover:bg-slate-900/60 transition">
+              <td class="p-4">
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-bold text-[11px]">⚪ 照妖鏡基準</span>
+                <div class="text-[10px] text-slate-400 mt-1">EP 01 對照組</div>
+              </td>
+              <td class="p-4 font-sans">
+                <div class="font-bold text-sm text-white">Python 10,000 組隨機擲硬幣機器人 ＋ BTC 躺平</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">每日隨機多/空/觀望（扣單邊 0.10% 手續費）</div>
+              </td>
+              <td class="p-4 text-slate-300">
+                2026-09-25 ~ 10-25<br/>
+                <span class="text-[11px] text-slate-400 font-sans">Binance BTCUSDT 日線</span>
+              </td>
+              <td class="p-4">
+                <div class="text-sm font-black text-cyan-300">中位數 -2.82%</div>
+                <div class="text-[11px] text-slate-400 font-sans">31.9% 隨機賺錢 · 躺平 -4.69%</div>
+              </td>
+              <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">
+                <strong>100% 贏過高頻 AI（-21.4%）！</strong> 證明不先扣手續費與隨機基準對照，看到 35% 機器人獲利截圖只是倖存者偏差。
+              </td>
+              <td class="p-4 text-right font-sans">
+                <button onclick="openCommunity('discord')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-xs border border-slate-700 transition">
+                  群內領 Python 碼
+                </button>
+              </td>
+            </tr>
+
+            <!-- Row 3: BeeBots Fail -->
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+              <td class="p-4">
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 驗屍淘汰</span>
+                <div class="text-[10px] text-slate-400 mt-1">EP 01 拆解主角</div>
+              </td>
+              <td class="p-4 font-sans">
+                <div class="font-bold text-sm text-white">高頻多代理 AI 炒幣機器人（BeeBots / Jev）</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">每分鐘 300 次決策 ＋ LLM 自動改規則 29 次</div>
+              </td>
+              <td class="p-4 text-slate-300">
+                2026-09-25 ~ 10-25<br/>
+                <span class="text-[11px] text-slate-400 font-sans">$999 真錢實盤 (Creator Magic)</span>
+              </td>
+              <td class="p-4">
+                <div class="text-sm font-black text-rose-400">-21.4% (-25.4% 含API)</div>
+                <div class="text-[11px] text-slate-400 font-sans">勝率 40% · 結算剩 $785.16</div>
+              </td>
+              <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">
+                <strong>$999 本金狂刷 $72,000 倉位（72.1 倍週轉）！</strong> 觀眾實測手續費是獲利的 4.6 倍，被高頻雜訊與摩擦成本凌遲。
+              </td>
+              <td class="p-4 text-right font-sans">
+                <span class="px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-300 text-[11px] font-bold">禁止跟跑</span>
+              </td>
+            </tr>
+
+            <!-- Row 4: Martingale Trap -->
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+              <td class="p-4">
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 font-bold text-[11px]">🔴 驗屍淘汰</span>
+                <div class="text-[10px] text-slate-400 mt-1">帶單廣場常見陷阱</div>
+              </td>
+              <td class="p-4 font-sans">
+                <div class="font-bold text-sm text-white">無停損馬丁格爾扛單型「95% 勝率假大神」</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">小賺即跑刷漂亮勝率 · 虧損無限加倉死扛</div>
+              </td>
+              <td class="p-4 text-slate-300 font-sans">
+                鏈上公開錢包查帳<br/>
+                <span class="text-[11px] text-slate-400">Hyperliquid 高槓桿樣本</span>
+              </td>
+              <td class="p-4">
+                <div class="text-sm font-black text-rose-400">極端單邊 -100%</div>
+                <div class="text-[11px] text-slate-400 font-sans">未實現浮虧遠大於已實現獲利</div>
+              </td>
+              <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">
+                帳面已平倉勝率 >90%，但手裡偷扛巨額未實現浮虧，遇到一根單邊大 K 線直接連帶跟單者一起強平歸零。
+              </td>
+              <td class="p-4 text-right font-sans">
+                <a href="./audit.html" class="inline-block px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold text-xs border border-emerald-500/35 transition">
+                  🚦 去體檢站查帳
+                </a>
+              </td>
+            </tr>
+
+            <!-- Row 5: Phishing Scam Bots -->
+            <tr data-cat="fail" class="hover:bg-slate-900/60 transition">
+              <td class="p-4">
+                <span class="px-2.5 py-1 rounded-full bg-rose-600/30 border border-rose-400 text-rose-200 font-black text-[11px]">🚨 詐騙警報</span>
+                <div class="text-[10px] text-slate-400 mt-1">15 支矩陣號打假</div>
+              </td>
+              <td class="p-4 font-sans">
+                <div class="font-bold text-sm text-white">YouTube「ChatGPT 以太坊 Remix 日賺套利機器人」</div>
+                <div class="text-[11px] text-rose-300 mt-0.5">誘騙貼入 Remix IDE 部署假智能合約</div>
+              </td>
+              <td class="p-4 text-slate-300 font-sans">
+                程式碼靜態逆向審計<br/>
+                <span class="text-[11px] text-slate-400">15 支 tr.ee 釣魚矩陣片</span>
+              </td>
+              <td class="p-4">
+                <div class="text-sm font-black text-rose-400">-100% 秒歸零</div>
+                <div class="text-[11px] text-slate-400 font-sans">本金直接轉入駭客錢包</div>
+              </td>
+              <td class="p-4 font-sans text-slate-300 max-w-xs leading-relaxed">
+                根本沒有套利邏輯！<code>start()</code> 函數把轉帳地址分段拼接隱藏，一按充值立即被盜走全部 ETH。
+              </td>
+              <td class="p-4 text-right font-sans">
+                <span class="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-200 text-[11px] font-black">千萬別部署</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: RISK CONTROL & FAQ -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="glow-card rounded-3xl p-6 space-y-3">
+        <h3 class="text-base font-black text-white">🛡️ 跟單前必讀：我們要求每位群友必設的 3 道保命符</h3>
+        <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+          <li>• <strong class="text-white">1. 只用閒置風險資金：</strong>量化與趨勢策略必有連續回撤期（Drawdown），嚴禁借貸或拿生活費跟單。</li>
+          <li>• <strong class="text-white">2. 在 Bitget 跟單頁必設「最大止損比例」：</strong>進群領取口令時會附圖文教學，請務必在自己的 Bitget 跟單設定中勾選帳戶總止損線（例如 15%–25%），把最終風控權握在自己手裡。</li>
+          <li>• <strong class="text-white">3. 不神化勝率、看長期盈虧比：</strong>趨勢突破策略勝率通常落在 40%–52%，靠「小虧砍單、大波段鎖利」拉開正期望值，無法接受單筆正常停損者請勿跟單。</li>
+        </ul>
+      </div>
+
+      <div class="glow-card rounded-3xl p-6 space-y-3">
+        <h3 class="text-base font-black text-white">⚖️ 透明利益揭露與免綁碼替代方案（NFA）</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          本頁標示 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-200">[推薦連結]</code> 之按鈕為 Bitget 合夥人推廣連結（總額度 <span data-cfg="partnerTotalTierPct">50%</span>：其中 <strong class="text-emerald-300" data-cfg="userFeeRebatePct">20%</strong> 設定為用戶交易手續費自動減免返還，餘額為團隊工具維護分潤；官方帶單僅於跟單者結算獲利時依平台規則分潤，<strong>絕不接吃客損 / B-Book 虧損分成</strong>）。
+        </p>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          不想綁定任何推薦碼？你依然可以 100% 免費無限制閱讀本頁所有戰法驗屍數據、使用 <a href="./audit.html" class="text-emerald-400 underline">3 秒紅綠燈鏈上體檢站</a>，並進群免費下載開源 Python 回測腳本自行研究。所有內容均非投資建議（NFA），亦不涉及台美股證券投顧業務。詳見 <a href="./disclosure.html" class="text-amber-300 underline">《完整利益揭露與透明原則》</a>。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-6 text-center text-[11px] text-slate-500">
+    公開歷史數據回測與鏈上查帳研究站 · 非投資建議（NFA）·
+    <a href="./copy.html" class="text-emerald-400 hover:underline">策略驗屍榜 &amp; 自動跟單</a> ·
+    <a href="./audit.html" class="hover:text-slate-300">3秒鏈上體檢</a> ·
+    <a href="./disclosure.html" class="text-amber-300 hover:underline">利益揭露</a>
+  </footer>
+
+  <script>
+    const CFG = window.FUNNEL_CONFIG || {};
+
+    function applyConfig() {
+      document.querySelectorAll("[data-cfg]").forEach((el) => {
+        const k = el.getAttribute("data-cfg");
+        if (CFG[k] !== undefined && CFG[k] !== "") {
+          el.textContent = CFG[k];
+        }
+      });
+      if (CFG.bitgetInviteCode) {
+        document.getElementById("hero-code").textContent = CFG.bitgetInviteCode;
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 3600);
+    }
+
+    async function copyText(str, okMsg) {
+      try {
+        await navigator.clipboard.writeText(str);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showToast(okMsg);
+    }
+
+    function copyInviteCode() {
+      const code = CFG.bitgetInviteCode || "ALPHA20";
+      copyText(code, `✅ 已複製 Bitget 專屬優惠碼：${code}（享 ${CFG.userFeeRebatePct || "20%"} 手續費減免）`);
+    }
+
+    function openExchangeSignup() {
+      const code = CFG.bitgetInviteCode || "ALPHA20";
+      copyText(code, `✅ 已自動複製優惠碼 ${code}，正在開啟 Bitget 註冊頁…`);
+      if (CFG.bitgetRegisterUrl) {
+        window.open(CFG.bitgetRegisterUrl, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function buildUidMessage() {
+      const raw = (document.getElementById("uid-input").value || "").trim();
+      const uid = raw || "【請填入你的Bitget_UID】";
+      return `【申請解鎖 Bitget 私域自動跟單】我的 Bitget UID：${uid}｜已使用專屬優惠碼（${CFG.bitgetInviteCode || "ALPHA20"}）完成註冊，請審核並核發私域帶單連結與 8 位跟單口令！`;
+    }
+
+    document.getElementById("uid-input").addEventListener("input", () => {
+      document.getElementById("uid-preview").textContent = buildUidMessage();
+    });
+
+    function copyUidApplication() {
+      const raw = (document.getElementById("uid-input").value || "").trim();
+      if (!/^\d{5,15}$/.test(raw)) {
+        showToast("⚠️ 請先輸入正確的 Bitget 數字 UID（可在 Bitget App 左上角頭像查看）！");
+        document.getElementById("uid-input").focus();
+        return;
+      }
+      const msg = buildUidMessage();
+      document.getElementById("uid-preview").textContent = msg;
+      copyText(msg, "✅ 已複製 UID 審核訊息！現在點右側 STEP 03 進 Discord 或 Telegram 貼上即可秒領跟單口令。");
+    }
+
+    function openCommunity(channel) {
+      const url = channel === "discord" ? CFG.discordInviteUrl : CFG.telegramGroupUrl;
+      if (url) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    // Filter tabs
+    document.querySelectorAll(".filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        document.querySelectorAll("#autopsy-tbody tr").forEach((tr) => {
+          tr.style.display = f === "all" || tr.dataset.cat === f ? "" : "none";
+        });
+      });
+    });
+
+    applyConfig();
+  </script>
+</body>
+</html>

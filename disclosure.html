@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>利益揭露與透明原則｜鏈上查帳與實測工具站</title>
+  <title>利益揭露與透明原則｜鏈上查帳室</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./funnel-config.js"></script>
   <style>
     html { scroll-behavior: smooth; }
     .card {
@@ -15,10 +16,10 @@
   </style>
 </head>
 <body class="bg-[#06090f] text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30">
-  <!-- Unified 5-Page Top Navigation -->
+  <!-- Clean Public To-C Top Navigation -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#06090f]/92 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <a href="./index.html" class="flex items-center gap-2.5">
+      <a href="./copy.html" class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-emerald-500 flex items-center justify-center font-black text-slate-950 text-xs shadow-lg shadow-amber-500/20">
           FAIR
         </div>
@@ -28,10 +29,8 @@
         </div>
       </a>
       <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-        <a href="./index.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">商業藍圖</a>
-        <a href="./audit.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 transition">🚦 3秒體檢 MVP</a>
-        <a href="./report.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">數據戰情室</a>
-        <a href="./topics100.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">Top 100 題庫</a>
+        <a href="./copy.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 transition">🔥 策略驗屍榜 &amp; 自動跟單</a>
+        <a href="./audit.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 transition">🚦 3秒鏈上體檢</a>
         <a href="./disclosure.html" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold shadow-md shadow-amber-500/20">⚖️ 利益揭露</a>
       </nav>
     </div>
@@ -41,7 +40,7 @@
     <!-- Hero -->
     <section class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-[#0f1624] to-amber-950/30 border border-slate-800 shadow-2xl space-y-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold">
-        ⚖️ CONFLICT OF INTEREST DISCLOSURE · 最後更新：2026-12-28
+        ⚖️ CONFLICT OF INTEREST DISCLOSURE · 最後更新：2026-12-29
       </div>
       <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
         既然我們會質疑別人的返佣，<br class="hidden sm:block" />就先把<span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-emerald-400">自己的收入攤在陽光下</span>
@@ -102,8 +101,8 @@
           <p>工具頁的紅／黃／綠燈評級由固定公開規則計算（未實現浮虧、槓桿倍數、平均持倉、手續費侵蝕率），與該平台有沒有給我們返佣無關。</p>
         </div>
         <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-1">
-          <div class="font-extrabold text-emerald-300">💸 用戶永遠有「免綁碼」替代方案</div>
-          <p>本站基礎體檢工具免登入、不強制註冊任何交易所即可使用。未來 Pro 會員亦保留直接月費訂閱選項，不強迫綁定任何返佣碼。</p>
+          <div class="font-extrabold text-emerald-300">💸 基礎工具與回測數據永遠「免綁碼」免費開放</div>
+          <p>本站 3 秒鏈上體檢工具（audit.html）、戰法回測驗屍榜數據與開源 Python 回測腳本均免登入、不強制綁定任何推薦碼即可免費使用；Bitget 私域自動跟單池則因平台 100 席名額上限，採邀請碼註冊審核制。</p>
         </div>
         <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-1">
           <div class="font-extrabold text-cyan-300">🧾 合作連結清單與月報公開</div>
@@ -135,11 +134,11 @@
               <td class="p-3.5">目前網站無內嵌任何返佣碼</td>
             </tr>
             <tr>
-              <td class="p-3.5 font-bold text-white">交易所推薦連結</td>
-              <td class="p-3.5">尚未掛載</td>
-              <td class="p-3.5 text-emerald-300 font-bold">承諾絕不接吃客損</td>
-              <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">0 個</span></td>
-              <td class="p-3.5">未來上線前會在此表列出平台名稱、分潤結構與折扣比例</td>
+              <td class="p-3.5 font-bold text-white">Bitget 推薦連結與官方私域帶單（copy.html）</td>
+              <td class="p-3.5">手續費分潤（合夥人總額度 50%：含用戶手續費減免回饋 ＋ 團隊分潤）＋ 官方帶單獲利分潤</td>
+              <td class="p-3.5 text-emerald-300 font-bold">否（絕不吃客損；跟單虧損時帶單分潤為 $0）</td>
+              <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-500/35 text-[10px] font-bold">主動揭露</span></td>
+              <td class="p-3.5">綁定專屬碼享永久交易手續費自動減免（預設配置 20%，以註冊頁實際顯示為準），並解鎖官方私域自動跟單席次</td>
             </tr>
             <tr>
               <td class="p-3.5 font-bold text-white">付費業配／贊助</td>
@@ -151,7 +150,7 @@
           </tbody>
         </table>
       </div>
-      <p class="text-[11px] text-slate-500 mono">* 截至 2026-12-28：實際返佣收入 $0、業配收入 $0、Pro 訂閱收入 $0。所有數字將於每月初更新。</p>
+      <p class="text-[11px] text-slate-500 mono">* 截至 2026-12-29：實際已結算返佣收入 $0、業配收入 $0、工具訂閱收入 $0。開始產生實際分潤後，所有區間數字將於每月初公開更新。</p>
     </section>
 
     <!-- 4. Editorial & Legal Boundaries -->
@@ -178,13 +177,13 @@
     </section>
 
     <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-400">
-      <a href="./audit.html" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition">← 回到 3 秒體檢 MVP</a>
-      <a href="./index.html" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition">查看商業藍圖 →</a>
+      <a href="./audit.html" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300 font-semibold transition">← 回到 3 秒鏈上體檢站</a>
+      <a href="./copy.html" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition">前往策略驗屍榜 &amp; 自動跟單中心 →</a>
     </div>
   </main>
 
   <footer class="border-t border-slate-800/80 py-6 text-center text-[11px] text-slate-500">
-    公開鏈上數據與實測研究站 · 非投資建議（NFA）· <a href="./index.html" class="hover:text-slate-300">商業藍圖</a> · <a href="./audit.html" class="text-emerald-400 hover:underline">3秒體檢 MVP</a> · <a href="./report.html" class="hover:text-slate-300">數據戰情室</a> · <a href="./topics100.html" class="hover:text-slate-300">Top 100 題庫</a> · <a href="./disclosure.html" class="text-amber-300 hover:underline">利益揭露</a>
+    公開歷史數據回測與鏈上查帳研究站 · 非投資建議（NFA）· <a href="./copy.html" class="hover:text-slate-300">策略驗屍榜 &amp; 自動跟單</a> · <a href="./audit.html" class="text-emerald-400 hover:underline">3秒鏈上體檢</a> · <a href="./disclosure.html" class="text-amber-300 hover:underline">利益揭露</a>
   </footer>
 </body>
 </html>
