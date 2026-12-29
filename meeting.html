@@ -4,591 +4,215 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>【夥伴決策會議】PnLAudit.com 全球雙語實測母艦 × 年收 100 萬 USDT 執行作戰書</title>
+  <title>【夥伴開會極簡版】PnLAudit.com 年收 100 萬 USDT 決策重點</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     html { scroll-behavior: smooth; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
-    .glow-card {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(9, 13, 22, 0.98));
-      border: 1px solid rgba(51, 65, 85, 0.75);
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(51, 65, 85, 0.8);
     }
-    .glow-card:hover { border-color: rgba(52, 211, 153, 0.45); }
     .mono { font-variant-numeric: tabular-nums; }
     input[type="range"] { accent-color: #10b981; }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #06090f !important; color: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
+    @media print { .no-print { display: none !important; } }
   </style>
 </head>
-<body class="bg-[#06090f] text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30">
-  <!-- Sticky Top Meeting Nav -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#06090f]/95 backdrop-blur-md no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center font-black text-slate-950 text-xs shadow-lg shadow-emerald-500/20">
-          PNL
-        </div>
-        <div>
-          <div class="font-extrabold text-sm sm:text-base tracking-tight text-white leading-tight">PnLAudit.com 夥伴決策作戰會議</div>
-          <div class="text-[11px] text-slate-400">全球雙語數據實測 × 免費大戶工具 × 四層正向變現閉環（目標：1,000,000 USDT / 年）</div>
-        </div>
-      </a>
-      <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-        <a href="./copy.html?lang=zh" target="_blank" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition shadow-md shadow-emerald-500/20">🔥 預覽中文主站 ↗</a>
-        <a href="./copy.html?lang=en" target="_blank" class="px-3 py-1.5 rounded-xl bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/40 transition">🌎 預覽英文主站 (EN) ↗</a>
-        <a href="./audit.html?lang=zh" target="_blank" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/35 transition">🚦 3秒鏈上體檢 ↗</a>
-        <a href="./topics100.html" target="_blank" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">📊 Top 100 題庫 ↗</a>
-        <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">🖨️ 列印 / 存 PDF</button>
+<body class="bg-[#06090f] text-slate-100 min-h-screen antialiased">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-[#06090f]/95 backdrop-blur-md no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-emerald-400 text-slate-950 font-black text-xs flex items-center justify-center">PNL</div>
+        <span class="font-black text-base text-white">PnLAudit.com 夥伴開會重點（1 分鐘拍板版）</span>
       </div>
-    </div>
-    <div class="border-t border-slate-800/70 bg-slate-950/75">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center gap-3 sm:gap-5 text-[11px] font-semibold text-slate-400">
-        <a href="#summary" class="hover:text-emerald-400 transition">00. 30秒總決策</a>
-        <a href="#why-pivot" class="hover:text-rose-400 text-rose-300/90 transition">01. 為何暫緩「指名打假真人」</a>
-        <a href="#matrix-seo" class="hover:text-cyan-400 transition">02. 多頻道矩陣 × 官網 SEO/GEO</a>
-        <a href="#jan-videos" class="hover:text-emerald-400 transition">03. 一月份影片排程與痛點</a>
-        <a href="#revenue-calc" class="hover:text-amber-400 transition">04. 年收 100萬U 四引擎試算</a>
-        <a href="#action-split" class="hover:text-emerald-400 transition">05. 夥伴分工 vs AI 全包清單</a>
+      <div class="flex flex-wrap gap-2 text-xs font-bold">
+        <a href="./copy.html?lang=zh" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950">中文站預覽 ↗</a>
+        <a href="./copy.html?lang=en" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 text-cyan-300 border border-cyan-500/40">英文站 (EN) ↗</a>
+        <a href="./audit.html?lang=zh" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 text-emerald-300 border border-emerald-500/40">鏈上體檢 ↗</a>
       </div>
     </div>
   </header>
 
-  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-12">
-    <!-- SECTION 00: 30-SECOND EXECUTIVE SUMMARY -->
-    <section id="summary" class="relative overflow-hidden rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-slate-900 via-[#0c1424] to-emerald-950/45 border border-slate-800 shadow-2xl space-y-6">
-      <div class="max-w-4xl space-y-3">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
-          🎯 今日開會 30 秒拍板共識：對事不對人 · 1 個雙語權威官網 × 多語系頻道矩陣 × 大戶免費神器鎖定終身返傭
-        </span>
-        <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
-          主品牌定案：<span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">PnLAudit.com（PnL 查帳局）</span><br class="hidden sm:block" />
-          衝刺年度目標：<span class="text-amber-300 mono">1,000,000 USDT / 年</span>（月均 <span class="mono">83,333 USDT</span>）
-        </h1>
-        <p class="text-xs sm:text-base text-slate-300 leading-relaxed">
-          我們不做容易惹官司、又被全網網紅封殺的「點名罵真人狗仔台」；我們升級成<strong class="text-white">交易界的權威數據檢驗局（PnL Audit）</strong>：前端靠<strong class="text-emerald-300">「3 大 AI 真錢 PK 連載 ＋ 熱門指標萬次 K 線驗屍 ＋ 鏈上公開巨鯨破案」</strong>拿全球流量，中端用<strong class="text-cyan-300">「免費手續費失血計算機 ＆ 綁 UID 免費解鎖專業套利工具」</strong>吸納高頻大戶，後端通吃 <strong class="text-amber-300">Bitget 50% 返傭池 ＋ Hyperliquid 鏈上雙出口 ＋ 官方私域低頻自動跟單 ＋ 2.2 萬名 KOL 分銷軍團</strong>。
-        </p>
-      </div>
-
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+    <!-- 1. HERO: 3 KEY DECISIONS -->
+    <section class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 to-emerald-950/50 border border-emerald-500/40 space-y-5">
+      <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">🎯 核心拍板結論</div>
+      <h1 class="text-2xl sm:text-4xl font-black text-white leading-snug">
+        用「<span class="text-emerald-400">實測數據 ＋ 免費專業工具</span>」吸全球大戶，<br class="hidden sm:block" />
+        綁定邀請碼抽終身手續費，目標年收 <span class="text-amber-300 mono">1,000,000 USDT</span>
+      </h1>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
         <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800">
-          <div class="text-[11px] text-slate-400">正式官網與品牌（批發價 $10.44/年）</div>
-          <div class="text-lg sm:text-xl font-black text-emerald-400 mt-1 mono">PnLAudit.com</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">8 字母全球秒懂 · 副牌防禦鎖定 PerpGlass.com</div>
+          <div class="text-xs text-slate-400">正式官網品牌</div>
+          <div class="text-xl font-black text-emerald-400 mono mt-1">PnLAudit.com</div>
+          <div class="text-xs text-slate-400 mt-0.5">中文：PnL 查帳局（$10.44/年）</div>
         </div>
         <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800">
-          <div class="text-[11px] text-slate-400">一月份首發頻道配置</div>
-          <div class="text-lg sm:text-xl font-black text-cyan-300 mt-1">繁中台 ＋ 英文全球台</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">跨 7 平台同步 · 2–3 月擴西語/韓語/越語台</div>
+          <div class="text-xs text-slate-400">達標只需抓到</div>
+          <div class="text-xl font-black text-amber-300 mono mt-1">38 位活躍中大戶</div>
+          <div class="text-xs text-slate-400 mt-0.5">或 380 位玩家（月均收 8.3 萬 U）</div>
         </div>
         <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800">
-          <div class="text-[11px] text-slate-400">工程與腳本完成度</div>
-          <div class="text-lg sm:text-xl font-black text-white mt-1 mono">98% 已就緒</div>
-          <div class="text-[11px] text-emerald-400 mt-0.5">雙語站、大戶計算機、審核 Bot、EP1–3 完稿</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800">
-          <div class="text-[11px] text-slate-400">達標核心門檻（月均 8.3 萬 U）</div>
-          <div class="text-lg sm:text-xl font-black text-amber-300 mt-1 mono">30~40 位活躍中大戶</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">或 300 位活躍玩家（傘下月成交 ~3.8 億 U）</div>
+          <div class="text-xs text-slate-400">目前工程進度</div>
+          <div class="text-xl font-black text-cyan-300 mono mt-1">98% 已完工</div>
+          <div class="text-xs text-slate-400 mt-0.5">填上邀請碼即可開台發片</div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 01: WHY PAUSE REAL-PERSON KOL EXPOSING (CRYPTO BLACKLIGHT OLD ANGLE) -->
-    <section id="why-pivot" class="space-y-5">
-      <div>
-        <span class="text-xs font-bold text-rose-400 uppercase tracking-wider">SECTION 01 · 戰略取捨說明（跟夥伴對齊為什麼不走舊路）</span>
-        <h2 class="text-2xl font-black text-white mt-1">為什麼我們決定「先暫緩」舊版《幣圈驗鈔機 — 指名道姓打假真人網紅》？</h2>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">
-          直覺上「點名罵知名帶單老師」前兩週吃瓜流量確實很快；但經過嚴格商業與法務推演，指名打假真人有 <strong class="text-rose-300">4 個會直接卡死百萬美金天花板的致命傷</strong>：
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="glow-card rounded-2xl p-5 border-rose-500/35 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold">致命傷 1 · 自斷最大分銷槓桿</span>
-            <span class="text-xs text-slate-400">損失 2.2 萬 KOL 合作池</span>
-          </div>
-          <h3 class="font-extrabold text-base text-white">全網財經 KOL 會把我們當死敵聯合封殺</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            我們手上已採集好全球 <strong class="text-white">5,679 個交易 YouTube 頻道與 2.2 萬筆聯絡名單</strong>，第 2 階段要靠幾百位博主拿我們的「免費專業工具」去送粉絲、跟我們五五分返傭。如果我們到處點名處決博主，人人自危，沒有半個 KOL 敢幫我們推軟體！
-          </p>
+    <!-- 2. WHY NOT EXPOSE REAL KOLS -->
+    <section class="card rounded-3xl p-6 space-y-4 border-rose-500/40">
+      <h2 class="text-lg sm:text-xl font-black text-rose-300">🛑 為什麼先不做「指名打假真人網紅（舊版驗鈔機）」？</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800">
+          <strong class="text-white">1. 得罪全網博主：</strong>手上有 2.2 萬筆 KOL 名單，若到處罵博主，沒人敢幫我們推工具分潤。
         </div>
-
-        <div class="glow-card rounded-2xl p-5 border-rose-500/35 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold">致命傷 2 · 危及交易所頂級返傭</span>
-            <span class="text-xs text-slate-400">大代理施壓風險</span>
-          </div>
-          <h3 class="font-extrabold text-base text-white">大網紅也是交易所大代理，投訴會害返傭被拔</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            被點名打臉的大網紅，往往也是幫交易所拉大量客人的核心代理。一旦對方直接向交易所高層哭訴施壓，交易所為了安撫大代理，隨時可能凍結或調降我們的 <strong class="text-white">50% 頂級合夥人返傭權限</strong>，得不償失。
-          </p>
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800">
+          <strong class="text-white">2. 危及 50% 返傭：</strong>大網紅是交易所大代理，去高層投訴會害我們的合夥人返傭被拔。
         </div>
-
-        <div class="glow-card rounded-2xl p-5 border-rose-500/35 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold">致命傷 3 · 版權砲封台與匿名破功</span>
-            <span class="text-xs text-slate-400">團隊安全最高紅線</span>
-          </div>
-          <h3 class="font-extrabold text-base text-white">3 次 DMCA 版權檢舉直接廢台 ＋ 傳票曝光真實身分</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            擋人財路必遭瘋狂報復。只要影片截到真人肖像、聲音或群組畫面，對方找公關公司連發 <strong class="text-white">3 次版權警告（DMCA）頻道就永久關閉</strong>；若在台灣惡意提告妨害名譽，就算最後不起訴，光收傳票出庭就會打破團隊「100% 匿名營運」的鐵律。
-          </p>
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800">
+          <strong class="text-white">3. 封台與收傳票：</strong>吃 3 次版權檢舉直接廢台；被告妨害名譽出庭會讓團隊真實身分曝光。
         </div>
-
-        <div class="glow-card rounded-2xl p-5 border-rose-500/35 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold">致命傷 4 · 客群完全錯位</span>
-            <span class="text-xs text-slate-400">200U 小白 vs 3,000萬量級大戶</span>
-          </div>
-          <h3 class="font-extrabold text-base text-white">愛看網紅八卦吵架的是 200U 小白，不是刷量大戶</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            愛看「某某老師是不是騙子」的觀眾，85% 是剛被割完只剩 200U 的情緒散戶（問題多、交易量極小）。真正一個月刷幾千萬美金的高頻老手與大戶根本不看喊單老師，他們只看<strong class="text-white">硬核策略數據、手續費損耗、鏈上巨鯨與免費套利工具</strong>！
-          </p>
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800">
+          <strong class="text-white">4. 吸錯窮客群：</strong>看八卦吵架都是 200U 小白，刷不出交易量又愛找客服。
         </div>
       </div>
-
-      <!-- THE GOLDEN PIVOT -->
-      <div class="rounded-3xl p-6 bg-gradient-to-r from-emerald-950/60 via-slate-900 to-cyan-950/50 border border-emerald-500/45 space-y-3">
-        <div class="text-xs font-black text-emerald-300">💡 我們的黃金升級解法：「保留 100% 打假爽感與高點擊，但對『事』不對『人』！」（舊程式碼 0 浪費）</div>
-        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-          就像做驗鈔機的大廠從來不點名罵誰做假鈔，而是<strong>把最準的驗鈔機免費發給全天下人自己驗</strong>！我們把打假靶子換成 4 個<strong>「流量一樣炸裂、永遠不會告我們、連 KOL 都搶著轉發」</strong>的無主靶子：
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
-            <div class="font-black text-emerald-400">靶子 1｜打「網紅吹的聖杯指標」</div>
-            <div class="text-slate-300 mt-1">《勝率 63.8% 布林通道 / 88% 雙均線？跑完 6,570 根真 K 線扣手續費慘賠 69%！》</div>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
-            <div class="font-black text-cyan-300">靶子 2｜打「AI 巨頭真錢廝殺」</div>
-            <div class="text-slate-300 mt-1">《給 ChatGPT、Claude、Gemini 各 $1,000 真錢開合約 30 天，最後一名直接淘汰！》</div>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
-            <div class="font-black text-amber-300">靶子 3｜查「鏈上公開 0x 錢包」</div>
-            <div class="text-slate-300 mt-1">《拆解 30 天狂賺 $420 萬的神秘鏈上巨鯨地址——1 分 K 揭穿隱藏浮虧陷阱！》</div>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
-            <div class="font-black text-violet-300">靶子 4｜抓「隱藏手續費失血」</div>
-            <div class="text-slate-300 mt-1">《策略明明賺錢本金卻腰斬？10 秒免費算你一年白送交易所多少手續費！》</div>
-          </div>
-        </div>
+      <div class="p-4 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 text-sm text-emerald-200 font-bold">
+        💡 升級做法（對事不對人）：不罵真人！改打「網紅吹的假高勝率指標、3 大 AI 真錢對決、公開 0x 巨鯨錢包、手續費失血」—— 一樣有爆點，0 仇家、0 官司、專吸真大戶！
       </div>
     </section>
 
-    <!-- SECTION 02: MULTI-CHANNEL MATRIX + OFFICIAL WEBSITE SEO & GEO -->
-    <section id="matrix-seo" class="space-y-5">
-      <div>
-        <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">SECTION 02 · 流量放大器：多頻道能不能開？官網 SEO / GEO 怎麼做？</span>
-        <h2 class="text-2xl font-black text-white mt-1">「跨語系合法多頻道矩陣」×「PnLAudit.com 雙語靜態 SEO / AI 搜尋攔截網」</h2>
+    <!-- 3. TRAFFIC & 7 FREE TOOLS -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="card rounded-3xl p-6 space-y-3">
+        <h2 class="text-lg font-black text-cyan-300">📺 流量怎麼放大？（多頻道 ＋ SEO）</h2>
+        <ul class="space-y-2.5 text-sm text-slate-200">
+          <li>• <strong>1 月雙主台：</strong><span class="text-emerald-300 font-bold">繁中台</span> ＋ <span class="text-cyan-300 font-bold">英文全球台</span>（同步發 YT / IG / Threads / TikTok / X 共 7 平台）。</li>
+          <li>• <strong>2 月跨語系複製：</strong>拿爆款用 AI 配音加開 <strong>西語台、韓語/越語台</strong>（合法不封號）。</li>
+          <li>• <strong>官網 SEO + AI 搜尋：</strong>做好雙語靜態頁，讓 Google 與 ChatGPT 主動推薦 <code class="text-emerald-300">PnLAudit.com</code>。</li>
+          <li>• <strong>2.2 萬 KOL 分銷：</strong>免費工具給全球小博主寵粉，返傭五五分帳。</li>
+        </ul>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- Left: Multi-channel Strategy -->
-        <div class="glow-card rounded-3xl p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-black text-white">📺 多頻道放大策略（嚴守平台防封號紅線）</h3>
-            <span class="px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-[11px] font-bold">同語言不洗號 · 跨語言吃全球</span>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-rose-950/40 border border-rose-500/35 text-xs text-rose-200 leading-relaxed">
-            <strong>🚫 絕對禁區：</strong>嚴禁「同一個語言開 3 個頻道發重複/微調影片」，也嚴禁用「便宜機房 VPS IP」登入上傳 YouTube / TikTok（音畫指紋與機房 IP 一抓到，全帳號連坐 0 播放且無法開通收益）。
-          </div>
-          <div class="space-y-3 text-xs">
-            <div class="p-4 rounded-2xl bg-slate-950/85 border border-emerald-500/40 space-y-1.5">
-              <div class="font-black text-emerald-400 text-sm">第一階段（1 月立刻啟動）：家用真實網路 × 2 個獨立 Chrome 設定檔</div>
-              <p class="text-slate-300">• <strong>CH-1 繁中主台（PnL 查帳局）</strong>：發 YT 長片&amp;Shorts ＋ 同步 IG Reels / Threads / TikTok ➔ 導流 <code class="text-emerald-300">PnLAudit.com/?lang=zh</code></p>
-              <p class="text-slate-300">• <strong>CH-2 英文全球台（PnL Audit）</strong>：發英文 YT 長片&amp;Shorts ＋ X (Twitter) / Reddit ➔ 拿歐美財經 <strong>$18~$35 超高 RPM 廣告費</strong>與全球大戶，導流 <code class="text-cyan-300">PnLAudit.com/en/</code></p>
-              <p class="text-slate-400">• <strong>黃金產量與防重複鐵律</strong>：每台每週 1 支精工長片 ＋ 日更 1–2 支短片；中英兩台各自錄製中文／英文版網頁畫面、獨立字卡與母語級 AI 配音，100% 判定原創！</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800 space-y-1.5">
-              <div class="font-black text-amber-300 text-sm">第二階段（2–3 月爆款複製）：跨語系第 3、第 4 頻道 ＋ KOL 軍團</div>
-              <p class="text-slate-300">• 挑出 1 月觀看破 5 萬的驗證爆款，用同一套 Python 數據一鍵生成 <strong>CH-3 西班牙語台（拉美合約狂熱區）</strong> 與 <strong>CH-4 韓語 / 越南語台（全球散戶槓桿最高藍海）</strong>，合法吃下 4 大語系流量！</p>
-              <p class="text-slate-300">• 同步啟動 <strong>2.2 萬筆全球交易 KOL 名單合作信</strong>：提供免費專業工具＋五五分返傭，讓 200 個現成頻道幫我們推！</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Official Website + SEO + GEO -->
-        <div class="glow-card rounded-3xl p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-black text-white">🌐 正式官網 PnLAudit.com × SEO &amp; GEO 滿配</h3>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">$0/月 Cloudflare 無限流量</span>
-          </div>
-          <div class="space-y-3 text-xs">
-            <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800 space-y-1">
-              <div class="font-black text-white">1. 首頁撥亂反正 ＋ 100% 匿名隔離</div>
-              <p class="text-slate-300">移除舊版首頁的「內部合夥人簡報」與 <code class="text-rose-300">noindex</code> 搜尋封印，並徹底拔除舊 <code class="text-slate-400">github.io</code> 網址。訪客一進 <code class="text-emerald-300">PnLAudit.com</code> 直接就是權威數據大廳（AI 實盤榜＋指標驗屍榜＋手續費計算機＋鏈上體檢）。</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800 space-y-1">
-              <div class="font-black text-cyan-300">2. 雙語真靜態程式化 SEO（Programmatic SEO）</div>
-              <p class="text-slate-300">除了右上角雙語切換，自動編譯出獨立的 <code class="text-white">/</code>（繁中）與 <code class="text-white">/en/</code>（純英文 HTML＋<code class="text-slate-400">hreflang</code>＋<code class="text-slate-400">sitemap.xml</code>）。每驗屍一個指標（SuperTrend / MACD / RSI / SMC）自動生成獨立長尾頁，24 小時攔截 Google 精準搜尋客！</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800 space-y-1">
-              <div class="font-black text-violet-300">3. GEO（讓 ChatGPT / Perplexity / Gemini 主動推薦我們）</div>
-              <p class="text-slate-300">全站部署 AI 爬蟲專用的 <code class="text-white">llms.txt</code> 與 <code class="text-white">JSON-LD Dataset</code> 結構化回測標籤。當全球交易員問 AI「哪套量化策略回測最穩？」或「哪裡算合約手續費最省？」，AI 搜尋引擎直接引用 <code class="text-emerald-300">PnLAudit.com</code> 為第一權威來源！</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800 space-y-1">
-              <div class="font-black text-amber-300">4. 免費互動小遊戲無縫收編導流</div>
-              <p class="text-slate-300">已完工的《CopyBound 網頁試玩版》與匿名諷刺版《請出示對帳單》可掛在子路由當免費裂變誘餌，玩完一鍵導回主站算手續費與綁定退傭。</p>
-            </div>
-          </div>
-        </div>
+      <div class="card rounded-3xl p-6 space-y-3">
+        <h2 class="text-lg font-black text-violet-300">🎁 吸大戶核武：把月費 $99 軟體變免費</h2>
+        <p class="text-xs text-slate-400">全部綁定我們「20% 退傭 UID / 鏈上折扣碼」終身 $0 解鎖，大戶 24H 自動幫我們刷量：</p>
+        <ul class="space-y-1.5 text-sm text-slate-200">
+          <li>1. <strong>手續費失血計算機 ＆ 心魔對帳診斷</strong>（抓深夜賭氣虧損）</li>
+          <li>2. <strong>跨所資金費率套利 ＆ 爆倉壓力雷達</strong>（最吸無風險套利大戶）</li>
+          <li>3. <strong>零程式碼 K 線回測器 ＋ 免費 SMC 指標庫</strong></li>
+          <li>4. <strong>綠燈真巨鯨 Top 20 榜 ＋ TG 開倉秒通知</strong></li>
+          <li>5. <strong>萬元名師戰法免費測謊學堂 ＋ 歐美本地報稅匯出器</strong></li>
+        </ul>
       </div>
     </section>
 
-    <!-- SECTION 03: JANUARY VIDEO SCHEDULE & PAIN/ITCH UPGRADES -->
-    <section id="jan-videos" class="space-y-5">
-      <div>
-        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">SECTION 03 · 一月份影片製作排程與痛點 × 癢點審查（93 分升級至 100 分）</span>
-        <h2 class="text-2xl font-black text-white mt-1">4 支核彈長片 ＋ 每日 35 秒 AI 戰報連載 ＋ 5 支差異化鉤子驗屍短片</h2>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">
-          每一集都把觀眾虧錢痛點精準指向<strong class="text-white">「高頻手續費失血 ＋ 逆勢扛單」</strong>，片尾同步補上<strong class="text-amber-300">「不跟單大戶專屬 5 秒退傭金句」</strong>，通吃跟單客與自營大戶！
-        </p>
-      </div>
-
-      <div class="overflow-x-auto glow-card rounded-3xl p-5">
-        <table class="w-full text-left text-xs">
-          <thead class="text-slate-400 border-b border-slate-800">
-            <tr>
-              <th class="py-3 pr-3">排程週次</th>
-              <th class="py-3 pr-3">主打長片 / 連載系列（中英雙語同步出片）</th>
-              <th class="py-3 pr-3">對標驗證爆款倍數</th>
-              <th class="py-3 pr-3">直擊痛點 ＆ 留存癢點</th>
-              <th class="py-3">雙軌變現收口（跟單客 ＋ 大戶）</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/70">
-            <tr>
-              <td class="py-3.5 pr-3 font-black text-emerald-400 whitespace-nowrap">Week 1<br/><span class="text-[11px] text-slate-400 font-normal">開台首發（已完稿）</span></td>
-              <td class="py-3.5 pr-3">
-                <div class="font-bold text-white">EP01｜拆解 45 萬人搶看的「3 隻 AI 炒幣機器人」30 天實盤：竟然輸給擲硬幣！</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">附自寫 Python 10,000 組扣手續費隨機擲硬幣開源實證</div>
-              </td>
-              <td class="py-3.5 pr-3 mono text-amber-300 font-bold whitespace-nowrap">365.6x<br/><span class="text-[11px] text-slate-400 font-normal">45.8 萬觀看</span></td>
-              <td class="py-3.5 pr-3 text-slate-300">$999 本金狂刷 $72,000 倉位（72 倍週轉）死於手續費；好奇「擲硬幣怎會 100% 贏 AI」</td>
-              <td class="py-3.5 text-slate-300">大戶測 CSV 手續費領 20% 退傭 ＋ 進群領開源碼與低頻守關池</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 pr-3 font-black text-cyan-300 whitespace-nowrap">Week 2<br/><span class="text-[11px] text-slate-400 font-normal">啟動日更連載（已完稿）</span></td>
-              <td class="py-3.5 pr-3">
-                <div class="font-bold text-white">EP02｜真錢隔離盲測：ChatGPT vs Claude vs Gemini vs 低頻守關池 30 天生死戰！</div>
-                <div class="text-[11px] text-cyan-300 mt-0.5">+ 隔日起連續 30 天每日 35 秒《AI 戰況日報》Shorts / Reels / X 連載</div>
-              </td>
-              <td class="py-3.5 pr-3 mono text-amber-300 font-bold whitespace-nowrap">538.5x / 33.5x<br/><span class="text-[11px] text-slate-400 font-normal">1.6K 粉衝 11 萬</span></td>
-              <td class="py-3.5 pr-3 text-slate-300">ChatGPT 刷 79 筆噴 $110 手續費 vs 低頻池僅 $7.57（差 14.6 倍）；觀眾天天追劇押誰被淘汰</td>
-              <td class="py-3.5 text-slate-300">每天導流官網看即時五線戰況圖 ➔ 鎖定 Bitget 20% 退傭與私域席次</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 pr-3 font-black text-violet-300 whitespace-nowrap">Week 3<br/><span class="text-[11px] text-slate-400 font-normal">流量天花板（已完稿）</span></td>
-              <td class="py-3.5 pr-3">
-                <div class="font-bold text-white">EP03｜Python 跑 3 年 6,570 根真實 K 線驗屍 5 大熱門戰法：勝率 63.8% 竟倒賠 69%！</div>
-                <div class="text-[11px] text-violet-300 mt-0.5">+ 衍生 5 支《30 秒單指標驗屍》雙語短片（改為 5 種差異化反差前 3 秒鉤子，防模板限流）</div>
-              </td>
-              <td class="py-3.5 pr-3 mono text-amber-300 font-bold whitespace-nowrap">藍海分 97 第 1<br/><span class="text-[11px] text-slate-400 font-normal">2.7萬粉衝 166萬</span></td>
-              <td class="py-3.5 pr-3 text-slate-300">打破散戶「高勝率迷思」（EMA/MACD/RSI/布林全滅，僅低頻 ATR 鎖利 +79% 存活）</td>
-              <td class="py-3.5 text-slate-300">進群載 6,570 根 K 線回測引擎 ＋ 唯一倖存策略官方私域同池陪跑</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 pr-3 font-black text-amber-300 whitespace-nowrap">Week 4<br/><span class="text-[11px] text-slate-400 font-normal">鏈上吸鯨破圈（新增）</span></td>
-              <td class="py-3.5 pr-3">
-                <div class="font-bold text-white">EP04｜逆向拆解鏈上狂賺百萬美金的 Hyperliquid 神秘巨鯨與預測套利機器人！</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">全程實錄官網 <code class="text-emerald-300">audit.html</code> 3 秒抓出表面高勝率背後的百萬浮虧扛單</div>
-              </td>
-              <td class="py-3.5 pr-3 mono text-amber-300 font-bold whitespace-nowrap">792.8x<br/><span class="text-[11px] text-slate-400 font-normal">35.3 萬觀看</span></td>
-              <td class="py-3.5 pr-3 text-slate-300">揭秘鏈上真巨鯨 vs 扛單假大神的 1 分 K 差異；滿足偷學頂級聰明錢癢點</td>
-              <td class="py-3.5 text-slate-300">直接引爆鏈上大戶使用 Hyperliquid 4% 折扣連結 ＋ 鏈上跟單 Bot 20~35% 抽成</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/35 text-xs text-amber-100 leading-relaxed">
-        <strong>🔑 已拍板每集片尾必加「5 秒吸鯨金句」：</strong>「就算你自己有策略、不想跟任何人的單，現在也能去 <strong>PnLAudit.com</strong> 把對帳單丟進本地計算機（零上傳外洩），10 秒算出你一年多繳多少冤枉手續費，<strong>免佔跟單名額直接領永久 20% 自動退傭或 Hyperliquid 鏈上 4% 費率折扣</strong>！」
+    <!-- 4. JANUARY VIDEOS (4 LINES) -->
+    <section class="card rounded-3xl p-6 space-y-3">
+      <h2 class="text-lg sm:text-xl font-black text-emerald-400">🎬 一月份拍片排程（中英雙台同步 · 每週 1 長片 ＋ 日更 35 秒短片）</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800"><strong class="text-emerald-300">Week 1 (完稿)：</strong>拆解 45 萬觀看的 3 隻 AI 機器人（狂刷 72 倍倉位死在手續費，慘輸擲硬幣）</div>
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800"><strong class="text-cyan-300">Week 2 (完稿)：</strong>ChatGPT vs Claude vs Gemini 真錢對決 30 天（隔日起每日 35 秒戰報連載）</div>
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800"><strong class="text-violet-300">Week 3 (完稿)：</strong>Python 跑 6,570 根真 K 線驗屍 5 大指標（勝率 63% 竟倒賠 69% ＋ 5 支短片）</div>
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800"><strong class="text-amber-300">Week 4 (吸鯨)：</strong>拆解鏈上狂賺百萬美金的 Hyperliquid 神秘巨鯨錢包（直導鏈上抽成）</div>
       </div>
     </section>
 
-    <!-- SECTION 04: 4 REVENUE ENGINES + LIVE 1,000,000 USDT SIMULATOR -->
-    <section id="revenue-calc" class="space-y-5">
-      <div>
-        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">SECTION 04 · 商業變現四引擎 × 互動式「年收 100 萬 USDT」達標試算器</span>
-        <h2 class="text-2xl font-black text-white mt-1">不靠微薄廣告費、絕不吃客損！靠「免費專業工具鎖定高頻過水交易量」長期複利</h2>
+    <!-- 5. MONEY & SIMPLE SLIDER -->
+    <section class="card rounded-3xl p-6 space-y-5 border-amber-500/40">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg sm:text-xl font-black text-amber-300">💰 四條收錢管道 ＆ 年收 100 萬 USDT 試算</h2>
+        <span class="text-xs text-slate-400">絕不吃客損 · 純賺過水手續費與正向獲利分潤</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-emerald-400 block text-sm">1. 交易所返傭</strong>退客人 20% · 我們留 30%</div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-cyan-300 block text-sm">2. 鏈上雙出口</strong>HL 折扣 ＋ Bot 抽 20~35%</div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-amber-300 block text-sm">3. 官方私域跟單</strong>門檻 1,000U+ · 賺 10% 分潤</div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-violet-300 block text-sm">4. 英文台高廣告</strong>歐美財經 RPM $18~$35</div>
       </div>
 
-      <!-- 4 Engines -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-        <div class="glow-card rounded-2xl p-5 space-y-2 border-emerald-500/40">
-          <div class="text-emerald-400 font-black">引擎 1（主力現金牛）</div>
-          <h3 class="text-base font-extrabold text-white">Bitget / Bybit 大戶退傭池</h3>
-          <p class="text-slate-300 leading-relaxed">合夥人 50% 總額度 ➔ <strong>自動退還用戶 20%</strong> 當最強換綁誘因，<strong>團隊淨留 30%</strong>。高頻老手不佔跟單名額，刷越多賺越久。</p>
-        </div>
-        <div class="glow-card rounded-2xl p-5 space-y-2 border-cyan-500/40">
-          <div class="text-cyan-300 font-black">引擎 2（免 KYC 原地收割）</div>
-          <h3 class="text-base font-extrabold text-white">Hyperliquid 鏈上雙出口</h3>
-          <p class="text-slate-300 leading-relaxed">不逼鏈上大戶去註冊中心化交易所！新錢包領 <strong>HL 官方 4% 折扣（抽 10%）</strong>；老錢包走 <strong>鏈上跟單 Bot（抽 20%~35%）</strong>。</p>
-        </div>
-        <div class="glow-card rounded-2xl p-5 space-y-2 border-amber-500/40">
-          <div class="text-amber-300 font-black">引擎 3（高門檻私域分潤）</div>
-          <h3 class="text-base font-extrabold text-white">官方私域低頻跟單分潤</h3>
-          <p class="text-slate-300 leading-relaxed">建議門檻拉高至 <strong>1,000~2,000 USDT</strong> 保護 Bitget 100 席上限（滿額無縫分流 Bybit 第二池），只收 <strong>10% 正向獲利分潤</strong>。</p>
-        </div>
-        <div class="glow-card rounded-2xl p-5 space-y-2 border-violet-500/40">
-          <div class="text-violet-300 font-black">引擎 4（第 2 階段核武）</div>
-          <h3 class="text-base font-extrabold text-white">「$99 付費級軟體」綁碼免費用</h3>
-          <p class="text-slate-300 leading-relaxed">推出免費<strong>跨所資金費率套利雷達 ＆ 本機開源 TWAP 拆單風控面板</strong>（綁我們 UID / Builder Code 終身免費解鎖），24H 自動刷交易量！</p>
-        </div>
-      </div>
-
-      <!-- Interactive Simulator -->
-      <div class="glow-card rounded-3xl p-6 sm:p-8 border-emerald-500/40 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center pt-2">
+        <div class="md:col-span-7 space-y-3 text-sm">
           <div>
-            <h3 class="text-lg font-black text-white">🧮 開會現場拉桿試算：需要多少用戶才能達到「年收 1,000,000 USDT」？</h3>
-            <p class="text-xs text-slate-400">可現場拖曳滑桿測試保守／基準／爆發情境（以平均雙邊合約費率 0.045%、團隊退用戶 20% 後淨留 30% 返傭計算）</p>
+            <div class="flex justify-between font-bold"><span>傘下活躍中大戶人數（1 大戶 ≈ 10 一般玩家）</span><span id="lbl-w" class="text-emerald-400 mono">38 人</span></div>
+            <input id="inp-w" type="range" min="5" max="120" value="38" class="w-full mt-1" oninput="calc()" />
           </div>
-          <button type="button" onclick="resetSim()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 transition">重設為「年收百萬 U 基準線」</button>
+          <div>
+            <div class="flex justify-between font-bold"><span>人均月合約成交量（含槓桿）</span><span id="lbl-v" class="text-cyan-300 mono">$10,000,000 U</span></div>
+            <input id="inp-v" type="range" min="2000000" max="25000000" step="1000000" value="10000000" class="w-full mt-1" oninput="calc()" />
+          </div>
+          <div>
+            <div class="flex justify-between font-bold"><span>鏈上過水量 ＋ 跟單池與英文廣告</span><span id="lbl-o" class="text-violet-300 mono">鏈上 $6,000萬 U / 月</span></div>
+            <input id="inp-o" type="range" min="0" max="200000000" step="10000000" value="60000000" class="w-full mt-1" oninput="calc()" />
+          </div>
         </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-7 space-y-4 text-xs">
-            <div class="space-y-1.5">
-              <div class="flex justify-between font-bold">
-                <span class="text-slate-200">1. 傘下綁碼活躍中大戶／量化老手等效人數</span>
-                <span id="lbl-whales" class="text-emerald-400 mono text-sm">38 人</span>
-              </div>
-              <input id="inp-whales" type="range" min="5" max="150" step="1" value="38" class="w-full" oninput="updateSim()" />
-              <div class="text-[11px] text-slate-500">註：1 位月刷 1,000 萬 U 的中大戶 ≈ 10 位月刷 100 萬 U 的一般合約活躍散戶</div>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex justify-between font-bold">
-                <span class="text-slate-200">2. 每位中大戶平均月合約成交量（含槓桿開平倉）</span>
-                <span id="lbl-vol" class="text-cyan-300 mono text-sm">$10,000,000 USDT</span>
-              </div>
-              <input id="inp-vol" type="range" min="2000000" max="30000000" step="1000000" value="10000000" class="w-full" oninput="updateSim()" />
-              <div class="text-[11px] text-slate-500">例：2 萬 U 本金開 10x 槓桿，每天來回交易 1.6 趟即為 1,000 萬 U / 月</div>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex justify-between font-bold">
-                <span class="text-slate-200">3. 鏈上（Hyperliquid / 跟單 Bot / Builder Fee）月過水成交量</span>
-                <span id="lbl-onchain" class="text-violet-300 mono text-sm">$60,000,000 USDT</span>
-              </div>
-              <input id="inp-onchain" type="range" min="0" max="300000000" step="10000000" value="60000000" class="w-full" oninput="updateSim()" />
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex justify-between font-bold">
-                <span class="text-slate-200">4. 官方私域跟單總規模（Bitget + Bybit 雙池）＋ 雙頻道月觀看</span>
-                <span id="lbl-extra" class="text-amber-300 mono text-sm">跟單池 $300k U · 月觀看 40萬</span>
-              </div>
-              <input id="inp-pool" type="range" min="50000" max="1500000" step="50000" value="300000" class="w-full" oninput="updateSim()" />
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 rounded-3xl p-6 bg-gradient-to-br from-emerald-950/70 via-slate-950 to-slate-900 border border-emerald-400/50 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-emerald-300">預估年度總淨收（USDT）</span>
-              <span id="sim-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-black">✅ 達成百萬美金目標</span>
-            </div>
-            <div id="out-year-usd" class="text-3xl sm:text-4xl font-black text-white mono">$1,015,200</div>
-            <div id="out-year-twd" class="text-xs text-emerald-300 font-bold mono">約合新台幣 NT$ 32,994,000 / 年（月均 $84,600 USDT）</div>
-
-            <div class="pt-3 border-t border-slate-800 space-y-2 text-xs mono">
-              <div class="flex justify-between"><span class="text-slate-400">• 中心化大戶返傭淨留（30%）：</span><span id="out-cex" class="text-white font-bold">$51,300 / 月</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">• 鏈上雙出口＆工具過水抽成：</span><span id="out-dex" class="text-white font-bold">$15,000 / 月</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">• 私域跟單正向分潤 ＋ 歐美廣告＆VPS：</span><span id="out-side" class="text-white font-bold">$18,300 / 月</span></div>
-              <div class="flex justify-between text-[11px] text-slate-400 pt-1"><span>傘下中心化月總成交量：</span><span id="out-total-vol">$380,000,000 / 月</span></div>
-            </div>
-          </div>
+        <div class="md:col-span-5 p-5 rounded-2xl bg-emerald-950/60 border border-emerald-400/50 text-center space-y-1.5">
+          <div class="text-xs text-emerald-300 font-bold">預估年淨收（USDT）</div>
+          <div id="out-yr" class="text-3xl font-black text-white mono">$1,015,200</div>
+          <div id="out-twd" class="text-xs text-amber-300 font-bold mono">約台幣 NT$ 3,299 萬 / 年（月均 $84,600 U）</div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 05: HUMAN VS AI DIVISION OF LABOR + 5 DEVIL DETAILS -->
-    <section id="action-split" class="space-y-5">
-      <div>
-        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">SECTION 05 · 開會當場分工拍板：真人夥伴做 10% 開關 vs AI 自動化全包 90%</span>
-        <h2 class="text-2xl font-black text-white mt-1">本週上線執行打勾清單（點擊即可勾選，自動儲存會議進度）</h2>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- Human 10% -->
-        <div class="glow-card rounded-3xl p-6 border-amber-500/40 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-black text-amber-300">👤 真人夥伴必做的 6 件事（僅佔 10% · 共約 1.5 小時）</h3>
-            <button type="button" onclick="clearChecks()" class="text-[11px] text-slate-400 hover:text-white underline">清除勾選</button>
-          </div>
-          <div class="space-y-2.5 text-xs" id="human-checklist">
-            <label class="flex items-start gap-3 p-3 rounded-2xl bg-slate-950/85 border border-slate-800 cursor-pointer hover:border-amber-400/50 transition">
-              <input type="checkbox" data-ck="h1" class="mt-0.5 w-4 h-4 accent-emerald-500" />
-              <span><strong class="text-white">1. 買下正式網域 PnLAudit.com（約 10 分鐘）：</strong>用全新匿名品牌信箱在 Cloudflare（批發底價 $10.44/年，每年不漲價＋免費隱藏 WHOIS 個資）或 Spaceship（支援付 USDT）註冊；可順手花 $10.44 鎖住 <code class="text-slate-300">PerpGlass.com</code>。</span>
-            </label>
-            <label class="flex items-start gap-3 p-3 rounded-2xl bg-slate-950/85 border border-slate-800 cursor-pointer hover:border-amber-400/50 transition">
-              <input type="checkbox" data-ck="h2" class="mt-0.5 w-4 h-4 accent-emerald-500" />
-              <span><strong class="text-white">2. 生成 Bitget「自動退用戶 20%」專屬邀請碼（約 10 分鐘）：</strong>進合夥人後台建立連結時，<strong class="text-rose-300">務必手動把好友返現調成 20%（團隊留 30%）</strong>，並取得私域帶單連結與 8 位口令。</span>
-            </label>
-            <label class="flex items-start gap-3 p-3 rounded-2xl bg-slate-950/85 border border-slate-800 cursor-pointer hover:border-amber-400/50 transition">
-              <input type="checkbox" data-ck="h3" class="mt-0.5 w-4 h-4 accent-emerald-500" />
-              <span><strong class="text-white">3. 取得鏈上雙出口推薦碼（約 10 分鐘）：</strong>產生 Hyperliquid 官方 4% 折扣推薦碼 ＋ 申請 1 組鏈上跟單 Bot（GMGN / PvP / Copin）20%~35% 返傭連結。</span>
-            </label>
-            <label class="flex items-start gap-3 p-3 rounded-2xl bg-slate-950/85 border border-slate-800 cursor-pointer hover:border-amber-400/50 transition">
-              <input type="checkbox" data-ck="h4" class="mt-0.5 w-4 h-4 accent-emerald-500" />
-              <span><strong class="text-white">4. 申請 Telegram Bot Token ＋ 開好中/英社群（約 10 分鐘）：</strong>找 <code class="text-cyan-300">@BotFather</code> 領取正式 Token 交給工程端寫入 <code class="text-slate-300">.env</code>，建立 Discord 與 TG 戰情群。</span>
-            </label>
-            <label class="flex items-start gap-3 p-3 rounded-2xl bg-slate-950/85 border border-slate-800 cursor-pointer hover:border-amber-400/50 transition">
-              <input type="checkbox" data-ck="h5" class="mt-0.5 w-4 h-4 accent-emerald-500" />
-              <span><strong class="text-white">5. 家用真實網路建立 2 個獨立 Chrome 頻道（約 15 分鐘）：</strong>Chrome 設定檔 1 登繁中 YT/IG/Threads；設定檔 2 登純英文 YT（語系設 English）/ X。準備 ElevenLabs 雙語配音帳號。</span>
-            </label>
-            <label class="flex items-start gap-3 p-3 rounded-2xl bg-slate-950/85 border border-slate-800 cursor-pointer hover:border-amber-400/50 transition">
-              <input type="checkbox" data-ck="h6" class="mt-0.5 w-4 h-4 accent-emerald-500" />
-              <span><strong class="text-white">6. 每週 30 分鐘審片與按發布鍵：</strong>核對 AI 產出的回測數據與中英雙母帶無誤後，由家用寬頻 Chrome 排程發布。</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- AI 90% -->
-        <div class="glow-card rounded-3xl p-6 border-emerald-500/40 space-y-4">
-          <h3 class="text-lg font-black text-emerald-400">🤖 AI 與自動化系統全包的事（扛下 90% 工程、數據與產片）</h3>
-          <div class="space-y-2.5 text-xs">
-            <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800">
-              <strong class="text-white">✅ 1. 全站一鍵換裝 PnLAudit.com ＋ 部署上線：</strong>拿到上面 4 組邀請碼後 5 分鐘焊入 <code class="text-emerald-300">funnel-config.js</code>，移除首頁內部簡報與 <code class="text-rose-300">noindex</code>，通過 5/5 資安掃描直推 Cloudflare Pages。
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800">
-              <strong class="text-white">✅ 2. 雙語靜態 SEO ＆ AI 搜尋（GEO）自動生成：</strong>自動建置 <code class="text-cyan-300">/en/</code> 英文獨立頁面、<code class="text-slate-300">sitemap.xml</code>、<code class="text-slate-300">llms.txt</code> 與指標驗屍長尾頁庫，免費吃 Google 與 ChatGPT 推薦流量。
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800">
-              <strong class="text-white">✅ 3. 每日回測數據 ＋ 中英雙語長短片腳本全自動產出：</strong>每天定時跑 <code class="text-emerald-300">ai_pk_daily_runner.py</code> 與 <code class="text-emerald-300">strategy_autopsy_engine.py</code>，同步吐出繁中與英文口播稿、補齊 EP01–EP04 英文長片包與 5 種差異化短片開頭。
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800">
-              <strong class="text-white">✅ 4. 24 小時自動審核 UID 顧店機器人：</strong>機房 VPS 背景常駐 <code class="text-cyan-300">uid_verify_bot.py</code>，半夜自動核對用戶是否綁碼及資金門檻，秒發私域口令或引導免跟單大戶 VIP 通道。
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800">
-              <strong class="text-white">✅ 5. 第 2 階段開發「綁 UID 免費解鎖」大戶刷量神器 ＆ 2.2 萬 KOL 開發信：</strong>接續打造免費資金費率套利雷達／TWAP 拆單風控面板，並自動篩選 2.2 萬筆全球交易創作者發送分潤合作邀請。
-            </div>
-          </div>
+    <!-- 6. ACTION CHECKLIST + 4 RED LINES -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="card rounded-3xl p-6 space-y-3 border-emerald-500/40">
+        <h2 class="text-lg font-black text-emerald-400">👤 夥伴本週必做 5 件事（僅 10% · 點擊打勾）</h2>
+        <div class="space-y-2 text-sm">
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer"><input type="checkbox" data-ck="1" class="w-4 h-4" /><span><strong>1. 買網域：</strong>Cloudflare 匿名信箱買 <code>PnLAudit.com</code></span></label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer"><input type="checkbox" data-ck="2" class="w-4 h-4" /><span><strong>2. Bitget 碼：</strong>後台必設<strong>「自動退客人 20%」</strong>＋拿私域口令</span></label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer"><input type="checkbox" data-ck="3" class="w-4 h-4" /><span><strong>3. 鏈上碼：</strong>拿 Hyperliquid 4% 折扣碼 ＋ 跟單 Bot 連結</span></label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer"><input type="checkbox" data-ck="4" class="w-4 h-4" /><span><strong>4. 社群與 Bot：</strong>領 TG <code>@BotFather</code> Token ＋ 開 DC/TG 群</span></label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer"><input type="checkbox" data-ck="5" class="w-4 h-4" /><span><strong>5. 開雙頻道：</strong>家用網路開 2 個獨立 Chrome（中 / 英各一）</span></label>
         </div>
       </div>
 
-      <!-- 5 DEVIL DETAILS BOX -->
-      <div class="rounded-3xl p-6 bg-rose-950/30 border border-rose-500/40 space-y-3">
-        <div class="text-sm font-black text-rose-300">⚠️ 開會必讀：衝刺年收 100 萬 USDT 絕不能踩的「5 大防翻車魔鬼細節」</div>
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
-          <div class="p-3 rounded-2xl bg-slate-950/85 border border-slate-800">
-            <div class="font-bold text-white">① 退傭比例必設 20%</div>
-            <p class="text-slate-400 mt-1">Bitget 後台預設退用戶是 0%，一定要親手調成 20% 再產碼，否則大戶沒收到退傭會立刻翻臉踢爆。</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-slate-950/85 border border-slate-800">
-            <div class="font-bold text-white">② 100% 禁碰台股個股</div>
-            <p class="text-slate-400 mt-1">砍掉所有台股 0050 選題！在台灣講台股買賣點踩《投顧法》刑責紅線且零高返傭；只做全球加密公開回測。</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-slate-950/85 border border-slate-800">
-            <div class="font-bold text-white">③ 隱藏真實帳號足跡</div>
-            <p class="text-slate-400 mt-1">全面改掛 Cloudflare Pages + PnLAudit.com，拔掉舊 github.io 連結，公開發文嚴禁用含本名縮寫帳號。</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-slate-950/85 border border-slate-800">
-            <div class="font-bold text-white">④ 保護 100 席＋雙所分流</div>
-            <p class="text-slate-400 mt-1">小資金導去「純領 20% 退傭自己玩」，私域席次只收 1,000U+；滿 100 席立刻無縫分流至 Bybit 第二池。</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-slate-950/85 border border-slate-800">
-            <div class="font-bold text-white">⑤ 中英雙台畫面獨立</div>
-            <p class="text-slate-400 mt-1">禁止同一支影片只換配音！必須分別錄製官網繁中版與英文版畫面＋獨立縮圖字卡，確保 100% 原創推流。</p>
-          </div>
+      <div class="card rounded-3xl p-6 space-y-3">
+        <h2 class="text-lg font-black text-white">🤖 AI 全包 90% ＆ ⚠️ 4 條鐵律</h2>
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 text-sm text-slate-300 space-y-1">
+          <div class="font-bold text-emerald-300">AI 工程全包：</div>
+          <div>官網換裝上線、雙語 SEO、7 款免費吸鯨工具、每日回測與中英腳本、24H 自動審核 UID 機器人。</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-950/40 border border-rose-500/40 text-xs text-rose-200 space-y-1.5">
+          <div class="font-black text-sm text-rose-300">⚠️ 絕對鐵律（防翻車）：</div>
+          <div>• <strong>禁機房 IP 登頻道：</strong>便宜 VPS 只跑機器人，上傳影片一律用家用網路。</div>
+          <div>• <strong>禁碰台股：</strong>100% 只做全球加密貨幣公開回測，避開台灣投顧法紅線。</div>
+          <div>• <strong>畫面獨立：</strong>中英雙台分別錄中文／英文版網頁，不混發同一頻道。</div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-800/80 py-6 text-center text-[11px] text-slate-500">
-    PnLAudit.com 內部夥伴決策會議簡報（已設 noindex 搜尋隔離）· 對外公開站預覽：
-    <a href="./copy.html?lang=zh" class="text-emerald-400 hover:underline">中文主站</a> ·
-    <a href="./copy.html?lang=en" class="text-cyan-300 hover:underline">English Site</a> ·
-    <a href="./audit.html?lang=zh" class="text-slate-300 hover:underline">3秒鏈上體檢</a> ·
-    <a href="./disclosure.html?lang=zh" class="text-amber-300 hover:underline">合規利益揭露</a>
-  </footer>
-
   <script>
-    function fmt(n) {
-      return "$" + Math.round(n).toLocaleString("en-US");
+    function fmt(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+    function calc() {
+      const w = Number(document.getElementById("inp-w").value);
+      const v = Number(document.getElementById("inp-v").value);
+      const o = Number(document.getElementById("inp-o").value);
+      document.getElementById("lbl-w").textContent = w + " 人";
+      document.getElementById("lbl-v").textContent = fmt(v) + " U";
+      document.getElementById("lbl-o").textContent = "鏈上 $" + Math.round(o / 10000) + "萬 U / 月";
+      const cexMo = w * v * 0.00045 * 0.30;
+      const dexMo = o * 0.00025;
+      const sideMo = 300000 * 0.03 * 0.10 + 9300 + Math.min(w * 120, 6000);
+      const yr = (cexMo + dexMo + sideMo) * 12;
+      document.getElementById("out-yr").textContent = fmt(yr);
+      document.getElementById("out-twd").textContent =
+        "約台幣 NT$ " + Math.round((yr * 32.5) / 10000).toLocaleString("en-US") + " 萬 / 年（月均 " + fmt(yr / 12) + " U）";
     }
-
-    function updateSim() {
-      const whales = Number(document.getElementById("inp-whales").value);
-      const vol = Number(document.getElementById("inp-vol").value);
-      const onchain = Number(document.getElementById("inp-onchain").value);
-      const pool = Number(document.getElementById("inp-pool").value);
-
-      document.getElementById("lbl-whales").textContent = whales + " 人";
-      document.getElementById("lbl-vol").textContent = fmt(vol) + " USDT";
-      document.getElementById("lbl-onchain").textContent = fmt(onchain) + " USDT";
-      document.getElementById("lbl-extra").textContent = "跟單池 $" + Math.round(pool / 1000) + "k U · 月觀看 40萬";
-
-      // CEX: total monthly volume * 0.045% avg fee * 30% net retained rebate
-      const totalCexVol = whales * vol;
-      const cexNetMo = totalCexVol * 0.00045 * 0.30;
-
-      // On-chain: blended ~0.025% net capture across HL referral / bot 25% share / builder fee
-      const dexNetMo = onchain * 0.00025;
-
-      // Private copy profit share (~3.5% avg monthly net positive months * 10% share -> conservative ~1.1% annualized/mo = 0.011 * pool? No, keep ultra realistic: avg 3% monthly gain -> 10% profit share = 0.3% of pool/mo) + Global EN/ZH AdSense & VPS affiliate (~$9,300/mo at 400k global finance views + tool VPS)
-      const copyShareMo = pool * 0.03 * 0.10;
-      const mediaVpsMo = 9300 + Math.min(whales * 120, 6000);
-      const sideMo = copyShareMo + mediaVpsMo;
-
-      const totalMo = cexNetMo + dexNetMo + sideMo;
-      const totalYr = totalMo * 12;
-      const twdYr = totalYr * 32.5;
-
-      document.getElementById("out-total-vol").textContent = fmt(totalCexVol) + " / 月";
-      document.getElementById("out-cex").textContent = fmt(cexNetMo) + " / 月";
-      document.getElementById("out-dex").textContent = fmt(dexNetMo) + " / 月";
-      document.getElementById("out-side").textContent = fmt(sideMo) + " / 月";
-      document.getElementById("out-year-usd").textContent = fmt(totalYr);
-      document.getElementById("out-year-twd").textContent =
-        "約合新台幣 NT$ " + Math.round(twdYr).toLocaleString("en-US") + " / 年（月均 " + fmt(totalMo) + " USDT）";
-
-      const badge = document.getElementById("sim-badge");
-      if (totalYr >= 1000000) {
-        badge.className = "px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-black";
-        badge.textContent = "✅ 達成年收百萬美金目標";
-      } else {
-        const pct = Math.round((totalYr / 1000000) * 100);
-        badge.className = "px-2.5 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/50 text-amber-300 text-[11px] font-black";
-        badge.textContent = "進度 " + pct + "%（可拉高大戶數或免費工具過水量）";
-      }
-    }
-
-    function resetSim() {
-      document.getElementById("inp-whales").value = 38;
-      document.getElementById("inp-vol").value = 10000000;
-      document.getElementById("inp-onchain").value = 60000000;
-      document.getElementById("inp-pool").value = 300000;
-      updateSim();
-    }
-
-    // Persist meeting checklist in localStorage
-    const CK_KEY = "pnlaudit_partner_meeting_v1";
-    function initChecks() {
-      let saved = {};
-      try { saved = JSON.parse(localStorage.getItem(CK_KEY) || "{}"); } catch (e) {}
-      document.querySelectorAll("[data-ck]").forEach((el) => {
-        const k = el.getAttribute("data-ck");
-        el.checked = !!saved[k];
-        el.addEventListener("change", () => {
-          saved[k] = el.checked;
-          try { localStorage.setItem(CK_KEY, JSON.stringify(saved)); } catch (e) {}
-        });
+    const KEY = "pnlaudit_lite_ck";
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+    document.querySelectorAll("[data-ck]").forEach((el) => {
+      const k = el.getAttribute("data-ck");
+      el.checked = !!saved[k];
+      el.addEventListener("change", () => {
+        saved[k] = el.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
       });
-    }
-
-    function clearChecks() {
-      try { localStorage.removeItem(CK_KEY); } catch (e) {}
-      document.querySelectorAll("[data-ck]").forEach((el) => { el.checked = false; });
-    }
-
-    initChecks();
-    updateSim();
+    });
+    calc();
   </script>
 </body>
 </html>
