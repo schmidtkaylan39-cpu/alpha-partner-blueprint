@@ -137,6 +137,16 @@
       background: linear-gradient(135deg, #10b981, #059669); color: #03150e;
       font-weight: 900; font-size: 13px; padding: 9px 15px; border: none; border-radius: 9px; cursor: pointer;
     }
+    .tbar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: 10px 0; background: var(--inset); }
+    .tb1 { width: 45%; background: #10b981; }
+    .tb2 { width: 25%; background: #06b6d4; }
+    .tb3 { width: 15%; background: #f59e0b; }
+    .tb4 { width: 15%; background: #64748b; }
+    .motto {
+      margin-top: 12px; padding: 13px 15px; border-radius: 11px; font-size: 14.5px; font-weight: 900; color: #fff;
+      background: linear-gradient(90deg, rgba(16,185,129,.16), rgba(6,182,212,.14));
+      border: 1px solid rgba(16,185,129,.52); text-align: center;
+    }
     @media print {
       header, .no-print { display: none !important; }
       body { background: #fff; color: #111; }
@@ -156,6 +166,7 @@
       <a href="#kol">KOL 怎麼拉</a>
       <a href="#videos">影片拍什麼</a>
       <a href="#calc">收入試算</a>
+      <a href="#conclusion">最終總結</a>
       <a href="#plan">分工＋拍板</a>
       <button class="btn-sm" onclick="window.print()">列印 PDF</button>
     </div>
@@ -421,7 +432,56 @@
     </div>
   </section>
 
-  <!-- 5. DIVISION OF LABOR + 90-DAY RHYTHM + SIGN-OFF -->
+  <!-- 5. FINAL EXECUTIVE CONCLUSION (5 GAPS + 70/15/15 + 90/180-DAY BOTTOM LINE) -->
+  <section id="conclusion" class="card c-amber">
+    <span class="tag ta">📌 會議最終總結論（最缺的 5 件事 × 70/15/15 時間分配 × 90/180 天底線）</span>
+    <h2>把火力 100% 鎖死在「真能生錢的大客戶與真績效」——停止堆功能、立刻去談大咖</h2>
+
+    <div class="g2" style="margin-top:10px;">
+      <div class="box" style="border-color:rgba(245,158,11,.42);">
+        <h3 class="a">🎯 現在最缺的 5 件事（全場再次強調）</h3>
+        <ul class="amber">
+          <li><strong>1. 找大咖代理，別死磕小 KOL（最重要）：</strong>1 個月量 <strong>1 億 U</strong> 的大團隊，單月就能貢獻 <strong>1 萬 U</strong>。直接去談<strong>大代理、千人交易群主、前交易所 BD、量化團隊、MCN</strong>（實測修正：停爬 GitHub 工程師與受限區，改攻 100 群暖介紹 ＋ Telegram 合約訊號群 ＋ X 合約交易員 ＋ 韓/越/拉美/土精選 YT）。</li>
+          <li><strong>2. 用 AI 幫你做開發名單與客製提案：</strong>洗淨現有 <strong>7,534 位 YouTube 庫</strong>並補齊 TG/X 大咖，讓 AI 自動篩選、判斷對方目前跟哪家合作、自動寫客製提案；<strong>創辦人本人只專心「談判、建立信任、成交」</strong>。</li>
+          <li><strong>3. 拿出真的實盤成績（結束 DRY_RUN）：</strong>沒有 <strong>90 天以上真錢績效</strong>（公開最大回撤、真實滑價、跟單實際到手收益），沒有大咖敢放幾百萬 U 讓我們帶單。</li>
+          <li><strong>4. 再去跟交易所談更好的條件（白紙黑字）：</strong>除了主所 75% 返傭與大子代理特批 55%，同步談<strong>拉高帶單分潤（15%～20%）、提高跟單資金上限、官方曝光與合作預算</strong>，全部書面確認。</li>
+          <li><strong>5. 加一個「不只靠單一返傭」的精簡數據工具收銀台：</strong>絕不堆 10 個雜魚小軟體！只保留 <strong>3 合 1（免費本地 CSV 帳單健檢 ＋ 帶單驗鈔機 ＋ 去識別化 100 群多空溫度計）</strong>——開放區「綁 UID 免費解鎖」放大返傭；受限區以 <strong>19 U 單次報告／29～39 U 月訂</strong>先掛按鈕測真實買單（若跑出 500 位月訂戶即多 <strong>17～23.4 萬 U/年</strong>，賣不動就不寫重後台）。</li>
+        </ul>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:11px;">
+        <div class="box" style="border-color:rgba(16,185,129,.42);">
+          <h3 class="g">⏱️ 時間強制重分配（70% / 15% / 15%｜別再花太多時間搞門面）</h3>
+          <div class="tbar" aria-label="70% 生錢 / 15% AI BD / 15% 內容工具">
+            <div class="tb1" title="找大咖／談合作 45%"></div>
+            <div class="tb2" title="跑實盤驗證 25%"></div>
+            <div class="tb3" title="AI 商務開發自動化 15%"></div>
+            <div class="tb4" title="拍 YouTube 10% ＋ 網站工具 5%"></div>
+          </div>
+          <ul>
+            <li><strong class="g">70% 抓在真正生錢的事上：</strong>找大咖／談合作 <strong>45%</strong> ＋ 跑實盤驗證 <strong>25%</strong>。</li>
+            <li><strong class="a">15% 做 AI 商務開發自動化：</strong>洗精準大咖池、自動寫客製提案、幫已簽代理產週報素材。</li>
+            <li><strong class="c">15% 做流量與工具門面：</strong>拍 YouTube <strong>10%</strong> ＋ 弄網站工具 <strong>5%</strong>（點到為止，絕不喧賓奪主）。</li>
+          </ul>
+        </div>
+
+        <div class="box" style="border-color:rgba(6,182,212,.42);">
+          <h3 class="c">🚨 接下來 90 天／180 天硬底線與停損校準</h3>
+          <ul class="cyan">
+            <li><strong>前 90 天底線：</strong>先簽下並驗證 <strong>5 個真的有流量與實量</strong> 的合作夥伴 ＋ 跑出 90 天可核對真錢實盤成績。</li>
+            <li><strong>前 180 天目標：</strong>搭起大型代理網（大代理／千人群主／前 BD／量化團隊／MCN），朝<strong>月交易量 7.5 億 U、跟單資金 500～800 萬 U</strong>邁進。</li>
+            <li><strong>半年停損校準線：</strong>半年後如果實際交易量還差很遠，果斷把「首年百萬」下修，調整節奏改成第二年再挑戰，絕不硬撐盲燒。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="motto">
+      💡 白話總結：AI 應該拿來幫我們「找大客戶、服務代理、驗證策略」，不是拿來繼續堆功能。
+    </div>
+  </section>
+
+  <!-- 6. DIVISION OF LABOR + 90-DAY RHYTHM + SIGN-OFF -->
   <section id="plan" class="card c-cyan">
     <span class="tag tc">🧭 執行分工 ＋ 90 天推進節奏 ＋ 現場拍板</span>
     <h2>開完會立刻開跑：一邊談首批 Top 50 KOL，一邊把實盤與雙語內容飛輪轉起來</h2>
@@ -494,7 +554,8 @@
       <label class="ck"><input type="checkbox" data-k="1" onchange="tg(this)"><div><b>1. 確認四大收入來源與兩層 KOL 批發結構</b><span>中小 KOL 後台 50% 起步，本週向 BD 確認無考核繼承與大頭目特批 55% 條件</span></div></label>
       <label class="ck"><input type="checkbox" data-k="2" onchange="tg(this)"><div><b>2. 立刻停爬新名單，啟動現有 Top 50 開放區 KOL 實談</b><span>底層永久剔除台灣名單，創辦人每週實談 15～20 位，實盤滿 90 天後升級攻大頭目</span></div></label>
       <label class="ck"><input type="checkbox" data-k="3" onchange="tg(this)"><div><b>3. 拍板五大影片主軸與數據防打臉口徑</b><span>統一「372 萬榜單池→407 組查帳」；真三大 AI PK 與公開實盤徹底分家；雙語同步發佈</span></div></label>
-      <label class="ck"><input type="checkbox" data-k="4" onchange="tg(this)"><div><b>4. 開完會授權 AI 下架本頁並啟動整備衝刺</b><span>下架公開 meeting.html、清 DB 產出 Top 50 KOL 清單、修網站白名單與免費 CSV 工具</span></div></label>
+      <label class="ck"><input type="checkbox" data-k="4" onchange="tg(this)"><div><b>4. 鎖死 70/15/15 時間重分配與 90/180 天硬底線</b><span>找大咖 45%＋實盤 25%＋AI BD 15%＋影音網站 15%；談高分潤 15%～20% 與上限；AI 只做找大客／服務代理／驗策略</span></div></label>
+      <label class="ck" style="grid-column: span 2;"><input type="checkbox" data-k="5" onchange="tg(this)"><div><b>5. 開完會授權 AI 下架本頁並啟動整備衝刺</b><span>下架公開 meeting.html、停爬 GitHub/受限區並洗出開放區真幣圈 Top 50＋改攻 TG/X 大咖、修網站白名單與免費本地 CSV 體檢</span></div></label>
     </div>
     <div class="bar no-print">
       <span>開完會勾選確認後按右鍵複製貼回對話 → AI 立刻下架本頁、產出 Top 50 名單並執行網站與工具整備。</span>
