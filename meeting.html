@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>PnLAudit 雙人可編輯作戰後台（採集名單｜自動跟單｜短影音｜SEO｜7個軟體自動賺錢）</title>
+  <title>PnLAudit 老闆 × 小龜 遠距作戰後台（五大業務分類｜靈感停放區｜18:00 防漏日結）</title>
   <style>
     :root {
       --bg: #070b14; --card: #0e1626; --inset: #080d18; --border: #1e2d47;
@@ -51,6 +51,7 @@
     .btn-amber { background: rgba(245,158,11,.18); border-color: rgba(245,158,11,.5); color: #fcd34d; }
     .btn-amber.active { background: var(--amber); border-color: var(--amber); color: #1a1002; }
     .btn-cyan { background: rgba(6,182,212,.16); border-color: rgba(6,182,212,.48); color: #67e8f9; }
+    .btn-purple { background: rgba(167,139,250,.18); border-color: rgba(167,139,250,.5); color: #ddd6fe; }
     .btn-rose { background: rgba(244,63,94,.14); border-color: rgba(244,63,94,.42); color: #fda4af; }
     .btn-xs { font-size: 11px; padding: 4px 8px; border-radius: 6px; }
 
@@ -62,7 +63,8 @@
     .c-green { border-color: rgba(16,185,129,.42); }
     .c-cyan { border-color: rgba(6,182,212,.42); }
     .c-amber { border-color: rgba(245,158,11,.42); }
-    .c-rose { border-color: rgba(244,63,94,.4); }
+    .c-rose { border-color: rgba(244,63,94,.42); }
+    .c-purple { border-color: rgba(167,139,250,.44); }
 
     h1 { font-size: clamp(20px, 2.8vw, 27px); font-weight: 900; color: #fff; line-height: 1.3; }
     h2 { font-size: 16.5px; font-weight: 900; color: #fff; }
@@ -82,7 +84,6 @@
     .prog-wrap { height: 6px; background: #0a1222; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin-top: 6px; }
     .prog-fill { height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4); transition: width .2s ease; }
 
-    /* Announcement */
     .announce {
       margin-top: 11px; padding: 11px 13px; border-radius: 10px;
       background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.35);
@@ -90,7 +91,7 @@
       font-size: 13px; color: #d1fae5;
     }
 
-    /* Admin Banner */
+    /* Admin Mode */
     .admin-bar {
       display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
       padding: 11px 14px; border-radius: 11px;
@@ -99,7 +100,39 @@
     body.admin-mode .admin-bar { display: flex; }
     .admin-only { display: none !important; }
     body.admin-mode .admin-only { display: inline-flex !important; }
-    body.admin-mode .admin-block { display: block !important; }
+
+    /* Remote Coop Rules */
+    .coop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 11px; }
+    @media (max-width: 780px) { .coop-grid { grid-template-columns: 1fr; } }
+    .coop-card {
+      background: var(--inset); border: 1px solid rgba(167,139,250,.32); border-radius: 11px;
+      padding: 12px 13px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .coop-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .coop-tag {
+      font-size: 10.8px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      background: rgba(167,139,250,.18); color: #ddd6fe;
+    }
+    .coop-card b { font-size: 13.4px; color: #fff; }
+    .coop-card p { font-size: 12.3px; color: #cbd5e1; line-height: 1.55; }
+
+    /* Idea Inbox (Parking Lot) */
+    .idea-input-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+    }
+    .idea-input-row input, .idea-input-row select {
+      background: #060a14; border: 1px solid #2b3f63; color: #fff;
+      border-radius: 9px; padding: 8px 11px; font-size: 13px; font-family: inherit; outline: none;
+    }
+    .idea-input-row input { flex: 1; min-width: 220px; }
+    .idea-input-row input:focus { border-color: #f59e0b; }
+    .idea-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+    .idea-item {
+      background: rgba(245,158,11,.06); border: 1px solid rgba(245,158,11,.28); border-radius: 10px;
+      padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .idea-txt { font-size: 12.8px; color: #fef3c7; flex: 1; min-width: 200px; }
+    .idea-meta { font-size: 11px; color: #fbbf24; margin-right: 6px; font-weight: 800; }
 
     /* P0 Focus Strip */
     .p0-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
@@ -137,7 +170,7 @@
     }
     .f-pill.active { background: rgba(6,182,212,.18); border-color: var(--cyan); color: #67e8f9; }
     .search-input {
-      margin-left: auto; min-width: 190px; background: var(--inset); border: 1px solid var(--border);
+      margin-left: auto; min-width: 185px; background: var(--inset); border: 1px solid var(--border);
       color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 12.5px; outline: none;
     }
     .search-input:focus { border-color: var(--cyan); }
@@ -159,13 +192,27 @@
       transition: border-color .15s, background .15s;
     }
     .task-card:hover { border-color: #344d77; }
-    .task-card.is-done { border-color: rgba(16,185,129,.42); background: rgba(16,185,129,.05); opacity: 0.86; }
+    .task-card.is-done { border-color: rgba(16,185,129,.42); background: rgba(16,185,129,.05); opacity: 0.9; }
+    .task-card.is-blocked { border-color: rgba(244,63,94,.72); background: rgba(244,63,94,.08); }
     .task-card.is-done .t-title { text-decoration: line-through; color: #86efac; }
     .task-cb { margin-top: 3px; width: 18px; height: 18px; accent-color: #10b981; cursor: pointer; flex-shrink: 0; }
     .task-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
     .task-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .t-title { font-size: 13.8px; font-weight: 800; color: #fff; }
-    .t-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.55; white-space: pre-wrap; }
+    .t-desc { font-size: 12.4px; color: #cbd5e1; line-height: 1.55; white-space: pre-wrap; }
+    .t-dod {
+      font-size: 12px; color: #a5f3fc; background: rgba(6,182,212,.08);
+      border: 1px solid rgba(6,182,212,.26); border-radius: 7px; padding: 5px 9px;
+    }
+    .t-proof {
+      font-size: 12px; color: #86efac; background: rgba(16,185,129,.09);
+      border: 1px solid rgba(16,185,129,.32); border-radius: 7px; padding: 5px 9px;
+    }
+    .t-warn {
+      font-size: 11.8px; font-weight: 800; color: #fda4af; background: rgba(244,63,94,.12);
+      border: 1px solid rgba(244,63,94,.42); border-radius: 7px; padding: 5px 9px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
     .t-note {
       font-size: 12px; color: #fde68a; background: rgba(245,158,11,.08);
       border: 1px solid rgba(245,158,11,.25); border-radius: 7px; padding: 5px 9px;
@@ -181,6 +228,7 @@
     .b-partner { background: rgba(6,182,212,.16); color: #67e8f9; }
     .b-both { background: rgba(167,139,250,.18); color: #ddd6fe; }
     .b-due { background: #131f36; color: #94a3b8; }
+    .b-blk { background: rgba(244,63,94,.25); color: #fecdd3; border: 1px solid rgba(244,63,94,.55); }
 
     .task-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; shrink: 0; }
     .status-sel {
@@ -189,6 +237,7 @@
     }
     .status-sel.s-doing { border-color: #06b6d4; color: #67e8f9; }
     .status-sel.s-done { border-color: #10b981; color: #6ee7b7; }
+    .status-sel.s-blocked { border-color: #f43f5e; color: #fda4af; }
     .status-sel.s-paused { border-color: #64748b; color: #94a3b8; }
     .task-tools { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
 
@@ -199,8 +248,7 @@
     .tpl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .tpl-pre {
       background: #050811; border: 1px solid #1b2840; border-radius: 8px; padding: 9px 10px;
-      font-size: 12px; color: #dbe7f7; white-space: pre-wrap; line-height: 1.5;
-      font-family: inherit;
+      font-size: 12px; color: #dbe7f7; white-space: pre-wrap; line-height: 1.5; font-family: inherit;
     }
     .red-list { display: flex; flex-direction: column; gap: 7px; margin-top: 9px; }
     .red-item {
@@ -210,12 +258,12 @@
 
     /* Modals */
     .modal-bg {
-      position: fixed; inset: 0; z-index: 90; background: rgba(2, 6, 14, 0.78); backdrop-filter: blur(4px);
+      position: fixed; inset: 0; z-index: 90; background: rgba(2, 6, 14, 0.8); backdrop-filter: blur(4px);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto;
       background: #0e1626; border: 1px solid #304973; border-radius: 16px; padding: 20px;
       display: flex; flex-direction: column; gap: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.6);
     }
@@ -227,8 +275,17 @@
       border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 13px; outline: none;
     }
     .field input:focus, .field select:focus, .field textarea:focus { border-color: #06b6d4; }
-    .field textarea { min-height: 82px; resize: vertical; line-height: 1.5; }
+    .field textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
     .modal-foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border); }
+
+    .report-alert {
+      padding: 10px 12px; border-radius: 10px; font-size: 12.4px;
+      background: rgba(244,63,94,.12); border: 1px solid rgba(244,63,94,.45); color: #fecdd3;
+    }
+    .report-ok {
+      padding: 10px 12px; border-radius: 10px; font-size: 12.4px;
+      background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.42); color: #a7f3d0;
+    }
 
     .toast {
       position: fixed; bottom: 20px; right: 20px; z-index: 100;
@@ -253,9 +310,9 @@
     @media print {
       header, .admin-bar, .filters, .task-tools, .modal-bg, .no-print { display: none !important; }
       body { background: #fff; color: #111; }
-      .card, .box, .task-card, .cat-head, .tpl-card { background: #fff !important; border-color: #cbd5e1 !important; color: #111 !important; }
-      h1, h2, h3, .t-title { color: #0f172a !important; }
-      .t-desc, .muted, .cat-strat { color: #334155 !important; }
+      .card, .box, .task-card, .cat-head, .tpl-card, .coop-card { background: #fff !important; border-color: #cbd5e1 !important; color: #111 !important; }
+      h1, h2, h3, .t-title, .coop-card b { color: #0f172a !important; }
+      .t-desc, .muted, .cat-strat, .coop-card p { color: #334155 !important; }
     }
   </style>
 </head>
@@ -265,14 +322,14 @@
   <div class="nav">
     <div class="brand">
       <span class="logo">PNL OPS</span>
-      <span>雙人作戰後台</span>
+      <span>老闆 × 🐢 小龜 遠距後台</span>
       <span class="sync-pill" id="sync-pill">載入中...</span>
     </div>
     <div class="nav-actions">
+      <button class="btn btn-purple" onclick="openDailyReportModal()">🐢 小龜 18:00 日結回報</button>
       <button class="btn btn-amber" id="btn-admin-toggle" onclick="toggleAdminMode()">⚙️ 開啟編輯後台</button>
       <button class="btn btn-green" onclick="openTaskModal(null)">➕ 新增任務</button>
-      <button class="btn btn-cyan" onclick="openSyncModal()">☁️ 同步／發布給夥伴</button>
-      <button class="btn" onclick="copyReport()">📋 複製進度回報</button>
+      <button class="btn btn-cyan" onclick="openSyncModal()">☁️ 同步／發布</button>
     </div>
   </div>
 </header>
@@ -281,9 +338,9 @@
 
   <!-- ADMIN MODE ACTIVE BAR -->
   <div class="admin-bar no-print">
-    <div><strong>🛠️ 編輯後台模式已開啟：</strong>你可以自由修改公告、五大分類策略、每張任務卡片、排序順序、私訊模板與紅線提醒。改完點右側按鈕即可同步給夥伴！</div>
+    <div><strong>🛠️ 編輯後台模式已開啟：</strong>老闆與小龜可自由修改公告、配合規則、五大分類策略、每張任務的「驗收標準／交付證據」、私訊模板與紅線。改完點右側按鈕即同步！</div>
     <div style="display:flex;gap:7px;flex-wrap:wrap;">
-      <button class="btn btn-green btn-xs" id="btn-quick-save" onclick="quickSaveCloudOrLocal()">💾 立刻儲存並同步</button>
+      <button class="btn btn-green btn-xs" onclick="quickSaveCloudOrLocal()">💾 立刻儲存並同步</button>
       <button class="btn btn-xs" onclick="openTaskModal(null)">➕ 新增任務</button>
       <button class="btn btn-xs" onclick="openTemplateModal(null)">➕ 新增私訊模板</button>
       <button class="btn btn-xs" onclick="toggleAdminMode()">✅ 完成編輯</button>
@@ -293,12 +350,12 @@
   <!-- HERO + OVERVIEW KPIs -->
   <section class="card c-green">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-      <h1>五大業務作戰總台：<span class="g">採集名單</span>｜<span class="c">自動跟單</span>｜<span class="a">短影音</span>｜<span class="p">SEO</span>｜<span class="r">7個軟體自動賺錢</span></h1>
+      <h1>老闆 × 🐢 小龜 作戰總台：<span class="g">採集名單</span>｜<span class="c">自動跟單</span>｜<span class="a">短影音</span>｜<span class="p">SEO</span>｜<span class="r">7個軟體自動賺錢</span></h1>
       <span class="muted mono" id="meta-updated">更新時間：—</span>
     </div>
 
     <div class="announce">
-      <div id="announcement-text">載入本週核心目標...</div>
+      <div id="announcement-text">載入本週核心原則...</div>
       <button class="btn btn-xs admin-only" onclick="editAnnouncement()">✏️ 改公告</button>
     </div>
 
@@ -309,31 +366,72 @@
         <div class="prog-wrap"><div class="prog-fill" id="bar-all"></div></div>
       </div>
       <div class="box" style="border-color:rgba(244,63,94,.42);">
-        <div class="kpi-l">🔥 P0 最急待辦（優先開打）</div>
+        <div class="kpi-l">🔥 P0 最急待辦 ／ 🚨 卡關</div>
         <div class="kpi-v r mono" id="kpi-p0">0 項未完</div>
-        <div class="kpi-s">先清完 P0 就能見現金＋啟動實盤</div>
+        <div class="kpi-s" id="kpi-blocked">目前無卡關項目</div>
       </div>
       <div class="box" style="border-color:rgba(16,185,129,.35);">
-        <div class="kpi-l">👑 我的待辦（創辦人）</div>
+        <div class="kpi-l">👑 老闆待辦（我）</div>
         <div class="kpi-v g mono" id="kpi-me">0 / 0</div>
         <div class="prog-wrap"><div class="prog-fill" id="bar-me"></div></div>
       </div>
       <div class="box" style="border-color:rgba(6,182,212,.42);">
-        <div class="kpi-l">⚡ 夥伴待辦（全職夥伴）</div>
+        <div class="kpi-l">🐢 小龜待辦（夥伴）</div>
         <div class="kpi-v c mono" id="kpi-partner">0 / 0</div>
         <div class="prog-wrap"><div class="prog-fill" id="bar-partner"></div></div>
       </div>
     </div>
   </section>
 
+  <!-- REMOTE COLLABORATION SOP: BOSS x XIAOGUI -->
+  <section class="card c-purple" id="coop-section">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <div>
+        <h2>🤝 老闆 × 🐢 小龜 遠距配合鐵律（根治「想法亂飛＋不知輕重緩急＋回報丟三落四」）</h2>
+        <div class="muted">兩個人遠距最怕「聊天室當工單」。照這 4 條跑，小龜不用猜哪件急、回報不會漏，老闆隨手冒出的點子也不會打斷主線。</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
+        <button class="btn btn-purple btn-xs" onclick="openDailyReportModal()">🐢 打開 18:00 防漏日結產生器</button>
+        <button class="btn btn-xs admin-only" onclick="addCoopRule()">➕ 新增配合規則</button>
+      </div>
+    </div>
+    <div class="coop-grid" id="coop-grid"></div>
+  </section>
+
+  <!-- BOSS IDEA PARKING LOT (IDEA INBOX) -->
+  <section class="card c-amber" id="idea-section">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <div>
+        <h2>💡 老闆靈感停放區（Idea Inbox — 🐢 小龜「絕對不用動」這裡！）</h2>
+        <div class="muted">老闆想到什麼新點子直接丟進這裡，別丟聊天室打斷小龜。確認真的要執行時，老闆再點 <strong>「⬆️ 轉成正式任務」</strong> 排進 P0/P1！</div>
+      </div>
+      <span class="badge b-p1 mono" id="idea-count">0 則靈感</span>
+    </div>
+    <div class="idea-input-row no-print">
+      <select id="idea-cat">
+        <option value="leads">📋 採集名單</option>
+        <option value="copy">🤖 自動跟單</option>
+        <option value="video">🎬 短影音製作</option>
+        <option value="seo">🔍 SEO</option>
+        <option value="tools">🧰 7個軟體自動賺錢</option>
+      </select>
+      <input type="text" id="idea-input" placeholder="老闆突然想到新點子？3 秒打在這裡先停著，不打斷小龜手邊 P0..." onkeydown="if(event.key==='Enter')addIdea()" />
+      <button class="btn btn-amber" onclick="addIdea()">💡 先存停放區</button>
+    </div>
+    <div class="idea-list" id="idea-list"></div>
+  </section>
+
   <!-- TOP P0 FOCUS SECTION -->
   <section class="card c-rose" id="p0-section">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
       <div>
-        <h2>🔥 目前最該立刻做的事（未完成 P0 急件自動彙整）</h2>
-        <div class="muted">打開網頁先看這塊：按這個順序打，不會把時間浪費在枝微末節。點卡片可直接跳轉或編輯。</div>
+        <h2>🔥 今日最優先（未完成 P0 死線 ＋ 🚨 卡關求救，自動置頂）</h2>
+        <div class="muted">每天 09:30 開工只看這塊：小龜點右側 <strong>「🐢 只看小龜」</strong>，確認今天 1–3 件 P0 就在群組回「收到，今日主攻 #1/#2」。</div>
       </div>
-      <button class="btn btn-xs" onclick="setOnlyP0()">🎯 下方只看 P0</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
+        <button class="btn btn-cyan btn-xs" onclick="quickFilterXiaogui()">🐢 只看小龜待辦</button>
+        <button class="btn btn-xs" onclick="setOnlyP0()">🎯 下方只看 P0</button>
+      </div>
     </div>
     <div class="p0-grid" id="p0-list"></div>
   </section>
@@ -344,8 +442,8 @@
 
     <div class="filters no-print">
       <button class="f-pill active" data-owner="all" onclick="setOwnerFilter('all', this)">👥 全部負責人</button>
-      <button class="f-pill" data-owner="me" onclick="setOwnerFilter('me', this)">👑 只看我（創辦人）</button>
-      <button class="f-pill" data-owner="partner" onclick="setOwnerFilter('partner', this)">⚡ 只看夥伴</button>
+      <button class="f-pill" data-owner="me" onclick="setOwnerFilter('me', this)">👑 只看老闆（我）</button>
+      <button class="f-pill" data-owner="partner" onclick="setOwnerFilter('partner', this)">🐢 只看小龜</button>
       <button class="f-pill" data-owner="both" onclick="setOwnerFilter('both', this)">🤝 雙方協作</button>
       <button class="f-pill" id="pill-hide-done" onclick="toggleHideDone(this)">👀 隱藏已完成</button>
       <button class="f-pill" id="pill-only-p0" onclick="toggleOnlyP0(this)">🔥 只看 P0</button>
@@ -359,8 +457,8 @@
   <section class="card c-amber" id="scripts-section">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
       <div>
-        <h2>💬 破冰私訊與開發模板庫（可自由編輯／新增）</h2>
-        <div class="muted">路線 3（高頻合約小號）與路線 4（量化／外匯 EA）直接一鍵複製發送，零廣告感、只講數學與省費。</div>
+        <h2>💬 破冰私訊與開發模板庫（小龜直接複製開打｜可自由編輯）</h2>
+        <div class="muted">路線 3（高頻合約小號）與路線 4（量化／外匯 EA）零廣告感破冰模板，只講數學與 20% 省費。</div>
       </div>
       <button class="btn btn-amber btn-xs admin-only" onclick="openTemplateModal(null)">➕ 新增模板</button>
     </div>
@@ -382,7 +480,7 @@
   <!-- COMPACT REVENUE CALCULATOR -->
   <section class="card c-green">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-      <h2>🧮 快速收入試算機（0.04% 均費實算｜開會隨時拉動看百萬 U 路徑）</h2>
+      <h2>🧮 快速收入試算機（0.04% 均費實算｜週五 15 分覆盤拉動對齊目標）</h2>
       <div class="presets no-print" style="margin:0;">
         <button class="pbtn active" onclick="goCalc('m3',this)">🌱 初期站穩</button>
         <button class="pbtn" onclick="goCalc('m12',this)">💰 成長期</button>
@@ -407,6 +505,41 @@
 
 </main>
 
+<!-- XIAOGUI 18:00 DAILY REPORT GENERATOR MODAL -->
+<div class="modal-bg" id="daily-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>🐢 小龜 18:00 防丟三落四「標準日結產生器」</h2>
+      <button class="btn btn-xs" onclick="closeModal('daily-modal')">✕</button>
+    </div>
+    <p class="muted">每天收工前花 2 分鐘填完下面 4 個數字與卡關點，系統會自動抓取你今天的「已完成（含證據防漏檢核）／進行中／卡關／明日 P0」，一鍵貼回群組給老闆！</p>
+
+    <div id="daily-check-banner"></div>
+
+    <div class="g2">
+      <div class="field"><label>📨 今日發出海外私訊數（路線 3＋4）</label><input type="number" id="dr-dm" min="0" value="0" oninput="refreshDailyPreview()" /></div>
+      <div class="field"><label>💬 今日收到真人回覆數</label><input type="number" id="dr-reply" min="0" value="0" oninput="refreshDailyPreview()" /></div>
+      <div class="field"><label>🔍 今日複核名單／真人窗口數</label><input type="number" id="dr-leads" min="0" value="0" oninput="refreshDailyPreview()" /></div>
+      <div class="field"><label>🎬 短影音／SEO 今日產出</label><input type="text" id="dr-media" placeholder="例：剪完 1 支 Shorts 待機上傳 / 無" oninput="refreshDailyPreview()" /></div>
+    </div>
+
+    <div class="field">
+      <label>🚨 卡關求救（沒卡就留空；有卡必寫「卡在哪＋請老闆選 A 或 B」）</label>
+      <textarea id="dr-block" style="min-height:60px;" placeholder="例：路線 4 FTMO 社群有 2 個群需要審核問題，請問 A 改攻 Reddit 還是 B 補驗證？" oninput="refreshDailyPreview()"></textarea>
+    </div>
+
+    <div class="field">
+      <label>📋 自動生成的標準日結內容（預覽可直接微調）</label>
+      <textarea id="dr-preview" style="min-height:190px;font-family:ui-monospace,Consolas,monospace;font-size:12px;"></textarea>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('daily-modal')">先關閉去補證據</button>
+      <button class="btn btn-green" onclick="copyDailyReport()">📋 一鍵複製 18:00 日結貼給老闆</button>
+    </div>
+  </div>
+</div>
+
 <!-- TASK CREATE / EDIT MODAL -->
 <div class="modal-bg" id="task-modal">
   <div class="modal">
@@ -415,6 +548,7 @@
       <button class="btn btn-xs" onclick="closeModal('task-modal')">✕</button>
     </div>
     <input type="hidden" id="f-id" />
+    <input type="hidden" id="f-from-idea" />
     <div class="g2">
       <div class="field">
         <label>所屬分類（五大核心）</label>
@@ -423,19 +557,19 @@
       <div class="field">
         <label>負責人</label>
         <select id="f-owner">
-          <option value="me">👑 我（創辦人）</option>
-          <option value="partner">⚡ 夥伴（全職夥伴）</option>
+          <option value="me">👑 老闆（我）</option>
+          <option value="partner">🐢 小龜（夥伴）</option>
           <option value="both">🤝 雙方協作</option>
         </select>
       </div>
     </div>
     <div class="g2">
       <div class="field">
-        <label>優先級</label>
+        <label>優先級（嚴格分級，不用猜）</label>
         <select id="f-prio">
-          <option value="P0">🔥 P0 最急（今天／本週先做）</option>
-          <option value="P1">📌 P1 本週推進</option>
-          <option value="P2">🗂️ P2 本月放大</option>
+          <option value="P0">🔴 P0 今日死線（其他全讓路）</option>
+          <option value="P1">🟡 P1 本週主線（P0 清完做）</option>
+          <option value="P2">🔵 P2 有空再做（不搶主線）</option>
         </select>
       </div>
       <div class="field">
@@ -443,6 +577,7 @@
         <select id="f-status">
           <option value="todo">⬜ 待開始</option>
           <option value="doing">🔵 進行中</option>
+          <option value="blocked">🚨 卡關求救</option>
           <option value="done">✅ 已完成</option>
           <option value="paused">⏸️ 暫緩</option>
         </select>
@@ -453,13 +588,21 @@
       <input type="text" id="f-title" placeholder="例如：每日在 X 開發 15 位海外高頻合約小號" />
     </div>
     <div class="field">
-      <label>執行細節／SOP 步驟</label>
-      <textarea id="f-desc" placeholder="寫清楚怎麼做、過濾條件或驗收標準..."></textarea>
+      <label>執行細節／怎麼做</label>
+      <textarea id="f-desc" placeholder="寫清楚步驟、篩人條件或注意事項..."></textarea>
+    </div>
+    <div class="field">
+      <label>✅ 怎麼算做完（驗收標準 DoD — 防雙方認知落差）</label>
+      <input type="text" id="f-dod" placeholder="例如：發出 15 則私訊＋在 CRM 登記連結與截圖" />
+    </div>
+    <div class="field">
+      <label>📎 交付證據／實際數字（小龜勾完成時必填，防漏報！）</label>
+      <input type="text" id="f-proof" placeholder="例如：1/3 已發 15 則、回覆 3 位，表單連結 https://..." />
     </div>
     <div class="g2">
       <div class="field">
-        <label>預計時限（自由填寫）</label>
-        <input type="text" id="f-due" placeholder="例如：今天必做 / 本週內 / 14 天內" />
+        <label>截止時限</label>
+        <input type="text" id="f-due" placeholder="例如：每日 18:00 前 / 本週五前" />
       </div>
       <div class="field">
         <label>相關連結（選填）</label>
@@ -467,8 +610,8 @@
       </div>
     </div>
     <div class="field">
-      <label>進度備註／交接留言（我跟夥伴隨時補充）</label>
-      <textarea id="f-note" style="min-height:60px;" placeholder="例如：今天已發出 12 則、回覆 3 位..."></textarea>
+      <label>備註／交接留言</label>
+      <textarea id="f-note" style="min-height:54px;" placeholder="補充說明或交接事項..."></textarea>
     </div>
     <div class="modal-foot">
       <button class="btn btn-rose" id="btn-del-task" style="margin-right:auto;" onclick="deleteEditingTask()">🗑️ 刪除任務</button>
@@ -521,25 +664,25 @@
 <div class="modal-bg" id="sync-modal">
   <div class="modal">
     <div class="modal-head">
-      <h2>☁️ 雙人即時同步與後台存檔中心</h2>
+      <h2>☁️ 老闆 × 小龜 雙人同步與存檔中心</h2>
       <button class="btn btn-xs" onclick="closeModal('sync-modal')">✕</button>
     </div>
 
     <div class="box" id="local-backend-box" style="display:none;border-color:rgba(16,185,129,.5);">
       <h3 class="g">🖥️ 本機直存後台已連線（127.0.0.1:8790）</h3>
-      <p class="muted" style="margin:5px 0 9px;">你目前的每次編輯都會自動寫回本機 <code>internal/board-data.json</code>。點下方按鈕即可一鍵推送到線上網址，夥伴 30 秒內重整就看到最新版！</p>
-      <button class="btn btn-green" onclick="publishFromLocal()">🚀 一鍵發布最新內容給夥伴（GitHub Pages）</button>
+      <p class="muted" style="margin:5px 0 9px;">你目前的每次編輯都會自動寫回本機 <code>internal/board-data.json</code>。點下方按鈕一鍵推送上線，小龜 30 秒內重整就看到最新版！</p>
+      <button class="btn btn-green" onclick="publishFromLocal()">🚀 一鍵發布最新內容給小龜（GitHub Pages）</button>
     </div>
 
     <div class="box" style="border-color:rgba(6,182,212,.45);">
-      <h3 class="c">☁️ 方式一（推薦）：線上雙人雲端直存（GitHub 單倉 Token）</h3>
-      <p class="muted" style="margin:4px 0 9px;">你和夥伴各自在自己瀏覽器貼一次 <code>alpha-partner-blueprint</code> 單倉權杖（只存自己本機瀏覽器、絕不外洩），之後誰改完點「儲存到雲端」，另一邊開網頁就自動載入最新內容！</p>
+      <h3 class="c">☁️ 方式一（遠距最推薦）：雙人線上直存同步（GitHub 單倉 Token）</h3>
+      <p class="muted" style="margin:4px 0 9px;">你跟小龜各自在瀏覽器貼一次 <code>alpha-partner-blueprint</code> 單倉權杖（只存各自本機瀏覽器），以後誰改完點「儲存並同步到雲端」，另一邊開網頁就自動載入最新進度！</p>
       <div class="g2">
-        <div class="field"><label>你的身分（留紀錄用）</label><input type="text" id="gh-who" placeholder="創辦人 / 夥伴" /></div>
+        <div class="field"><label>你的身分（留紀錄用）</label><input type="text" id="gh-who" placeholder="老闆 / 小龜" /></div>
         <div class="field"><label>倉庫（預設免改）</label><input type="text" id="gh-repo" value="schmidtkaylan39-cpu/alpha-partner-blueprint" /></div>
       </div>
       <div class="field" style="margin-top:8px;">
-        <label>GitHub Fine-Grained Token（僅需該單倉 Contents: Read &amp; Write）</label>
+        <label>GitHub Fine-Grained Token（僅開該單倉 Contents: Read &amp; Write）</label>
         <input type="password" id="gh-token" placeholder="github_pat_... 或 gho_..." />
       </div>
       <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;">
@@ -551,16 +694,16 @@
 
     <div class="box" style="border-color:rgba(245,158,11,.42);">
       <h3 class="a">🔗 方式二（零設定免 Token）：一鍵複製同步碼 ／ JSON 備份還原</h3>
-      <p class="muted" style="margin:4px 0 9px;">不想設 Token 也完全沒問題！改完點「複製同步碼」貼給夥伴，夥伴貼進下方框點「套用同步碼」即可 1 秒完全同步。</p>
+      <p class="muted" style="margin:4px 0 9px;">改完點「複製同步碼」貼群組給對方，對方貼進下方框按「套用同步碼」即可 1 秒同步。</p>
       <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;">
-        <button class="btn btn-amber" onclick="copySyncCode()">📋 複製同步碼貼給夥伴</button>
+        <button class="btn btn-amber" onclick="copySyncCode()">📋 複製同步碼貼給對方</button>
         <button class="btn" onclick="exportJsonFile()">⬇️ 下載 board-data.json</button>
         <button class="btn" onclick="document.getElementById('json-upload').click()">⬆️ 匯入 JSON 檔</button>
         <input type="file" id="json-upload" accept=".json" style="display:none;" onchange="importJsonFile(event)" />
-        <button class="btn btn-rose" onclick="resetToCloudDefault()">♻️ 放棄草稿重載預設</button>
+        <button class="btn btn-rose" onclick="resetToCloudDefault()">♻️ 放棄草稿重載雲端版</button>
       </div>
       <div class="field">
-        <label>貼上夥伴傳來的同步碼或 JSON 內容</label>
+        <label>貼上對方傳來的同步碼或 JSON 內容</label>
         <textarea id="sync-paste-box" style="min-height:66px;" placeholder="把同步碼貼在這裡後按『套用同步碼』..."></textarea>
       </div>
       <div style="margin-top:7px;">
@@ -577,20 +720,22 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const LOCAL_DRAFT_KEY = 'pnl_ops_board_draft_v2';
+  const LOCAL_DRAFT_KEY = 'pnl_ops_board_draft_v3';
   const GH_CFG_KEY = 'pnl_ops_gh_sync_v1';
 
   const FALLBACK_DATA = {
-    version: "2027.01.03-v2",
-    updatedAt: "2027-01-03 00:30",
+    version: "2027.01.03-v3",
+    updatedAt: "2027-01-03 00:36",
     updatedBy: "系統預設",
-    announcement: "本週唯一核心目標：停止再蓋新工具，把火力鎖在「① 實盤防禦帳戶開跑計時（Passivbot 全開 Post-Only）＋ ② 每天發 15 則路線 3/4 海外私訊拿到第 1 單返傭 ＋ ③ PnLAudit.com 與 5 個開源 SEO 倉庫正式上線」。",
+    announcement: "【遠距配合最高原則】老闆臨時想到的點子一律先丟「💡 靈感停放區」，沒轉進下方正式任務前小龜一律不用動！小龜每天只盯自己的 P0（上限 3 件），每件必照「驗收標準」交證據，每天 18:00 用網頁一鍵產出日結貼群組。",
+    coopRules: [],
+    ideas: [],
     categories: [
-      { id: "leads", icon: "📋", name: "採集名單", color: "#10b981", goal: "最快見現金｜路線 3 高頻合約小號（淨留 55%）＋ 路線 4 量化/外匯 EA ＋ SSS 學院/MCN", strategy: "嚴排台灣與所有禁區。優先打路線 3 海外高頻小號與路線 4 量化/FTMO，並複核 46 筆洗淨名單與前 18 大帶單員真人窗口。" },
-      { id: "copy", icon: "🤖", name: "自動跟單", color: "#06b6d4", goal: "立刻啟動官方實盤計時器（30→90 天）｜Passivbot 全開 Post-Only Maker 防禦盤", strategy: "自跑開源 Passivbot v9 全開 Post-Only Maker；API 跟單 CuanBot 1.0x 採混合執行；先跑 1 個小額自有防禦盤，與代理帳號隔離。" },
-      { id: "video", icon: "🎬", name: "短影音製作", color: "#f59e0b", goal: "雙語實盤實驗室｜週更 2–3 支攻海外 YT Shorts ＋ X（不硬追日更）", strategy: "固定 TradingView 乾淨圖表／PnLAudit.com 數據頁，拍 407 組查帳、100 群反指、勝率 70% 為何倒賠；家用寬頻 IP 分 Profile 上傳。" },
-      { id: "seo", icon: "🔍", name: "SEO", color: "#a78bfa", goal: "24 小時自然搜尋＋GEO 抓全球高意圖合約老手進站", strategy: "上線 PnLAudit.com（Cloudflare Pages + sitemap.xml + llms.txt）並發布 5 個開源 GitHub CLI 倉庫灌外鏈。" },
-      { id: "tools", icon: "🧰", name: "7個軟體自動賺錢", color: "#fb7185", goal: "停止再堆新軟體！把現有 10 款零上傳工具接上開放區返傭＋受限區工具聯盟收銀台", strategy: "開放區導 20% 退佣＋Hyperliquid 4%；受限區掛 TradingView/VPS/冷錢包聯盟並輕測 19 U 單次報告。" }
+      { id: "leads", icon: "📋", name: "採集名單", color: "#10b981", goal: "", strategy: "" },
+      { id: "copy", icon: "🤖", name: "自動跟單", color: "#06b6d4", goal: "", strategy: "" },
+      { id: "video", icon: "🎬", name: "短影音製作", color: "#f59e0b", goal: "", strategy: "" },
+      { id: "seo", icon: "🔍", name: "SEO", color: "#a78bfa", goal: "", strategy: "" },
+      { id: "tools", icon: "🧰", name: "7個軟體自動賺錢", color: "#fb7185", goal: "", strategy: "" }
     ],
     tasks: [],
     templates: [],
@@ -621,28 +766,6 @@
     el._t = setTimeout(() => el.classList.remove('show'), 2800);
   }
 
-  function updateSyncBadge() {
-    const pill = document.getElementById('sync-pill');
-    const gh = getGhCfg();
-    pill.classList.remove('local', 'dirty');
-    if (state.localBackend) {
-      pill.classList.add('local');
-      pill.textContent = state.dirty ? '🖥️ 本機儲存中...' : '🖥️ 本機後台即時直存';
-    } else if (state.dirty) {
-      pill.classList.add('dirty');
-      pill.textContent = gh.token ? '🟡 有未同步修改（可點雲端儲存）' : '🟡 已存本機草稿（點同步分享給夥伴）';
-    } else if (gh.token) {
-      pill.classList.add('local');
-      pill.textContent = '☁️ 雙人雲端同步已就緒';
-    } else {
-      pill.textContent = '🌐 線上檢視／本機可自由編輯';
-    }
-    const meta = document.getElementById('meta-updated');
-    if (meta && state.data) {
-      meta.textContent = `最後更新：${state.data.updatedAt || '—'}（${state.data.updatedBy || '團隊'}）`;
-    }
-  }
-
   function getGhCfg() {
     try { return JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}'); } catch { return {}; }
   }
@@ -653,10 +776,38 @@
     return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
   }
 
+  function todayStr() {
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+  }
+
+  function updateSyncBadge() {
+    const pill = document.getElementById('sync-pill');
+    const gh = getGhCfg();
+    pill.classList.remove('local', 'dirty');
+    if (state.localBackend) {
+      pill.classList.add('local');
+      pill.textContent = state.dirty ? '🖥️ 本機儲存中...' : '🖥️ 本機後台即時直存';
+    } else if (state.dirty) {
+      pill.classList.add('dirty');
+      pill.textContent = gh.token ? '🟡 有未同步修改（點同步上雲）' : '🟡 已存本機（點同步分享給對方）';
+    } else if (gh.token) {
+      pill.classList.add('local');
+      pill.textContent = '☁️ 雙人雲端同步就緒';
+    } else {
+      pill.textContent = '🌐 線上版（點右上可編輯同步）';
+    }
+    const meta = document.getElementById('meta-updated');
+    if (meta && state.data) {
+      meta.textContent = `最後更新：${state.data.updatedAt || '—'}（${state.data.updatedBy || '團隊'}）`;
+    }
+  }
+
   async function persistChange(markDirty = true) {
     const gh = getGhCfg();
     state.data.updatedAt = nowStr();
-    state.data.updatedBy = gh.who || (state.localBackend ? '本機後台' : '團隊成員');
+    state.data.updatedBy = gh.who || (state.localBackend ? '老闆本機後台' : '團隊成員');
     try { localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(state.data)); } catch {}
     if (state.localBackend) {
       try {
@@ -677,7 +828,6 @@
   }
 
   async function bootData() {
-    // 1. Check local Python backend first
     try {
       const r = await fetch('/api/board?t=' + Date.now());
       if (r.ok) {
@@ -692,14 +842,12 @@
       }
     } catch {}
 
-    // 2. Fetch shared board-data.json from web root
     let remoteData = null;
     try {
       const r = await fetch('./board-data.json?t=' + Date.now(), { cache: 'no-store' });
       if (r.ok) remoteData = await r.json();
     } catch {}
 
-    // 3. Compare with local browser draft (prefer newer timestamp if user edited locally)
     let localDraft = null;
     try {
       const raw = localStorage.getItem(LOCAL_DRAFT_KEY);
@@ -720,8 +868,12 @@
 
   function renderAll() {
     if (!state.data) return;
+    state.data.coopRules = state.data.coopRules || [];
+    state.data.ideas = state.data.ideas || [];
     document.getElementById('announcement-text').textContent = state.data.announcement || '';
     renderKpis();
+    renderCoopRules();
+    renderIdeas();
     renderP0Focus();
     renderCatTabs();
     renderBoard();
@@ -734,6 +886,7 @@
     const tasks = state.data.tasks || [];
     const done = tasks.filter(t => t.status === 'done').length;
     const p0Open = tasks.filter(t => t.priority === 'P0' && t.status !== 'done').length;
+    const blocked = tasks.filter(t => t.status === 'blocked').length;
     const meAll = tasks.filter(t => t.owner === 'me' || t.owner === 'both');
     const meDone = meAll.filter(t => t.status === 'done').length;
     const pAll = tasks.filter(t => t.owner === 'partner' || t.owner === 'both');
@@ -742,25 +895,65 @@
     document.getElementById('kpi-all').textContent = `${done} / ${tasks.length} 完成`;
     document.getElementById('bar-all').style.width = (tasks.length ? Math.round(done / tasks.length * 100) : 0) + '%';
     document.getElementById('kpi-p0').textContent = `${p0Open} 項未完`;
+    document.getElementById('kpi-blocked').textContent = blocked > 0 ? `🚨 目前有 ${blocked} 項卡關求救！` : '目前無卡關項目｜先清 P0 準沒錯';
     document.getElementById('kpi-me').textContent = `${meDone} / ${meAll.length} 完成`;
     document.getElementById('bar-me').style.width = (meAll.length ? Math.round(meDone / meAll.length * 100) : 0) + '%';
     document.getElementById('kpi-partner').textContent = `${pDone} / ${pAll.length} 完成`;
     document.getElementById('bar-partner').style.width = (pAll.length ? Math.round(pDone / pAll.length * 100) : 0) + '%';
   }
 
+  function renderCoopRules() {
+    const grid = document.getElementById('coop-grid');
+    const rules = state.data.coopRules || [];
+    grid.innerHTML = rules.map((r, i) => `<div class="coop-card">
+      <div class="coop-top">
+        <span class="coop-tag">${esc(r.tag || ('規則 ' + (i+1)))}</span>
+        <div style="display:flex;gap:4px;" class="no-print">
+          <button class="btn btn-xs admin-only" onclick="editCoopRule(${i})">✏️</button>
+          <button class="btn btn-rose btn-xs admin-only" onclick="delCoopRule(${i})">🗑️</button>
+        </div>
+      </div>
+      <b>${esc(r.title)}</b>
+      <p>${esc(r.desc)}</p>
+    </div>`).join('');
+  }
+
+  function renderIdeas() {
+    const list = document.getElementById('idea-list');
+    const ideas = state.data.ideas || [];
+    const catsMap = Object.fromEntries((state.data.categories || []).map(c => [c.id, c]));
+    document.getElementById('idea-count').textContent = `${ideas.length} 則靈感停放中`;
+    if (!ideas.length) {
+      list.innerHTML = `<div class="box muted">目前停放區清空！老闆有新想法隨時打在上面框裡，完全不會干擾小龜今天的主線任務。</div>`;
+      return;
+    }
+    list.innerHTML = ideas.map((it, idx) => {
+      const cat = catsMap[it.category] || { icon: '💡', name: '其他' };
+      return `<div class="idea-item">
+        <div class="idea-txt"><span class="idea-meta">[${esc(cat.icon)} ${esc(cat.name)} · ${esc(it.createdAt || '')}]</span>${esc(it.text)}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
+          <button class="btn btn-green btn-xs" onclick="promoteIdea(${idx})">⬆️ 轉成正式任務</button>
+          <button class="btn btn-rose btn-xs" onclick="deleteIdea(${idx})">🗑️ 淘汰</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
   function renderP0Focus() {
     const list = document.getElementById('p0-list');
     const catsMap = Object.fromEntries((state.data.categories || []).map(c => [c.id, c]));
-    const p0s = (state.data.tasks || []).filter(t => t.priority === 'P0' && t.status !== 'done');
-    if (!p0s.length) {
-      list.innerHTML = `<div class="box" style="grid-column:1/-1;color:#6ee7b7;font-weight:800;">🎉 目前所有 P0 急件已全部清完！可以往 P1 推進或新增下一階段任務。</div>`;
+    const urgent = (state.data.tasks || []).filter(t => (t.priority === 'P0' || t.status === 'blocked') && t.status !== 'done');
+    urgent.sort((a, b) => (b.status === 'blocked' ? 1 : 0) - (a.status === 'blocked' ? 1 : 0));
+    if (!urgent.length) {
+      list.innerHTML = `<div class="box" style="grid-column:1/-1;color:#6ee7b7;font-weight:800;">🎉 目前所有 P0 死線與卡關項目已全部清空！可以往 P1 主線推進。</div>`;
       return;
     }
-    list.innerHTML = p0s.map((t, i) => {
+    list.innerHTML = urgent.map((t, i) => {
       const cat = catsMap[t.category] || { icon: '📌', name: t.category };
-      const ownerLbl = t.owner === 'me' ? '👑 我' : (t.owner === 'partner' ? '⚡ 夥伴' : '🤝 雙方');
-      return `<div class="p0-chip" onclick="openTaskModal('${esc(t.id)}')">
-        <span class="badge b-p0">#${i + 1}</span>
+      const ownerLbl = t.owner === 'me' ? '👑 老闆' : (t.owner === 'partner' ? '🐢 小龜' : '🤝 雙方');
+      const isBlk = t.status === 'blocked';
+      return `<div class="p0-chip" style="${isBlk ? 'border-color:#f43f5e;background:rgba(244,63,94,.12);' : ''}" onclick="openTaskModal('${esc(t.id)}')">
+        <span class="badge ${isBlk ? 'b-blk' : 'b-p0'}">${isBlk ? '🚨 卡關' : '#' + (i + 1)}</span>
         <div style="min-width:0;">
           <b>${esc(t.title)}</b>
           <small>${esc(cat.icon)} ${esc(cat.name)} · ${ownerLbl} · ${esc(t.due || '優先')}</small>
@@ -795,7 +988,7 @@
         if (state.hideDone && t.status === 'done') return false;
         if (state.onlyP0 && t.priority !== 'P0') return false;
         if (q) {
-          const hay = `${t.title} ${t.desc} ${t.note} ${t.due}`.toLowerCase();
+          const hay = `${t.title} ${t.desc} ${t.dod || ''} ${t.proof || ''} ${t.note || ''} ${t.due || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -803,21 +996,27 @@
 
       const cardsHtml = cTasks.length ? cTasks.map(t => {
         const isDone = t.status === 'done';
+        const isBlk = t.status === 'blocked';
+        const missingProof = isDone && !(t.proof && t.proof.trim());
         const prioCls = t.priority === 'P0' ? 'b-p0' : (t.priority === 'P1' ? 'b-p1' : 'b-p2');
         const ownerCls = t.owner === 'me' ? 'b-me' : (t.owner === 'partner' ? 'b-partner' : 'b-both');
-        const ownerTxt = t.owner === 'me' ? '👑 我（創辦人）' : (t.owner === 'partner' ? '⚡ 夥伴' : '🤝 雙方協作');
-        const statusCls = t.status === 'doing' ? 's-doing' : (t.status === 'done' ? 's-done' : (t.status === 'paused' ? 's-paused' : ''));
+        const ownerTxt = t.owner === 'me' ? '👑 老闆（我）' : (t.owner === 'partner' ? '🐢 小龜' : '🤝 雙方協作');
+        const statusCls = t.status === 'doing' ? 's-doing' : (t.status === 'done' ? 's-done' : (t.status === 'blocked' ? 's-blocked' : (t.status === 'paused' ? 's-paused' : '')));
         const safeLink = (t.link && /^https?:\/\//i.test(t.link)) ? `<a class="t-link" href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(t.link)}</a>` : '';
-        return `<div class="task-card ${isDone ? 'is-done' : ''}">
+        return `<div class="task-card ${isDone ? 'is-done' : ''} ${isBlk ? 'is-blocked' : ''}">
           <input class="task-cb" type="checkbox" ${isDone ? 'checked' : ''} onchange="quickToggleDone('${esc(t.id)}', this.checked)" />
           <div class="task-main">
             <div class="task-top">
               <span class="badge ${prioCls}">${esc(t.priority)}</span>
               <span class="badge ${ownerCls}">${ownerTxt}</span>
+              ${isBlk ? `<span class="badge b-blk">🚨 卡關求救</span>` : ''}
               ${t.due ? `<span class="badge b-due">⏱ ${esc(t.due)}</span>` : ''}
               <span class="t-title">${esc(t.title)}</span>
             </div>
             ${t.desc ? `<div class="t-desc">${esc(t.desc)}</div>` : ''}
+            ${t.dod ? `<div class="t-dod"><strong>✅ 驗收標準（怎麼算做完）：</strong>${esc(t.dod)}</div>` : ''}
+            ${t.proof && t.proof.trim() ? `<div class="t-proof"><strong>📎 交付證據：</strong>${esc(t.proof)}</div>` : ''}
+            ${missingProof ? `<div class="t-warn"><span>⚠️ 已勾完成但還沒填「交付證據（數字／連結／截圖）」！</span><button class="btn btn-rose btn-xs no-print" onclick="openTaskModal('${esc(t.id)}')">馬上補填</button></div>` : ''}
             ${safeLink}
             ${t.note ? `<div class="t-note">📝 備註：${esc(t.note)}</div>` : ''}
           </div>
@@ -825,11 +1024,12 @@
             <select class="status-sel ${statusCls}" onchange="quickStatus('${esc(t.id)}', this.value)">
               <option value="todo" ${t.status === 'todo' ? 'selected' : ''}>⬜ 待開始</option>
               <option value="doing" ${t.status === 'doing' ? 'selected' : ''}>🔵 進行中</option>
+              <option value="blocked" ${t.status === 'blocked' ? 'selected' : ''}>🚨 卡關求救</option>
               <option value="done" ${t.status === 'done' ? 'selected' : ''}>✅ 已完成</option>
               <option value="paused" ${t.status === 'paused' ? 'selected' : ''}>⏸️ 暫緩</option>
             </select>
             <div class="task-tools">
-              <button class="btn btn-xs" title="編輯內容與備註" onclick="openTaskModal('${esc(t.id)}')">✏️ 編輯</button>
+              <button class="btn btn-xs" onclick="openTaskModal('${esc(t.id)}')">✏️ 編輯／交證據</button>
               <button class="btn btn-xs admin-only" title="上移" onclick="moveTask('${esc(t.id)}', -1)">↑</button>
               <button class="btn btn-xs admin-only" title="下移" onclick="moveTask('${esc(t.id)}', 1)">↓</button>
             </div>
@@ -892,7 +1092,151 @@
     </div>`).join('');
   }
 
-  // ---- Interactions ----
+  // ---- Idea Inbox Actions ----
+  function addIdea() {
+    const inp = document.getElementById('idea-input');
+    const txt = inp.value.trim();
+    if (!txt) { toast('請輸入靈感內容', true); return; }
+    state.data.ideas = state.data.ideas || [];
+    state.data.ideas.unshift({
+      id: 'idea-' + Date.now(),
+      createdAt: todayStr(),
+      category: document.getElementById('idea-cat').value,
+      text: txt
+    });
+    inp.value = '';
+    persistChange();
+    renderIdeas();
+    toast('💡 已放進停放區！不會打斷小龜手頭工作');
+  }
+
+  function promoteIdea(idx) {
+    const it = (state.data.ideas || [])[idx];
+    if (!it) return;
+    openTaskModal(null, it.category);
+    document.getElementById('f-from-idea').value = it.id;
+    document.getElementById('f-title').value = it.text.slice(0, 48);
+    document.getElementById('f-desc').value = it.text;
+    document.getElementById('f-owner').value = 'partner';
+    document.getElementById('f-prio').value = 'P1';
+    toast('請設定優先級、負責人與驗收標準，儲存後會自動從停放區移出');
+  }
+
+  function deleteIdea(idx) {
+    state.data.ideas.splice(idx, 1);
+    persistChange();
+    renderIdeas();
+    toast('🗑️ 已淘汰該靈感');
+  }
+
+  // ---- Coop Rules Actions ----
+  function addCoopRule() {
+    const tag = window.prompt('規則標籤（例如：防插隊／回報規格）：', '配合原則');
+    if (!tag) return;
+    const title = window.prompt('規則標題：', '');
+    if (!title) return;
+    const desc = window.prompt('詳細說明：', '');
+    state.data.coopRules.push({ id: 'r-' + Date.now(), tag: tag.trim(), title: title.trim(), desc: (desc || '').trim() });
+    persistChange();
+    renderCoopRules();
+  }
+
+  function editCoopRule(idx) {
+    const r = state.data.coopRules[idx];
+    if (!r) return;
+    const title = window.prompt('修改規則標題：', r.title);
+    if (title === null) return;
+    const desc = window.prompt('修改規則說明：', r.desc);
+    if (desc === null) return;
+    r.title = title.trim() || r.title;
+    r.desc = desc.trim();
+    persistChange();
+    renderCoopRules();
+  }
+
+  function delCoopRule(idx) {
+    if (!confirm('確定刪除此配合規則？')) return;
+    state.data.coopRules.splice(idx, 1);
+    persistChange();
+    renderCoopRules();
+  }
+
+  // ---- Xiaogui 18:00 Daily Report Generator ----
+  function openDailyReportModal() {
+    refreshDailyPreview();
+    document.getElementById('daily-modal').classList.add('open');
+  }
+
+  function refreshDailyPreview() {
+    const myTasks = (state.data.tasks || []).filter(t => t.owner === 'partner' || t.owner === 'both');
+    const done = myTasks.filter(t => t.status === 'done');
+    const missingProof = done.filter(t => !(t.proof && t.proof.trim()));
+    const doing = myTasks.filter(t => t.status === 'doing');
+    const blocked = myTasks.filter(t => t.status === 'blocked');
+    const nextP0 = myTasks.filter(t => t.priority === 'P0' && t.status !== 'done').slice(0, 3);
+
+    const banner = document.getElementById('daily-check-banner');
+    if (missingProof.length > 0) {
+      banner.className = 'report-alert';
+      banner.innerHTML = `⚠️ <strong>防漏紅燈提醒：</strong>你有 <strong>${missingProof.length} 項</strong> 已勾選完成但「還沒填交付證據（連結／數字）」：${missingProof.map(x => `「${esc(x.title.slice(0, 22))}」`).join('、')}。建議先按「編輯／交證據」補上再交給老闆！`;
+    } else {
+      banner.className = 'report-ok';
+      banner.innerHTML = `✅ <strong>防漏檢查通過：</strong>已完成 ${done.length} 項、進行中 ${doing.length} 項、卡關 ${blocked.length} 項，所有完成項目均已附證據（無缺漏）。`;
+    }
+
+    const dm = document.getElementById('dr-dm').value || '0';
+    const rep = document.getElementById('dr-reply').value || '0';
+    const lds = document.getElementById('dr-leads').value || '0';
+    const med = (document.getElementById('dr-media').value || '').trim() || '無';
+    const blkTxt = (document.getElementById('dr-block').value || '').trim();
+
+    const lines = [
+      `【🐢 小龜 18:00 每日戰報｜${todayStr()}】`,
+      ``,
+      `📊 一、今日核心量化數字`,
+      `• 海外私訊發送：${dm} 則｜收到回覆：${rep} 位`,
+      `• 複核名單／真人窗口：${lds} 筆`,
+      `• 短影音／SEO 產出：${med}`,
+      ``,
+      `✅ 二、今日已完成（附交付證據）`
+    ];
+    if (done.length) {
+      done.forEach(t => lines.push(`• [${t.priority}] ${t.title}\n  └ 證據：${(t.proof || '').trim() || '⚠️（尚未補填證據）'}`));
+    } else {
+      lines.push(`• （今日暫無勾選結案項）`);
+    }
+
+    lines.push(``, `🔵 三、目前進行中`);
+    if (doing.length) {
+      doing.forEach(t => lines.push(`• [${t.priority}] ${t.title}${t.note ? '（進度：' + t.note + '）' : ''}`));
+    } else {
+      lines.push(`• （無）`);
+    }
+
+    lines.push(``, `🚨 四、卡關求救（需老闆拍板）`);
+    if (blocked.length || blkTxt) {
+      blocked.forEach(t => lines.push(`• [卡關任務] ${t.title}${t.note ? ' — ' + t.note : ''}`));
+      if (blkTxt) lines.push(`• ${blkTxt}`);
+    } else {
+      lines.push(`• 無卡關，明天照表推進`);
+    }
+
+    lines.push(``, `🎯 五、明日 09:30 最優先 P0（Top 3）`);
+    if (nextP0.length) {
+      nextP0.forEach((t, i) => lines.push(`${i + 1}. ${t.title}（截止：${t.due || '優先'}）`));
+    } else {
+      lines.push(`• 所有 P0 已清空，明天請老闆從 P1 或靈感停放區指派下一批！`);
+    }
+
+    document.getElementById('dr-preview').value = lines.join('\n');
+  }
+
+  function copyDailyReport() {
+    const txt = document.getElementById('dr-preview').value;
+    copyText(txt, null, '✅ 已複製 18:00 標準日結！直接貼到群組給老闆即可');
+  }
+
+  // ---- Board Interactions ----
   function toggleAdminMode() {
     state.adminMode = !state.adminMode;
     document.body.classList.toggle('admin-mode', state.adminMode);
@@ -911,7 +1255,16 @@
     state.ownerFilter = owner;
     document.querySelectorAll('.f-pill[data-owner]').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
+    else {
+      const target = document.querySelector(`.f-pill[data-owner="${owner}"]`);
+      if (target) target.classList.add('active');
+    }
     renderBoard();
+  }
+
+  function quickFilterXiaogui() {
+    setOwnerFilter('partner', null);
+    document.getElementById('board-section').scrollIntoView({ behavior: 'smooth' });
   }
 
   function toggleHideDone(btn) {
@@ -939,6 +1292,9 @@
     t.status = checked ? 'done' : 'todo';
     persistChange();
     renderAll();
+    if (checked && !(t.proof && t.proof.trim())) {
+      toast('⚠️ 已勾完成！別忘了點「編輯／交證據」補上數字或連結喔', true);
+    }
   }
 
   function quickStatus(id, val) {
@@ -947,6 +1303,7 @@
     t.status = val;
     persistChange();
     renderAll();
+    if (val === 'blocked') toast('🚨 已標記卡關並置頂！建議同步在備註寫清楚卡點與建議選項');
   }
 
   function moveTask(id, delta) {
@@ -963,7 +1320,7 @@
   }
 
   function editAnnouncement() {
-    const next = window.prompt('修改頂部本週核心公告：', state.data.announcement || '');
+    const next = window.prompt('修改頂部核心公告：', state.data.announcement || '');
     if (next === null) return;
     state.data.announcement = next.trim();
     persistChange();
@@ -978,7 +1335,6 @@
     state.data.redlines.push(txt.trim());
     persistChange();
     renderRedlines();
-    toast('已新增紅線提醒');
   }
 
   function editRedline(idx) {
@@ -1003,14 +1359,17 @@
     const sel = document.getElementById('f-cat');
     sel.innerHTML = (state.data.categories || []).map(c => `<option value="${esc(c.id)}">${esc(c.icon)} ${esc(c.name)}</option>`).join('');
     const t = taskId ? (state.data.tasks || []).find(x => x.id === taskId) : null;
-    document.getElementById('task-modal-title').textContent = t ? '✏️ 編輯任務內容' : '➕ 新增任務';
+    document.getElementById('task-modal-title').textContent = t ? '✏️ 編輯任務／填交付證據' : '➕ 新增正式任務';
     document.getElementById('f-id').value = t ? t.id : '';
+    document.getElementById('f-from-idea').value = '';
     sel.value = t ? t.category : (presetCat || (state.activeCat !== 'all' ? state.activeCat : (state.data.categories[0]?.id || 'leads')));
-    document.getElementById('f-owner').value = t ? t.owner : 'me';
+    document.getElementById('f-owner').value = t ? t.owner : 'partner';
     document.getElementById('f-prio').value = t ? t.priority : 'P0';
     document.getElementById('f-status').value = t ? t.status : 'todo';
     document.getElementById('f-title').value = t ? t.title : '';
     document.getElementById('f-desc').value = t ? (t.desc || '') : '';
+    document.getElementById('f-dod').value = t ? (t.dod || '') : '';
+    document.getElementById('f-proof').value = t ? (t.proof || '') : '';
     document.getElementById('f-due').value = t ? (t.due || '') : '本週內';
     document.getElementById('f-link').value = t ? (t.link || '') : '';
     document.getElementById('f-note').value = t ? (t.note || '') : '';
@@ -1022,6 +1381,7 @@
     const title = document.getElementById('f-title').value.trim();
     if (!title) { toast('請填寫任務標題', true); return; }
     const id = document.getElementById('f-id').value;
+    const fromIdeaId = document.getElementById('f-from-idea').value;
     const obj = {
       id: id || ('t-' + Date.now()),
       category: document.getElementById('f-cat').value,
@@ -1030,6 +1390,8 @@
       status: document.getElementById('f-status').value,
       title,
       desc: document.getElementById('f-desc').value.trim(),
+      dod: document.getElementById('f-dod').value.trim(),
+      proof: document.getElementById('f-proof').value.trim(),
       due: document.getElementById('f-due').value.trim(),
       link: document.getElementById('f-link').value.trim(),
       note: document.getElementById('f-note').value.trim()
@@ -1038,10 +1400,14 @@
     const idx = state.data.tasks.findIndex(x => x.id === obj.id);
     if (idx >= 0) state.data.tasks[idx] = obj;
     else state.data.tasks.unshift(obj);
+
+    if (fromIdeaId) {
+      state.data.ideas = (state.data.ideas || []).filter(x => x.id !== fromIdeaId);
+    }
     persistChange();
     renderAll();
     closeModal('task-modal');
-    toast(idx >= 0 ? '✅ 已更新任務' : '✅ 已新增任務');
+    toast(fromIdeaId ? '✅ 已從靈感停放區轉為正式任務！' : (idx >= 0 ? '✅ 已更新任務' : '✅ 已新增任務'));
   }
 
   function deleteEditingTask() {
@@ -1118,7 +1484,7 @@
   // ---- Sync / Backend Functions ----
   function openSyncModal() {
     const gh = getGhCfg();
-    document.getElementById('gh-who').value = gh.who || '創辦人';
+    document.getElementById('gh-who').value = gh.who || '老闆';
     document.getElementById('gh-repo').value = gh.repo || 'schmidtkaylan39-cpu/alpha-partner-blueprint';
     document.getElementById('gh-token').value = gh.token || '';
     document.getElementById('sync-modal').classList.add('open');
@@ -1136,17 +1502,13 @@
   }
 
   async function quickSaveCloudOrLocal() {
-    if (state.localBackend) {
-      await publishFromLocal();
-    } else if (getGhCfg().token) {
-      await pushToGitHubApi();
-    } else {
-      openSyncModal();
-    }
+    if (state.localBackend) await publishFromLocal();
+    else if (getGhCfg().token) await pushToGitHubApi();
+    else openSyncModal();
   }
 
   async function publishFromLocal() {
-    toast('🚀 正在寫回本機並發布至線上夥伴頁...');
+    toast('🚀 正在寫回本機並發布給小龜...');
     try {
       const r = await fetch('/api/publish', {
         method: 'POST',
@@ -1180,10 +1542,7 @@
       toast('☁️ 正在寫入雲端 board-data.json...');
       let sha = undefined;
       const getRes = await fetch(apiUrl + '?ref=main&t=' + Date.now(), { headers });
-      if (getRes.ok) {
-        const meta = await getRes.json();
-        sha = meta.sha;
-      }
+      if (getRes.ok) sha = (await getRes.json()).sha;
       state.data.updatedAt = nowStr();
       state.data.updatedBy = gh.who || '團隊成員';
       const jsonText = JSON.stringify(state.data, null, 2) + '\n';
@@ -1198,16 +1557,11 @@
           ...(sha ? { sha } : {})
         })
       });
-      if (!putRes.ok) {
-        const err = await putRes.text();
-        toast('❌ 雲端儲存失敗：' + putRes.status, true);
-        console.error(err);
-        return;
-      }
+      if (!putRes.ok) { toast('❌ 雲端儲存失敗：' + putRes.status, true); return; }
       localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(state.data));
       state.dirty = false;
       updateSyncBadge();
-      toast('✅ 已同步到雲端！夥伴約 30–60 秒重整即看到最新版');
+      toast('✅ 已同步到雲端！對方 30–60 秒重整即看到最新版');
     } catch (e) {
       toast('❌ 網路錯誤：' + e.message, true);
     }
@@ -1223,8 +1577,7 @@
         });
         if (r.ok) {
           const j = await r.json();
-          const raw = decodeURIComponent(escape(atob(j.content.replace(/\n/g, ''))));
-          remote = JSON.parse(raw);
+          remote = JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, '')))));
         }
       }
       if (!remote) {
@@ -1239,15 +1592,12 @@
         renderAll();
         toast('🔄 已拉取雲端最新內容！');
       }
-    } catch (e) {
-      toast('拉取失敗：' + e.message, true);
-    }
+    } catch (e) { toast('拉取失敗：' + e.message, true); }
   }
 
   function copySyncCode() {
-    const raw = JSON.stringify(state.data);
-    const code = 'PNLBOARD:' + btoa(unescape(encodeURIComponent(raw)));
-    copyText(code, null, '✅ 已複製同步碼！貼到 LINE/TG 給夥伴貼上即可同步');
+    const code = 'PNLBOARD:' + btoa(unescape(encodeURIComponent(JSON.stringify(state.data))));
+    copyText(code, null, '✅ 已複製同步碼！貼到群組讓對方套用即可同步');
   }
 
   function applySyncCode() {
@@ -1263,10 +1613,8 @@
       persistChange(true);
       renderAll();
       closeModal('sync-modal');
-      toast('✅ 已成功套用夥伴同步內容！');
-    } catch (e) {
-      toast('❌ 同步碼格式錯誤：' + e.message, true);
-    }
+      toast('✅ 已套用最新同步內容！');
+    } catch (e) { toast('❌ 同步碼格式錯誤：' + e.message, true); }
   }
 
   function exportJsonFile() {
@@ -1315,22 +1663,6 @@
     } else {
       window.prompt('請手動複製：', txt);
     }
-  }
-
-  function copyReport() {
-    const catsMap = Object.fromEntries((state.data.categories || []).map(c => [c.id, c]));
-    const lines = [`【PnL Audit 五大線最新進度回報｜${state.data.updatedAt || nowStr()}】`];
-    (state.data.categories || []).forEach(c => {
-      const ts = (state.data.tasks || []).filter(t => t.category === c.id);
-      const done = ts.filter(t => t.status === 'done').length;
-      lines.push(`\n${c.icon} ${c.name}（${done}/${ts.length} 完成）`);
-      ts.forEach(t => {
-        const st = t.status === 'done' ? '[已完成]' : (t.status === 'doing' ? '[進行中]' : '[待開始]');
-        const ow = t.owner === 'me' ? '我' : (t.owner === 'partner' ? '夥伴' : '雙方');
-        lines.push(`  - ${st} [${t.priority}|${ow}] ${t.title}${t.note ? '（備註：' + t.note + '）' : ''}`);
-      });
-    });
-    copyText(lines.join('\n'), null, '✅ 已複製五大線進度回報！');
   }
 
   // ---- Revenue Calculator ----
