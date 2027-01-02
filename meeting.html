@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>PnLAudit 老闆 × 小龜 遠距作戰後台（五大業務分類｜靈感停放區｜18:00 防漏日結）</title>
+  <title>PnLAudit 老闆 × 🐢小龜 作戰後台</title>
   <style>
     :root {
       --bg: #070b14; --card: #0e1626; --inset: #080d18; --border: #1e2d47;
@@ -12,308 +12,237 @@
       --green: #10b981; --amber: #f59e0b; --rose: #f43f5e; --cyan: #06b6d4; --purple: #a78bfa;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.55; -webkit-font-smoothing: antialiased;
+      line-height: 1.48; font-size: 13.5px; -webkit-font-smoothing: antialiased;
     }
     .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
-    /* Header */
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(7, 11, 20, 0.95); backdrop-filter: blur(10px);
+      background: rgba(7, 11, 20, 0.96); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      max-width: 1160px; margin: 0 auto; padding: 10px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      max-width: 1120px; margin: 0 auto; padding: 9px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 15px; color: #fff; }
-    .logo { background: linear-gradient(135deg, #10b981, #06b6d4); color: #041016; font-size: 11px; padding: 4px 8px; border-radius: 6px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 14.5px; color: #fff; }
+    .logo { background: linear-gradient(135deg, #10b981, #06b6d4); color: #041016; font-size: 11px; padding: 3px 7px; border-radius: 6px; }
     .sync-pill {
-      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-      background: rgba(6,182,212,.14); border: 1px solid rgba(6,182,212,.38); color: #67e8f9;
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: rgba(6,182,212,.14); border: 1px solid rgba(6,182,212,.36); color: #67e8f9;
     }
     .sync-pill.local { background: rgba(16,185,129,.16); border-color: rgba(16,185,129,.45); color: #6ee7b7; }
     .sync-pill.dirty { background: rgba(245,158,11,.18); border-color: rgba(245,158,11,.48); color: #fcd34d; }
 
     .nav-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .btn {
-      font-family: inherit; font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 8px;
+      font-family: inherit; font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 8px;
       border: 1px solid var(--border); background: #101b30; color: #dbe7f7; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px; transition: all .15s;
+      display: inline-flex; align-items: center; gap: 4px; transition: all .14s;
     }
-    .btn:hover { background: #172744; border-color: #365280; color: #fff; }
+    .btn:hover { background: #182947; color: #fff; }
     .btn-green { background: var(--green); border-color: var(--green); color: #03150e; }
-    .btn-green:hover { background: #34d399; border-color: #34d399; color: #03150e; }
-    .btn-amber { background: rgba(245,158,11,.18); border-color: rgba(245,158,11,.5); color: #fcd34d; }
-    .btn-amber.active { background: var(--amber); border-color: var(--amber); color: #1a1002; }
-    .btn-cyan { background: rgba(6,182,212,.16); border-color: rgba(6,182,212,.48); color: #67e8f9; }
+    .btn-amber { background: rgba(245,158,11,.18); border-color: rgba(245,158,11,.48); color: #fcd34d; }
+    .btn-amber.active { background: var(--amber); color: #1a1002; }
+    .btn-cyan { background: rgba(6,182,212,.16); border-color: rgba(6,182,212,.45); color: #67e8f9; }
     .btn-purple { background: rgba(167,139,250,.18); border-color: rgba(167,139,250,.5); color: #ddd6fe; }
     .btn-rose { background: rgba(244,63,94,.14); border-color: rgba(244,63,94,.42); color: #fda4af; }
-    .btn-xs { font-size: 11px; padding: 4px 8px; border-radius: 6px; }
+    .btn-xs { font-size: 11px; padding: 3px 7px; border-radius: 6px; }
 
-    main { max-width: 1160px; margin: 0 auto; padding: 18px 18px 72px; display: flex; flex-direction: column; gap: 15px; }
+    main { max-width: 1120px; margin: 0 auto; padding: 14px 16px 64px; display: flex; flex-direction: column; gap: 12px; }
     .card {
-      background: linear-gradient(180deg, rgba(16, 26, 44, 0.9), rgba(10, 16, 29, 0.98));
-      border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      background: linear-gradient(180deg, rgba(15, 25, 42, 0.92), rgba(10, 16, 29, 0.98));
+      border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px;
     }
-    .c-green { border-color: rgba(16,185,129,.42); }
-    .c-cyan { border-color: rgba(6,182,212,.42); }
-    .c-amber { border-color: rgba(245,158,11,.42); }
-    .c-rose { border-color: rgba(244,63,94,.42); }
-    .c-purple { border-color: rgba(167,139,250,.44); }
+    .c-green { border-color: rgba(16,185,129,.4); }
+    .c-cyan { border-color: rgba(6,182,212,.4); }
+    .c-amber { border-color: rgba(245,158,11,.4); }
+    .c-rose { border-color: rgba(244,63,94,.4); }
+    .c-purple { border-color: rgba(167,139,250,.4); }
 
-    h1 { font-size: clamp(20px, 2.8vw, 27px); font-weight: 900; color: #fff; line-height: 1.3; }
-    h2 { font-size: 16.5px; font-weight: 900; color: #fff; }
-    h3 { font-size: 14px; font-weight: 800; color: #fff; }
-    .muted { color: var(--muted); font-size: 13px; }
+    h2 { font-size: 15px; font-weight: 900; color: #fff; }
+    h3 { font-size: 13.5px; font-weight: 800; color: #fff; }
+    .muted { color: var(--muted); font-size: 12.2px; }
     .g { color: #34d399; } .c { color: #22d3ee; } .a { color: #fbbf24; } .r { color: #fb7185; } .p { color: #c4b5fd; }
 
-    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 900px) { .g4 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 700px) { .g2, .g4 { grid-template-columns: 1fr; } .card { padding: 14px; } }
+    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 860px) { .g4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .g2, .g4 { grid-template-columns: 1fr; } }
 
-    .box { background: var(--inset); border: 1px solid var(--border); border-radius: 11px; padding: 12px 13px; }
-    .kpi-l { font-size: 11.5px; color: var(--muted); font-weight: 700; }
-    .kpi-v { font-size: 20px; font-weight: 900; margin: 2px 0; }
-    .kpi-s { font-size: 11px; color: var(--dim); }
-    .prog-wrap { height: 6px; background: #0a1222; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin-top: 6px; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4); transition: width .2s ease; }
-
-    .announce {
-      margin-top: 11px; padding: 11px 13px; border-radius: 10px;
-      background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.35);
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-      font-size: 13px; color: #d1fae5;
-    }
-
-    /* Admin Mode */
     .admin-bar {
-      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      padding: 11px 14px; border-radius: 11px;
-      background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.48); color: #fde68a; font-size: 12.6px;
+      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding: 9px 13px; border-radius: 10px;
+      background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.48); color: #fde68a; font-size: 12.2px;
     }
     body.admin-mode .admin-bar { display: flex; }
     .admin-only { display: none !important; }
     body.admin-mode .admin-only { display: inline-flex !important; }
 
-    /* Remote Coop Rules */
-    .coop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 11px; }
-    @media (max-width: 780px) { .coop-grid { grid-template-columns: 1fr; } }
-    .coop-card {
-      background: var(--inset); border: 1px solid rgba(167,139,250,.32); border-radius: 11px;
-      padding: 12px 13px; display: flex; flex-direction: column; gap: 5px;
-    }
-    .coop-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .coop-tag {
-      font-size: 10.8px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
-      background: rgba(167,139,250,.18); color: #ddd6fe;
-    }
-    .coop-card b { font-size: 13.4px; color: #fff; }
-    .coop-card p { font-size: 12.3px; color: #cbd5e1; line-height: 1.55; }
+    /* Compact KPI + Rhythm Strip */
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 760px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kbox { background: var(--inset); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+    .kbox .kl { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .kbox .kv { font-size: 18px; font-weight: 900; margin-top: 1px; }
 
-    /* Idea Inbox (Parking Lot) */
-    .idea-input-row {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+    .rhythm-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
     }
-    .idea-input-row input, .idea-input-row select {
-      background: #060a14; border: 1px solid #2b3f63; color: #fff;
-      border-radius: 9px; padding: 8px 11px; font-size: 13px; font-family: inherit; outline: none;
+    @media (max-width: 820px) { .rhythm-strip { grid-template-columns: repeat(2, 1fr); } }
+    .r-pill {
+      background: rgba(167,139,250,.08); border: 1px solid rgba(167,139,250,.32); border-radius: 9px;
+      padding: 8px 10px; font-size: 12px;
     }
-    .idea-input-row input { flex: 1; min-width: 220px; }
-    .idea-input-row input:focus { border-color: #f59e0b; }
-    .idea-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+    .r-pill b { display: block; color: #ddd6fe; font-size: 11.5px; margin-bottom: 2px; }
+    .r-pill span { color: #e2e8f0; font-weight: 700; }
+
+    /* Idea Inbox */
+    .idea-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .idea-row input, .idea-row select {
+      background: #060a14; border: 1px solid #2b3f63; color: #fff; border-radius: 8px;
+      padding: 7px 10px; font-size: 12.5px; font-family: inherit; outline: none;
+    }
+    .idea-row input { flex: 1; min-width: 200px; }
+    .idea-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
     .idea-item {
-      background: rgba(245,158,11,.06); border: 1px solid rgba(245,158,11,.28); border-radius: 10px;
-      padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(245,158,11,.06); border: 1px solid rgba(245,158,11,.26); border-radius: 8px;
+      padding: 7px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12.4px; color: #fef3c7;
     }
-    .idea-txt { font-size: 12.8px; color: #fef3c7; flex: 1; min-width: 200px; }
-    .idea-meta { font-size: 11px; color: #fbbf24; margin-right: 6px; font-weight: 800; }
 
-    /* P0 Focus Strip */
-    .p0-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
-    @media (max-width: 780px) { .p0-grid { grid-template-columns: 1fr; } }
+    /* Urgent P0 Chips */
+    .p0-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
+    @media (max-width: 740px) { .p0-grid { grid-template-columns: 1fr; } }
     .p0-chip {
-      background: var(--inset); border: 1px solid rgba(244,63,94,.34); border-radius: 10px; padding: 10px 12px;
-      display: flex; align-items: flex-start; gap: 9px; cursor: pointer; transition: border-color .15s;
+      background: var(--inset); border: 1px solid rgba(244,63,94,.34); border-radius: 9px;
+      padding: 8px 10px; display: flex; align-items: center; gap: 8px; cursor: pointer;
     }
-    .p0-chip:hover { border-color: rgba(244,63,94,.72); }
-    .p0-chip b { display: block; font-size: 13px; color: #fff; margin-bottom: 2px; }
-    .p0-chip small { font-size: 11.5px; color: var(--muted); }
+    .p0-chip:hover { border-color: rgba(244,63,94,.75); }
+    .p0-chip b { font-size: 12.8px; color: #fff; }
+    .p0-chip small { display: block; font-size: 11px; color: var(--muted); }
 
-    /* Category Tabs & Filter Bar */
-    .cat-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    /* Tabs & Filters */
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .cat-tab {
       background: var(--inset); border: 1px solid #283c5e; color: var(--muted);
-      padding: 8px 12px; border-radius: 10px; font-size: 12.8px; font-weight: 800;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all .15s;
+      padding: 6px 10px; border-radius: 9px; font-size: 12.4px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
     }
-    .cat-tab:hover { color: #fff; border-color: #466699; }
     .cat-tab.active { background: rgba(16,185,129,.18); border-color: var(--green); color: #fff; }
-    .cat-cnt {
-      font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 999px;
-      background: rgba(148,163,184,.16); color: #cbd5e1;
-    }
+    .cat-cnt { font-size: 10.5px; padding: 1px 5px; border-radius: 999px; background: rgba(148,163,184,.16); color: #cbd5e1; }
     .cat-tab.active .cat-cnt { background: rgba(16,185,129,.3); color: #6ee7b7; }
 
-    .filters {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--border);
-    }
-    .f-pill {
-      background: var(--inset); border: 1px solid var(--border); color: var(--muted);
-      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); }
+    .f-pill { background: var(--inset); border: 1px solid var(--border); color: var(--muted); padding: 4px 9px; border-radius: 999px; font-size: 11.8px; font-weight: 700; cursor: pointer; }
     .f-pill.active { background: rgba(6,182,212,.18); border-color: var(--cyan); color: #67e8f9; }
-    .search-input {
-      margin-left: auto; min-width: 185px; background: var(--inset); border: 1px solid var(--border);
-      color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 12.5px; outline: none;
-    }
-    .search-input:focus { border-color: var(--cyan); }
+    .search-input { margin-left: auto; min-width: 150px; background: var(--inset); border: 1px solid var(--border); color: #fff; padding: 5px 9px; border-radius: 8px; font-size: 12px; outline: none; }
 
-    /* Category Section & Task Cards */
-    .cat-group { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    /* Compact Task List */
+    .cat-group { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
     .cat-head {
-      background: rgba(11, 19, 34, 0.92); border: 1px solid var(--border); border-left: 4px solid var(--green);
-      border-radius: 11px; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px;
+      background: #0b1323; border: 1px solid var(--border); border-left: 4px solid var(--green);
+      border-radius: 9px; padding: 8px 11px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .cat-head-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .cat-goal { font-size: 12.6px; font-weight: 800; color: #e2e8f0; }
-    .cat-strat { font-size: 12.2px; color: var(--muted); }
+    .cat-head-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+    .cat-goal { font-size: 12px; color: var(--muted); }
 
-    .task-list { display: flex; flex-direction: column; gap: 8px; }
     .task-card {
-      background: var(--inset); border: 1px solid var(--border); border-radius: 11px;
-      padding: 12px 13px; display: flex; align-items: flex-start; gap: 11px;
-      transition: border-color .15s, background .15s;
+      background: var(--inset); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 11px; display: flex; align-items: flex-start; gap: 9px;
     }
     .task-card:hover { border-color: #344d77; }
-    .task-card.is-done { border-color: rgba(16,185,129,.42); background: rgba(16,185,129,.05); opacity: 0.9; }
+    .task-card.is-done { border-color: rgba(16,185,129,.4); background: rgba(16,185,129,.05); opacity: 0.85; }
     .task-card.is-blocked { border-color: rgba(244,63,94,.72); background: rgba(244,63,94,.08); }
     .task-card.is-done .t-title { text-decoration: line-through; color: #86efac; }
-    .task-cb { margin-top: 3px; width: 18px; height: 18px; accent-color: #10b981; cursor: pointer; flex-shrink: 0; }
-    .task-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-    .task-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .t-title { font-size: 13.8px; font-weight: 800; color: #fff; }
-    .t-desc { font-size: 12.4px; color: #cbd5e1; line-height: 1.55; white-space: pre-wrap; }
-    .t-dod {
-      font-size: 12px; color: #a5f3fc; background: rgba(6,182,212,.08);
-      border: 1px solid rgba(6,182,212,.26); border-radius: 7px; padding: 5px 9px;
-    }
-    .t-proof {
-      font-size: 12px; color: #86efac; background: rgba(16,185,129,.09);
-      border: 1px solid rgba(16,185,129,.32); border-radius: 7px; padding: 5px 9px;
-    }
-    .t-warn {
-      font-size: 11.8px; font-weight: 800; color: #fda4af; background: rgba(244,63,94,.12);
-      border: 1px solid rgba(244,63,94,.42); border-radius: 7px; padding: 5px 9px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .t-note {
-      font-size: 12px; color: #fde68a; background: rgba(245,158,11,.08);
-      border: 1px solid rgba(245,158,11,.25); border-radius: 7px; padding: 5px 9px;
-    }
-    .t-link { font-size: 11.8px; color: #38bdf8; text-decoration: none; word-break: break-all; }
-    .t-link:hover { text-decoration: underline; }
+    .task-cb { margin-top: 2px; width: 17px; height: 17px; accent-color: #10b981; cursor: pointer; flex-shrink: 0; }
+    .task-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .task-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .t-title { font-size: 13.4px; font-weight: 800; color: #fff; }
+    .t-dod { font-size: 11.8px; color: #a5f3fc; }
+    .t-proof { font-size: 11.8px; color: #86efac; }
+    .t-warn { font-size: 11.5px; font-weight: 800; color: #fda4af; }
+    .t-more { margin-top: 2px; }
+    .t-more summary { font-size: 11.2px; color: var(--dim); cursor: pointer; user-select: none; }
+    .t-more summary:hover { color: #cbd5e1; }
+    .t-more-body { margin-top: 5px; padding: 7px 9px; border-radius: 7px; background: #060a14; border: 1px solid #1b2840; font-size: 12px; color: #cbd5e1; display: flex; flex-direction: column; gap: 4px; }
+    .t-link { color: #38bdf8; text-decoration: none; word-break: break-all; }
 
-    .badge { font-size: 10.8px; font-weight: 900; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+    .badge { font-size: 10.5px; font-weight: 900; padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
     .b-p0 { background: rgba(244,63,94,.2); color: #fda4af; border: 1px solid rgba(244,63,94,.42); }
     .b-p1 { background: rgba(245,158,11,.18); color: #fcd34d; border: 1px solid rgba(245,158,11,.4); }
-    .b-p2 { background: rgba(100,116,139,.25); color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); }
+    .b-p2 { background: rgba(100,116,139,.25); color: #cbd5e1; }
     .b-me { background: rgba(16,185,129,.16); color: #6ee7b7; }
     .b-partner { background: rgba(6,182,212,.16); color: #67e8f9; }
     .b-both { background: rgba(167,139,250,.18); color: #ddd6fe; }
     .b-due { background: #131f36; color: #94a3b8; }
-    .b-blk { background: rgba(244,63,94,.25); color: #fecdd3; border: 1px solid rgba(244,63,94,.55); }
+    .b-blk { background: rgba(244,63,94,.28); color: #fecdd3; }
 
-    .task-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; shrink: 0; }
+    .task-side { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; shrink: 0; }
     .status-sel {
       background: #0d1629; border: 1px solid #2b3f63; color: #e2e8f0;
-      font-size: 11.5px; font-weight: 700; padding: 4px 7px; border-radius: 7px; cursor: pointer;
+      font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 6px; cursor: pointer;
     }
     .status-sel.s-doing { border-color: #06b6d4; color: #67e8f9; }
     .status-sel.s-done { border-color: #10b981; color: #6ee7b7; }
     .status-sel.s-blocked { border-color: #f43f5e; color: #fda4af; }
-    .status-sel.s-paused { border-color: #64748b; color: #94a3b8; }
-    .task-tools { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
 
-    /* Templates & Redlines */
-    .tpl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-top: 10px; }
-    @media (max-width: 760px) { .tpl-grid { grid-template-columns: 1fr; } }
-    .tpl-card { background: var(--inset); border: 1px solid var(--border); border-radius: 11px; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
-    .tpl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .tpl-pre {
-      background: #050811; border: 1px solid #1b2840; border-radius: 8px; padding: 9px 10px;
-      font-size: 12px; color: #dbe7f7; white-space: pre-wrap; line-height: 1.5; font-family: inherit;
+    /* Collapsible Toolboxes */
+    details.box-acc {
+      background: linear-gradient(180deg, rgba(15, 25, 42, 0.9), rgba(10, 16, 29, 0.98));
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px 15px;
     }
-    .red-list { display: flex; flex-direction: column; gap: 7px; margin-top: 9px; }
-    .red-item {
-      background: rgba(244,63,94,.07); border: 1px solid rgba(244,63,94,.3); border-radius: 9px;
-      padding: 9px 12px; font-size: 12.6px; color: #fecdd3; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    details.box-acc summary {
+      font-size: 14px; font-weight: 900; color: #fff; cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
+    details.box-acc summary::-webkit-details-marker { display: none; }
+    details.box-acc[open] summary { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .acc-hint { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    .tpl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 740px) { .tpl-grid { grid-template-columns: 1fr; } }
+    .tpl-card { background: var(--inset); border: 1px solid var(--border); border-radius: 9px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .tpl-pre { background: #050811; border: 1px solid #1b2840; border-radius: 7px; padding: 8px 9px; font-size: 11.8px; color: #dbe7f7; white-space: pre-wrap; font-family: inherit; }
+    .red-item { background: rgba(244,63,94,.07); border: 1px solid rgba(244,63,94,.3); border-radius: 8px; padding: 7px 10px; font-size: 12.2px; color: #fecdd3; display: flex; justify-content: space-between; gap: 8px; }
 
     /* Modals */
     .modal-bg {
       position: fixed; inset: 0; z-index: 90; background: rgba(2, 6, 14, 0.8); backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
+      display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto;
-      background: #0e1626; border: 1px solid #304973; border-radius: 16px; padding: 20px;
-      display: flex; flex-direction: column; gap: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.6);
+      width: 100%; max-width: 600px; max-height: 92vh; overflow-y: auto;
+      background: #0e1626; border: 1px solid #304973; border-radius: 15px; padding: 18px;
+      display: flex; flex-direction: column; gap: 10px;
     }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 12px; font-weight: 800; color: #cbd5e1; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11.8px; font-weight: 800; color: #cbd5e1; }
     .field input, .field select, .field textarea {
       width: 100%; background: #070c17; border: 1px solid #2b3f63; color: #fff;
-      border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 13px; outline: none;
+      border-radius: 8px; padding: 7px 10px; font-family: inherit; font-size: 12.8px; outline: none;
     }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: #06b6d4; }
-    .field textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
-    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border); }
-
-    .report-alert {
-      padding: 10px 12px; border-radius: 10px; font-size: 12.4px;
-      background: rgba(244,63,94,.12); border: 1px solid rgba(244,63,94,.45); color: #fecdd3;
-    }
-    .report-ok {
-      padding: 10px 12px; border-radius: 10px; font-size: 12.4px;
-      background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.42); color: #a7f3d0;
-    }
+    .field textarea { min-height: 68px; resize: vertical; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 7px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border); }
+    .report-alert { padding: 8px 10px; border-radius: 8px; font-size: 12px; background: rgba(244,63,94,.12); border: 1px solid rgba(244,63,94,.45); color: #fecdd3; }
+    .report-ok { padding: 8px 10px; border-radius: 8px; font-size: 12px; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.42); color: #a7f3d0; }
 
     .toast {
-      position: fixed; bottom: 20px; right: 20px; z-index: 100;
+      position: fixed; bottom: 18px; right: 18px; z-index: 100;
       background: #0d2a20; border: 1px solid #10b981; color: #d1fae5;
-      padding: 10px 15px; border-radius: 10px; font-size: 12.8px; font-weight: 800;
-      box-shadow: 0 10px 30px rgba(0,0,0,.45); opacity: 0; transform: translateY(10px);
-      pointer-events: none; transition: all .2s ease;
+      padding: 9px 14px; border-radius: 9px; font-size: 12.4px; font-weight: 800;
+      opacity: 0; transform: translateY(8px); pointer-events: none; transition: all .2s;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Calc compact */
-    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 11px; }
-    .pbtn {
-      background: var(--inset); border: 1px solid #2d4266; color: var(--text);
-      padding: 5px 10px; border-radius: 8px; font-size: 11.8px; font-weight: 800; cursor: pointer;
-    }
-    .pbtn.active, .pbtn:hover { background: rgba(16,185,129,.16); border-color: var(--green); color: #6ee7b7; }
-    .srow { background: var(--inset); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
-    .shead { display: flex; justify-content: space-between; font-size: 11.8px; font-weight: 700; margin-bottom: 4px; }
-    input[type="range"] { width: 100%; accent-color: #10b981; cursor: pointer; }
-
-    @media print {
-      header, .admin-bar, .filters, .task-tools, .modal-bg, .no-print { display: none !important; }
-      body { background: #fff; color: #111; }
-      .card, .box, .task-card, .cat-head, .tpl-card, .coop-card { background: #fff !important; border-color: #cbd5e1 !important; color: #111 !important; }
-      h1, h2, h3, .t-title, .coop-card b { color: #0f172a !important; }
-      .t-desc, .muted, .cat-strat, .coop-card p { color: #334155 !important; }
-    }
+    .srow { background: var(--inset); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; }
+    .shead { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; }
+    input[type="range"] { width: 100%; accent-color: #10b981; }
   </style>
 </head>
 <body>
@@ -321,398 +250,243 @@
 <header class="no-print">
   <div class="nav">
     <div class="brand">
-      <span class="logo">PNL OPS</span>
-      <span>老闆 × 🐢 小龜 遠距後台</span>
-      <span class="sync-pill" id="sync-pill">載入中...</span>
+      <span class="logo">PNL</span>
+      <span>老闆 × 🐢小龜 作戰後台</span>
+      <span class="sync-pill" id="sync-pill">載入中</span>
     </div>
     <div class="nav-actions">
-      <button class="btn btn-purple" onclick="openDailyReportModal()">🐢 小龜 18:00 日結回報</button>
-      <button class="btn btn-amber" id="btn-admin-toggle" onclick="toggleAdminMode()">⚙️ 開啟編輯後台</button>
-      <button class="btn btn-green" onclick="openTaskModal(null)">➕ 新增任務</button>
-      <button class="btn btn-cyan" onclick="openSyncModal()">☁️ 同步／發布</button>
+      <button class="btn btn-purple" onclick="openDailyReportModal()">🐢 18:00 日結</button>
+      <button class="btn btn-amber" id="btn-admin-toggle" onclick="toggleAdminMode()">⚙️ 編輯後台</button>
+      <button class="btn btn-green" onclick="openTaskModal(null)">➕ 新增</button>
+      <button class="btn btn-cyan" onclick="openSyncModal()">☁️ 同步</button>
     </div>
   </div>
 </header>
 
 <main>
 
-  <!-- ADMIN MODE ACTIVE BAR -->
   <div class="admin-bar no-print">
-    <div><strong>🛠️ 編輯後台模式已開啟：</strong>老闆與小龜可自由修改公告、配合規則、五大分類策略、每張任務的「驗收標準／交付證據」、私訊模板與紅線。改完點右側按鈕即同步！</div>
-    <div style="display:flex;gap:7px;flex-wrap:wrap;">
-      <button class="btn btn-green btn-xs" onclick="quickSaveCloudOrLocal()">💾 立刻儲存並同步</button>
-      <button class="btn btn-xs" onclick="openTaskModal(null)">➕ 新增任務</button>
-      <button class="btn btn-xs" onclick="openTemplateModal(null)">➕ 新增私訊模板</button>
-      <button class="btn btn-xs" onclick="toggleAdminMode()">✅ 完成編輯</button>
+    <span><strong>🛠️ 編輯模式：</strong>可改規則、分類、任務順序、模板與紅線。</span>
+    <div style="display:flex;gap:6px;">
+      <button class="btn btn-green btn-xs" onclick="quickSaveCloudOrLocal()">💾 儲存同步</button>
+      <button class="btn btn-xs" onclick="toggleAdminMode()">✅ 完成</button>
     </div>
   </div>
 
-  <!-- HERO + OVERVIEW KPIs -->
+  <!-- TOP OVERVIEW + 4-STEP REMOTE RHYTHM -->
   <section class="card c-green">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-      <h1>老闆 × 🐢 小龜 作戰總台：<span class="g">採集名單</span>｜<span class="c">自動跟單</span>｜<span class="a">短影音</span>｜<span class="p">SEO</span>｜<span class="r">7個軟體自動賺錢</span></h1>
-      <span class="muted mono" id="meta-updated">更新時間：—</span>
+    <div class="kpi-strip">
+      <div class="kbox"><div class="kl">📊 總進度</div><div class="kv g mono" id="kpi-all">0/0</div></div>
+      <div class="kbox"><div class="kl">🔥 P0 急件 / 🚨 卡關</div><div class="kv r mono" id="kpi-p0">0 項</div></div>
+      <div class="kbox"><div class="kl">👑 老闆待辦</div><div class="kv g mono" id="kpi-me">0/0</div></div>
+      <div class="kbox"><div class="kl">🐢 小龜待辦</div><div class="kv c mono" id="kpi-partner">0/0</div></div>
     </div>
-
-    <div class="announce">
-      <div id="announcement-text">載入本週核心原則...</div>
-      <button class="btn btn-xs admin-only" onclick="editAnnouncement()">✏️ 改公告</button>
-    </div>
-
-    <div class="g4" style="margin-top:12px;">
-      <div class="box" style="border-color:rgba(16,185,129,.42);">
-        <div class="kpi-l">📊 五大線整體完成率</div>
-        <div class="kpi-v g mono" id="kpi-all">0 / 0</div>
-        <div class="prog-wrap"><div class="prog-fill" id="bar-all"></div></div>
-      </div>
-      <div class="box" style="border-color:rgba(244,63,94,.42);">
-        <div class="kpi-l">🔥 P0 最急待辦 ／ 🚨 卡關</div>
-        <div class="kpi-v r mono" id="kpi-p0">0 項未完</div>
-        <div class="kpi-s" id="kpi-blocked">目前無卡關項目</div>
-      </div>
-      <div class="box" style="border-color:rgba(16,185,129,.35);">
-        <div class="kpi-l">👑 老闆待辦（我）</div>
-        <div class="kpi-v g mono" id="kpi-me">0 / 0</div>
-        <div class="prog-wrap"><div class="prog-fill" id="bar-me"></div></div>
-      </div>
-      <div class="box" style="border-color:rgba(6,182,212,.42);">
-        <div class="kpi-l">🐢 小龜待辦（夥伴）</div>
-        <div class="kpi-v c mono" id="kpi-partner">0 / 0</div>
-        <div class="prog-wrap"><div class="prog-fill" id="bar-partner"></div></div>
-      </div>
-    </div>
+    <div class="rhythm-strip" id="coop-grid"></div>
   </section>
 
-  <!-- REMOTE COLLABORATION SOP: BOSS x XIAOGUI -->
-  <section class="card c-purple" id="coop-section">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-      <div>
-        <h2>🤝 老闆 × 🐢 小龜 遠距配合鐵律（根治「想法亂飛＋不知輕重緩急＋回報丟三落四」）</h2>
-        <div class="muted">兩個人遠距最怕「聊天室當工單」。照這 4 條跑，小龜不用猜哪件急、回報不會漏，老闆隨手冒出的點子也不會打斷主線。</div>
-      </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
-        <button class="btn btn-purple btn-xs" onclick="openDailyReportModal()">🐢 打開 18:00 防漏日結產生器</button>
-        <button class="btn btn-xs admin-only" onclick="addCoopRule()">➕ 新增配合規則</button>
-      </div>
+  <!-- BOSS IDEA PARKING LOT -->
+  <section class="card c-amber">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <h2>💡 老闆靈感停放區 <span class="muted">（小龜別動，轉正式任務才做）</span></h2>
+      <span class="badge b-p1 mono" id="idea-count">0 則</span>
     </div>
-    <div class="coop-grid" id="coop-grid"></div>
-  </section>
-
-  <!-- BOSS IDEA PARKING LOT (IDEA INBOX) -->
-  <section class="card c-amber" id="idea-section">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-      <div>
-        <h2>💡 老闆靈感停放區（Idea Inbox — 🐢 小龜「絕對不用動」這裡！）</h2>
-        <div class="muted">老闆想到什麼新點子直接丟進這裡，別丟聊天室打斷小龜。確認真的要執行時，老闆再點 <strong>「⬆️ 轉成正式任務」</strong> 排進 P0/P1！</div>
-      </div>
-      <span class="badge b-p1 mono" id="idea-count">0 則靈感</span>
-    </div>
-    <div class="idea-input-row no-print">
+    <div class="idea-row no-print">
       <select id="idea-cat">
         <option value="leads">📋 採集名單</option>
         <option value="copy">🤖 自動跟單</option>
-        <option value="video">🎬 短影音製作</option>
+        <option value="video">🎬 短影音</option>
         <option value="seo">🔍 SEO</option>
-        <option value="tools">🧰 7個軟體自動賺錢</option>
+        <option value="tools">🧰 7個軟體</option>
       </select>
-      <input type="text" id="idea-input" placeholder="老闆突然想到新點子？3 秒打在這裡先停著，不打斷小龜手邊 P0..." onkeydown="if(event.key==='Enter')addIdea()" />
-      <button class="btn btn-amber" onclick="addIdea()">💡 先存停放區</button>
+      <input type="text" id="idea-input" placeholder="老闆有新點子直接丟這，不打斷小龜..." onkeydown="if(event.key==='Enter')addIdea()" />
+      <button class="btn btn-amber" onclick="addIdea()">💡 先存</button>
     </div>
     <div class="idea-list" id="idea-list"></div>
   </section>
 
-  <!-- TOP P0 FOCUS SECTION -->
-  <section class="card c-rose" id="p0-section">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-      <div>
-        <h2>🔥 今日最優先（未完成 P0 死線 ＋ 🚨 卡關求救，自動置頂）</h2>
-        <div class="muted">每天 09:30 開工只看這塊：小龜點右側 <strong>「🐢 只看小龜」</strong>，確認今天 1–3 件 P0 就在群組回「收到，今日主攻 #1/#2」。</div>
-      </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
-        <button class="btn btn-cyan btn-xs" onclick="quickFilterXiaogui()">🐢 只看小龜待辦</button>
+  <!-- TODAY P0 FOCUS -->
+  <section class="card c-rose">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <h2>🔥 今日最急 P0 ＋ 🚨 卡關</h2>
+      <div style="display:flex;gap:6px;" class="no-print">
+        <button class="btn btn-cyan btn-xs" onclick="quickFilterXiaogui()">🐢 只看小龜</button>
         <button class="btn btn-xs" onclick="setOnlyP0()">🎯 下方只看 P0</button>
       </div>
     </div>
     <div class="p0-grid" id="p0-list"></div>
   </section>
 
-  <!-- MAIN 5-PILLAR BOARD -->
+  <!-- 5-PILLAR COMPACT TASK BOARD -->
   <section class="card c-cyan" id="board-section">
     <div class="cat-tabs no-print" id="cat-tabs"></div>
-
     <div class="filters no-print">
-      <button class="f-pill active" data-owner="all" onclick="setOwnerFilter('all', this)">👥 全部負責人</button>
-      <button class="f-pill" data-owner="me" onclick="setOwnerFilter('me', this)">👑 只看老闆（我）</button>
-      <button class="f-pill" data-owner="partner" onclick="setOwnerFilter('partner', this)">🐢 只看小龜</button>
-      <button class="f-pill" data-owner="both" onclick="setOwnerFilter('both', this)">🤝 雙方協作</button>
-      <button class="f-pill" id="pill-hide-done" onclick="toggleHideDone(this)">👀 隱藏已完成</button>
+      <button class="f-pill active" data-owner="all" onclick="setOwnerFilter('all', this)">👥 全部</button>
+      <button class="f-pill" data-owner="me" onclick="setOwnerFilter('me', this)">👑 老闆</button>
+      <button class="f-pill" data-owner="partner" onclick="setOwnerFilter('partner', this)">🐢 小龜</button>
+      <button class="f-pill" data-owner="both" onclick="setOwnerFilter('both', this)">🤝 雙方</button>
+      <button class="f-pill" id="pill-hide-done" onclick="toggleHideDone(this)">👀 藏已完成</button>
       <button class="f-pill" id="pill-only-p0" onclick="toggleOnlyP0(this)">🔥 只看 P0</button>
-      <input class="search-input" id="search-box" type="search" placeholder="🔎 搜尋任務關鍵字..." oninput="renderBoard()" />
+      <input class="search-input" id="search-box" type="search" placeholder="🔎 搜尋..." oninput="renderBoard()" />
     </div>
-
     <div id="board-container"></div>
   </section>
 
-  <!-- EDITABLE DM / OUTREACH TEMPLATES -->
-  <section class="card c-amber" id="scripts-section">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-      <div>
-        <h2>💬 破冰私訊與開發模板庫（小龜直接複製開打｜可自由編輯）</h2>
-        <div class="muted">路線 3（高頻合約小號）與路線 4（量化／外匯 EA）零廣告感破冰模板，只講數學與 20% 省費。</div>
-      </div>
-      <button class="btn btn-amber btn-xs admin-only" onclick="openTemplateModal(null)">➕ 新增模板</button>
-    </div>
+  <!-- COLLAPSIBLE SECONDARY TOOLS -->
+  <details class="box-acc">
+    <summary><span>💬 私訊模板庫（路線 3＋4 一鍵複製）</span><span class="acc-hint">點擊展開 ▾</span></summary>
+    <div style="margin-bottom:8px;" class="no-print"><button class="btn btn-amber btn-xs admin-only" onclick="openTemplateModal(null)">➕ 新增模板</button></div>
     <div class="tpl-grid" id="tpl-grid"></div>
-  </section>
+  </details>
 
-  <!-- EDITABLE REDLINES -->
-  <section class="card c-rose" id="redlines-section">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-      <div>
-        <h2>🛡️ 團隊永久紅線清單（封殺地雷，絕不踩線）</h2>
-        <div class="muted">所有開打動作必須先過這幾條底線，需要增刪可直接點右側編輯。</div>
-      </div>
-      <button class="btn btn-rose btn-xs admin-only" onclick="addRedline()">➕ 新增紅線</button>
-    </div>
-    <div class="red-list" id="red-list"></div>
-  </section>
+  <details class="box-acc">
+    <summary><span>🛡️ 團隊 4 條紅線（絕不踩雷）</span><span class="acc-hint">點擊展開 ▾</span></summary>
+    <div style="margin-bottom:8px;" class="no-print"><button class="btn btn-rose btn-xs admin-only" onclick="addRedline()">➕ 新增紅線</button></div>
+    <div style="display:flex;flex-direction:column;gap:6px;" id="red-list"></div>
+  </details>
 
-  <!-- COMPACT REVENUE CALCULATOR -->
-  <section class="card c-green">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-      <h2>🧮 快速收入試算機（0.04% 均費實算｜週五 15 分覆盤拉動對齊目標）</h2>
-      <div class="presets no-print" style="margin:0;">
-        <button class="pbtn active" onclick="goCalc('m3',this)">🌱 初期站穩</button>
-        <button class="pbtn" onclick="goCalc('m12',this)">💰 成長期</button>
-        <button class="pbtn" onclick="goCalc('y2',this)">🚀 衝刺年化百萬 U</button>
-      </div>
+  <details class="box-acc">
+    <summary><span>🧮 收入試算機（0.04% 均費）</span><span class="acc-hint">點擊展開 ▾</span></summary>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px;" class="no-print">
+      <button class="btn btn-xs" onclick="goCalc('m3')">🌱 初期站穩</button>
+      <button class="btn btn-xs" onclick="goCalc('m12')">💰 成長期</button>
+      <button class="btn btn-xs" onclick="goCalc('y2')">🚀 年化百萬 U</button>
     </div>
-    <div class="g2" style="margin-top:10px;">
-      <div class="srow"><div class="shead"><span>大頭目代理（月量 5,000 萬 U｜淨留 20%）</span><span class="g mono" id="vb">0 位</span></div><input type="range" id="sb" min="0" max="20" value="0" oninput="runCalc()" /></div>
-      <div class="srow"><div class="shead"><span>中小 KOL 子代理（給 50%｜淨留 25%）</span><span class="g mono" id="vk">5 位</span></div><input type="range" id="sk" min="0" max="50" value="5" oninput="runCalc()" /></div>
-      <div class="srow"><div class="shead"><span>每位中小 KOL 月帶量（百萬 U）</span><span class="g mono" id="vv">3 M U</span></div><input type="range" id="sv" min="1" max="20" value="3" oninput="runCalc()" /></div>
-      <div class="srow"><div class="shead"><span>網站／路線 3 活躍直客（淨留 55%｜均 30 萬 U/月）</span><span class="c mono" id="vd">35 戶</span></div><input type="range" id="sd" min="0" max="300" step="5" value="35" oninput="runCalc()" /></div>
-      <div class="srow"><div class="shead"><span>實盤跟單總 AUM（年化 30% × 10% 分潤）</span><span class="c mono" id="va">0 萬 U</span></div><input type="range" id="sa" min="0" max="1000" step="25" value="0" oninput="runCalc()" /></div>
-      <div class="srow"><div class="shead"><span>返傭實際達成率（壓力測試）</span><span class="a mono" id="vr">80%</span></div><input type="range" id="sr" min="50" max="100" step="5" value="80" oninput="runCalc()" /></div>
+    <div class="g2">
+      <div class="srow"><div class="shead"><span>大頭目（5,000萬U｜淨20%）</span><span class="g mono" id="vb">0位</span></div><input type="range" id="sb" min="0" max="20" value="0" oninput="runCalc()" /></div>
+      <div class="srow"><div class="shead"><span>中小KOL（淨25%）</span><span class="g mono" id="vk">5位</span></div><input type="range" id="sk" min="0" max="50" value="5" oninput="runCalc()" /></div>
+      <div class="srow"><div class="shead"><span>KOL月量（百萬U）</span><span class="g mono" id="vv">3M</span></div><input type="range" id="sv" min="1" max="20" value="3" oninput="runCalc()" /></div>
+      <div class="srow"><div class="shead"><span>直客（淨55%｜30萬U/月）</span><span class="c mono" id="vd">35戶</span></div><input type="range" id="sd" min="0" max="300" step="5" value="35" oninput="runCalc()" /></div>
+      <div class="srow"><div class="shead"><span>實盤AUM（年30%×10%）</span><span class="c mono" id="va">0萬U</span></div><input type="range" id="sa" min="0" max="1000" step="25" value="0" oninput="runCalc()" /></div>
+      <div class="srow"><div class="shead"><span>達成率</span><span class="a mono" id="vr">80%</span></div><input type="range" id="sr" min="50" max="100" step="5" value="80" oninput="runCalc()" /></div>
     </div>
-    <div class="g4" style="margin-top:10px;">
-      <div class="box"><div class="kpi-l">實收返傭 / 月</div><div class="kpi-v g mono" id="or">3,048 U</div><div class="kpi-s" id="ors">—</div></div>
-      <div class="box"><div class="kpi-l">實盤分潤 / 月</div><div class="kpi-v c mono" id="oc">0 U</div><div class="kpi-s">AUM × 30% × 10% ÷ 12</div></div>
-      <div class="box"><div class="kpi-l">合計月總收入</div><div class="kpi-v g mono" id="on">3,048 U</div><div class="kpi-s">未計 YT 廣告與工具聯盟</div></div>
-      <div class="box" style="border-color:rgba(16,185,129,.52);background:rgba(16,185,129,.08);"><div class="kpi-l">穩態年化規模</div><div class="kpi-v g mono" id="oa">36,576 U</div><div class="kpi-s">達標單月 × 12</div></div>
+    <div class="kpi-strip" style="margin-top:9px;">
+      <div class="kbox"><div class="kl">月返傭</div><div class="kv g mono" id="or">0 U</div></div>
+      <div class="kbox"><div class="kl">月分潤</div><div class="kv c mono" id="oc">0 U</div></div>
+      <div class="kbox"><div class="kl">合計月收</div><div class="kv g mono" id="on">0 U</div></div>
+      <div class="kbox"><div class="kl">穩態年化</div><div class="kv g mono" id="oa">0 U</div></div>
     </div>
-  </section>
+  </details>
+
+  <div class="muted mono" style="text-align:right;font-size:11px;" id="meta-updated">最後更新：—</div>
 
 </main>
 
-<!-- XIAOGUI 18:00 DAILY REPORT GENERATOR MODAL -->
+<!-- 18:00 DAILY REPORT MODAL -->
 <div class="modal-bg" id="daily-modal">
   <div class="modal">
     <div class="modal-head">
-      <h2>🐢 小龜 18:00 防丟三落四「標準日結產生器」</h2>
+      <h2>🐢 小龜 18:00 日結產生器</h2>
       <button class="btn btn-xs" onclick="closeModal('daily-modal')">✕</button>
     </div>
-    <p class="muted">每天收工前花 2 分鐘填完下面 4 個數字與卡關點，系統會自動抓取你今天的「已完成（含證據防漏檢核）／進行中／卡關／明日 P0」，一鍵貼回群組給老闆！</p>
-
     <div id="daily-check-banner"></div>
-
     <div class="g2">
-      <div class="field"><label>📨 今日發出海外私訊數（路線 3＋4）</label><input type="number" id="dr-dm" min="0" value="0" oninput="refreshDailyPreview()" /></div>
-      <div class="field"><label>💬 今日收到真人回覆數</label><input type="number" id="dr-reply" min="0" value="0" oninput="refreshDailyPreview()" /></div>
-      <div class="field"><label>🔍 今日複核名單／真人窗口數</label><input type="number" id="dr-leads" min="0" value="0" oninput="refreshDailyPreview()" /></div>
-      <div class="field"><label>🎬 短影音／SEO 今日產出</label><input type="text" id="dr-media" placeholder="例：剪完 1 支 Shorts 待機上傳 / 無" oninput="refreshDailyPreview()" /></div>
+      <div class="field"><label>📨 今日私訊數</label><input type="number" id="dr-dm" min="0" value="0" oninput="refreshDailyPreview()" /></div>
+      <div class="field"><label>💬 收到回覆數</label><input type="number" id="dr-reply" min="0" value="0" oninput="refreshDailyPreview()" /></div>
+      <div class="field"><label>🔍 複核窗口數</label><input type="number" id="dr-leads" min="0" value="0" oninput="refreshDailyPreview()" /></div>
+      <div class="field"><label>🎬 短片/SEO 產出</label><input type="text" id="dr-media" placeholder="例：剪完 1 支 Shorts" oninput="refreshDailyPreview()" /></div>
     </div>
-
-    <div class="field">
-      <label>🚨 卡關求救（沒卡就留空；有卡必寫「卡在哪＋請老闆選 A 或 B」）</label>
-      <textarea id="dr-block" style="min-height:60px;" placeholder="例：路線 4 FTMO 社群有 2 個群需要審核問題，請問 A 改攻 Reddit 還是 B 補驗證？" oninput="refreshDailyPreview()"></textarea>
-    </div>
-
-    <div class="field">
-      <label>📋 自動生成的標準日結內容（預覽可直接微調）</label>
-      <textarea id="dr-preview" style="min-height:190px;font-family:ui-monospace,Consolas,monospace;font-size:12px;"></textarea>
-    </div>
-
+    <div class="field"><label>🚨 卡關（卡點＋請老闆選 A/B）</label><textarea id="dr-block" style="min-height:52px;" placeholder="沒卡留空" oninput="refreshDailyPreview()"></textarea></div>
+    <div class="field"><label>📋 自動生成日結（一鍵複製貼群組）</label><textarea id="dr-preview" style="min-height:175px;font-family:ui-monospace,Consolas,monospace;font-size:11.8px;"></textarea></div>
     <div class="modal-foot">
-      <button class="btn" onclick="closeModal('daily-modal')">先關閉去補證據</button>
-      <button class="btn btn-green" onclick="copyDailyReport()">📋 一鍵複製 18:00 日結貼給老闆</button>
+      <button class="btn" onclick="closeModal('daily-modal')">關閉</button>
+      <button class="btn btn-green" onclick="copyDailyReport()">📋 複製 18:00 日結</button>
     </div>
   </div>
 </div>
 
-<!-- TASK CREATE / EDIT MODAL -->
+<!-- TASK MODAL -->
 <div class="modal-bg" id="task-modal">
   <div class="modal">
     <div class="modal-head">
-      <h2 id="task-modal-title">新增任務</h2>
+      <h2 id="task-modal-title">編輯任務</h2>
       <button class="btn btn-xs" onclick="closeModal('task-modal')">✕</button>
     </div>
     <input type="hidden" id="f-id" />
     <input type="hidden" id="f-from-idea" />
     <div class="g2">
-      <div class="field">
-        <label>所屬分類（五大核心）</label>
-        <select id="f-cat"></select>
-      </div>
-      <div class="field">
-        <label>負責人</label>
-        <select id="f-owner">
-          <option value="me">👑 老闆（我）</option>
-          <option value="partner">🐢 小龜（夥伴）</option>
-          <option value="both">🤝 雙方協作</option>
-        </select>
-      </div>
+      <div class="field"><label>分類</label><select id="f-cat"></select></div>
+      <div class="field"><label>負責人</label><select id="f-owner"><option value="me">👑 老闆</option><option value="partner">🐢 小龜</option><option value="both">🤝 雙方</option></select></div>
     </div>
     <div class="g2">
-      <div class="field">
-        <label>優先級（嚴格分級，不用猜）</label>
-        <select id="f-prio">
-          <option value="P0">🔴 P0 今日死線（其他全讓路）</option>
-          <option value="P1">🟡 P1 本週主線（P0 清完做）</option>
-          <option value="P2">🔵 P2 有空再做（不搶主線）</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>狀態</label>
-        <select id="f-status">
-          <option value="todo">⬜ 待開始</option>
-          <option value="doing">🔵 進行中</option>
-          <option value="blocked">🚨 卡關求救</option>
-          <option value="done">✅ 已完成</option>
-          <option value="paused">⏸️ 暫緩</option>
-        </select>
-      </div>
+      <div class="field"><label>優先級</label><select id="f-prio"><option value="P0">🔴 P0 今日死線</option><option value="P1">🟡 P1 本週主線</option><option value="P2">🔵 P2 有空再做</option></select></div>
+      <div class="field"><label>狀態</label><select id="f-status"><option value="todo">⬜ 待開始</option><option value="doing">🔵 進行中</option><option value="blocked">🚨 卡關求救</option><option value="done">✅ 已完成</option><option value="paused">⏸️ 暫緩</option></select></div>
     </div>
-    <div class="field">
-      <label>任務標題</label>
-      <input type="text" id="f-title" placeholder="例如：每日在 X 開發 15 位海外高頻合約小號" />
-    </div>
-    <div class="field">
-      <label>執行細節／怎麼做</label>
-      <textarea id="f-desc" placeholder="寫清楚步驟、篩人條件或注意事項..."></textarea>
-    </div>
-    <div class="field">
-      <label>✅ 怎麼算做完（驗收標準 DoD — 防雙方認知落差）</label>
-      <input type="text" id="f-dod" placeholder="例如：發出 15 則私訊＋在 CRM 登記連結與截圖" />
-    </div>
-    <div class="field">
-      <label>📎 交付證據／實際數字（小龜勾完成時必填，防漏報！）</label>
-      <input type="text" id="f-proof" placeholder="例如：1/3 已發 15 則、回覆 3 位，表單連結 https://..." />
-    </div>
+    <div class="field"><label>標題（簡短精準）</label><input type="text" id="f-title" /></div>
+    <div class="field"><label>✅ 驗收標準（怎麼算做完）</label><input type="text" id="f-dod" /></div>
+    <div class="field"><label>📎 交付證據（連結／數字，完成必填）</label><input type="text" id="f-proof" placeholder="例：1/3 發 15 則回覆 3 位，表單 https://..." /></div>
     <div class="g2">
-      <div class="field">
-        <label>截止時限</label>
-        <input type="text" id="f-due" placeholder="例如：每日 18:00 前 / 本週五前" />
-      </div>
-      <div class="field">
-        <label>相關連結（選填）</label>
-        <input type="text" id="f-link" placeholder="https://..." />
-      </div>
+      <div class="field"><label>截止時限</label><input type="text" id="f-due" /></div>
+      <div class="field"><label>連結（選填）</label><input type="text" id="f-link" /></div>
     </div>
-    <div class="field">
-      <label>備註／交接留言</label>
-      <textarea id="f-note" style="min-height:54px;" placeholder="補充說明或交接事項..."></textarea>
-    </div>
+    <div class="field"><label>詳細步驟（收納在詳情裡）</label><textarea id="f-desc"></textarea></div>
+    <div class="field"><label>備註</label><input type="text" id="f-note" /></div>
     <div class="modal-foot">
-      <button class="btn btn-rose" id="btn-del-task" style="margin-right:auto;" onclick="deleteEditingTask()">🗑️ 刪除任務</button>
+      <button class="btn btn-rose" id="btn-del-task" style="margin-right:auto;" onclick="deleteEditingTask()">🗑️ 刪除</button>
       <button class="btn" onclick="closeModal('task-modal')">取消</button>
-      <button class="btn btn-green" onclick="saveTaskModal()">💾 儲存任務</button>
+      <button class="btn btn-green" onclick="saveTaskModal()">💾 儲存</button>
     </div>
   </div>
 </div>
 
-<!-- CATEGORY EDIT MODAL -->
+<!-- CATEGORY MODAL -->
 <div class="modal-bg" id="cat-modal">
   <div class="modal">
-    <div class="modal-head">
-      <h2>✏️ 編輯分類目標與策略</h2>
-      <button class="btn btn-xs" onclick="closeModal('cat-modal')">✕</button>
-    </div>
+    <div class="modal-head"><h2>✏️ 改分類</h2><button class="btn btn-xs" onclick="closeModal('cat-modal')">✕</button></div>
     <input type="hidden" id="c-id" />
-    <div class="g2">
-      <div class="field"><label>分類圖示</label><input type="text" id="c-icon" /></div>
-      <div class="field"><label>分類名稱</label><input type="text" id="c-name" /></div>
-    </div>
-    <div class="field"><label>一句話核心目標</label><input type="text" id="c-goal" /></div>
-    <div class="field"><label>詳細作戰方針與備註</label><textarea id="c-strat"></textarea></div>
-    <div class="modal-foot">
-      <button class="btn" onclick="closeModal('cat-modal')">取消</button>
-      <button class="btn btn-green" onclick="saveCatModal()">💾 儲存分類</button>
-    </div>
+    <div class="g2"><div class="field"><label>圖示</label><input type="text" id="c-icon" /></div><div class="field"><label>名稱</label><input type="text" id="c-name" /></div></div>
+    <div class="field"><label>一句話目標</label><input type="text" id="c-goal" /></div>
+    <div class="field"><label>備註</label><textarea id="c-strat"></textarea></div>
+    <div class="modal-foot"><button class="btn" onclick="closeModal('cat-modal')">取消</button><button class="btn btn-green" onclick="saveCatModal()">💾 儲存</button></div>
   </div>
 </div>
 
-<!-- TEMPLATE EDIT MODAL -->
+<!-- TEMPLATE MODAL -->
 <div class="modal-bg" id="tpl-modal">
   <div class="modal">
-    <div class="modal-head">
-      <h2 id="tpl-modal-title">編輯私訊模板</h2>
-      <button class="btn btn-xs" onclick="closeModal('tpl-modal')">✕</button>
-    </div>
+    <div class="modal-head"><h2 id="tpl-modal-title">編輯模板</h2><button class="btn btn-xs" onclick="closeModal('tpl-modal')">✕</button></div>
     <input type="hidden" id="t-id" />
-    <div class="field"><label>模板標題</label><input type="text" id="t-title" /></div>
-    <div class="field"><label>模板內文（一鍵複製內容）</label><textarea id="t-body" style="min-height:150px;"></textarea></div>
+    <div class="field"><label>標題</label><input type="text" id="t-title" /></div>
+    <div class="field"><label>內文</label><textarea id="t-body" style="min-height:130px;"></textarea></div>
     <div class="modal-foot">
-      <button class="btn btn-rose" id="btn-del-tpl" style="margin-right:auto;" onclick="deleteEditingTpl()">🗑️ 刪除模板</button>
+      <button class="btn btn-rose" id="btn-del-tpl" style="margin-right:auto;" onclick="deleteEditingTpl()">🗑️ 刪除</button>
       <button class="btn" onclick="closeModal('tpl-modal')">取消</button>
-      <button class="btn btn-green" onclick="saveTplModal()">💾 儲存模板</button>
+      <button class="btn btn-green" onclick="saveTplModal()">💾 儲存</button>
     </div>
   </div>
 </div>
 
-<!-- SYNC & BACKEND SETTINGS MODAL -->
+<!-- SYNC MODAL -->
 <div class="modal-bg" id="sync-modal">
   <div class="modal">
-    <div class="modal-head">
-      <h2>☁️ 老闆 × 小龜 雙人同步與存檔中心</h2>
-      <button class="btn btn-xs" onclick="closeModal('sync-modal')">✕</button>
+    <div class="modal-head"><h2>☁️ 雙人同步／發布</h2><button class="btn btn-xs" onclick="closeModal('sync-modal')">✕</button></div>
+    <div class="kbox" id="local-backend-box" style="display:none;border-color:rgba(16,185,129,.5);">
+      <div class="g" style="font-weight:800;margin-bottom:6px;">🖥️ 本機後台已連線（自動存檔）</div>
+      <button class="btn btn-green" onclick="publishFromLocal()">🚀 一鍵發布給小龜</button>
     </div>
-
-    <div class="box" id="local-backend-box" style="display:none;border-color:rgba(16,185,129,.5);">
-      <h3 class="g">🖥️ 本機直存後台已連線（127.0.0.1:8790）</h3>
-      <p class="muted" style="margin:5px 0 9px;">你目前的每次編輯都會自動寫回本機 <code>internal/board-data.json</code>。點下方按鈕一鍵推送上線，小龜 30 秒內重整就看到最新版！</p>
-      <button class="btn btn-green" onclick="publishFromLocal()">🚀 一鍵發布最新內容給小龜（GitHub Pages）</button>
-    </div>
-
-    <div class="box" style="border-color:rgba(6,182,212,.45);">
-      <h3 class="c">☁️ 方式一（遠距最推薦）：雙人線上直存同步（GitHub 單倉 Token）</h3>
-      <p class="muted" style="margin:4px 0 9px;">你跟小龜各自在瀏覽器貼一次 <code>alpha-partner-blueprint</code> 單倉權杖（只存各自本機瀏覽器），以後誰改完點「儲存並同步到雲端」，另一邊開網頁就自動載入最新進度！</p>
+    <div class="kbox" style="border-color:rgba(6,182,212,.45);">
+      <div class="c" style="font-weight:800;margin-bottom:6px;">☁️ 雲端直存（貼一次單倉 Token 雙人互同步）</div>
       <div class="g2">
-        <div class="field"><label>你的身分（留紀錄用）</label><input type="text" id="gh-who" placeholder="老闆 / 小龜" /></div>
-        <div class="field"><label>倉庫（預設免改）</label><input type="text" id="gh-repo" value="schmidtkaylan39-cpu/alpha-partner-blueprint" /></div>
+        <div class="field"><label>身分</label><input type="text" id="gh-who" placeholder="老闆 / 小龜" /></div>
+        <div class="field"><label>倉庫</label><input type="text" id="gh-repo" value="schmidtkaylan39-cpu/alpha-partner-blueprint" /></div>
       </div>
-      <div class="field" style="margin-top:8px;">
-        <label>GitHub Fine-Grained Token（僅開該單倉 Contents: Read &amp; Write）</label>
-        <input type="password" id="gh-token" placeholder="github_pat_... 或 gho_..." />
-      </div>
-      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;">
-        <button class="btn btn-cyan" onclick="saveGhSettings()">🔑 記住本機設定</button>
-        <button class="btn btn-green" onclick="pushToGitHubApi()">☁️ 儲存並同步到雲端</button>
-        <button class="btn" onclick="pullLatestFromCloud(true)">🔄 從雲端拉取最新版</button>
+      <div class="field" style="margin-top:6px;"><label>GitHub Token</label><input type="password" id="gh-token" placeholder="github_pat_..." /></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+        <button class="btn btn-cyan btn-xs" onclick="saveGhSettings()">🔑 記住</button>
+        <button class="btn btn-green btn-xs" onclick="pushToGitHubApi()">☁️ 存到雲端</button>
+        <button class="btn btn-xs" onclick="pullLatestFromCloud(true)">🔄 拉最新版</button>
       </div>
     </div>
-
-    <div class="box" style="border-color:rgba(245,158,11,.42);">
-      <h3 class="a">🔗 方式二（零設定免 Token）：一鍵複製同步碼 ／ JSON 備份還原</h3>
-      <p class="muted" style="margin:4px 0 9px;">改完點「複製同步碼」貼群組給對方，對方貼進下方框按「套用同步碼」即可 1 秒同步。</p>
-      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;">
-        <button class="btn btn-amber" onclick="copySyncCode()">📋 複製同步碼貼給對方</button>
-        <button class="btn" onclick="exportJsonFile()">⬇️ 下載 board-data.json</button>
-        <button class="btn" onclick="document.getElementById('json-upload').click()">⬆️ 匯入 JSON 檔</button>
+    <div class="kbox" style="border-color:rgba(245,158,11,.42);">
+      <div class="a" style="font-weight:800;margin-bottom:6px;">🔗 免 Token 同步碼 / JSON</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px;">
+        <button class="btn btn-amber btn-xs" onclick="copySyncCode()">📋 複製同步碼</button>
+        <button class="btn btn-xs" onclick="exportJsonFile()">⬇️ 匯出 JSON</button>
+        <button class="btn btn-xs" onclick="document.getElementById('json-upload').click()">⬆️ 匯入</button>
         <input type="file" id="json-upload" accept=".json" style="display:none;" onchange="importJsonFile(event)" />
-        <button class="btn btn-rose" onclick="resetToCloudDefault()">♻️ 放棄草稿重載雲端版</button>
+        <button class="btn btn-rose btn-xs" onclick="resetToCloudDefault()">♻️ 重載雲端版</button>
       </div>
-      <div class="field">
-        <label>貼上對方傳來的同步碼或 JSON 內容</label>
-        <textarea id="sync-paste-box" style="min-height:66px;" placeholder="把同步碼貼在這裡後按『套用同步碼』..."></textarea>
-      </div>
-      <div style="margin-top:7px;">
-        <button class="btn btn-green btn-xs" onclick="applySyncCode()">📥 套用同步碼並覆蓋目前畫面</button>
-      </div>
-    </div>
-
-    <div class="modal-foot">
-      <button class="btn" onclick="closeModal('sync-modal')">關閉</button>
+      <textarea id="sync-paste-box" style="width:100%;min-height:54px;background:#060a14;border:1px solid #2b3f63;color:#fff;border-radius:7px;padding:6px;font-size:12px;" placeholder="貼上對方同步碼..."></textarea>
+      <div style="margin-top:6px;"><button class="btn btn-green btn-xs" onclick="applySyncCode()">📥 套用同步碼</button></div>
     </div>
   </div>
 </div>
@@ -720,40 +494,14 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const LOCAL_DRAFT_KEY = 'pnl_ops_board_draft_v3';
+  const LOCAL_DRAFT_KEY = 'pnl_ops_board_draft_v4';
   const GH_CFG_KEY = 'pnl_ops_gh_sync_v1';
-
-  const FALLBACK_DATA = {
-    version: "2027.01.03-v3",
-    updatedAt: "2027-01-03 00:36",
-    updatedBy: "系統預設",
-    announcement: "【遠距配合最高原則】老闆臨時想到的點子一律先丟「💡 靈感停放區」，沒轉進下方正式任務前小龜一律不用動！小龜每天只盯自己的 P0（上限 3 件），每件必照「驗收標準」交證據，每天 18:00 用網頁一鍵產出日結貼群組。",
-    coopRules: [],
-    ideas: [],
-    categories: [
-      { id: "leads", icon: "📋", name: "採集名單", color: "#10b981", goal: "", strategy: "" },
-      { id: "copy", icon: "🤖", name: "自動跟單", color: "#06b6d4", goal: "", strategy: "" },
-      { id: "video", icon: "🎬", name: "短影音製作", color: "#f59e0b", goal: "", strategy: "" },
-      { id: "seo", icon: "🔍", name: "SEO", color: "#a78bfa", goal: "", strategy: "" },
-      { id: "tools", icon: "🧰", name: "7個軟體自動賺錢", color: "#fb7185", goal: "", strategy: "" }
-    ],
-    tasks: [],
-    templates: [],
-    redlines: []
-  };
-
-  let state = {
-    data: null,
-    activeCat: 'all',
-    ownerFilter: 'all',
-    hideDone: false,
-    onlyP0: false,
-    adminMode: false,
-    localBackend: false,
-    dirty: false
-  };
-
+  const FALLBACK_DATA = { version:"v4", updatedAt:"2027-01-03", updatedBy:"老闆", announcement:"", coopRules:[], ideas:[], categories:[], tasks:[], templates:[], redlines:[] };
+  let state = { data:null, activeCat:'all', ownerFilter:'all', hideDone:false, onlyP0:false, adminMode:false, localBackend:false, dirty:false };
   const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const getGhCfg = () => { try { return JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}'); } catch { return {}; } };
+  const nowStr = () => { const d=new Date(),p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const todayStr = () => { const d=new Date(),p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; };
 
   function toast(msg, isErr) {
     const el = document.getElementById('toast');
@@ -763,64 +511,28 @@
     el.style.color = isErr ? '#fecdd3' : '#d1fae5';
     el.classList.add('show');
     clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 2800);
-  }
-
-  function getGhCfg() {
-    try { return JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}'); } catch { return {}; }
-  }
-
-  function nowStr() {
-    const d = new Date();
-    const p = n => String(n).padStart(2, '0');
-    return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
-  }
-
-  function todayStr() {
-    const d = new Date();
-    const p = n => String(n).padStart(2, '0');
-    return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+    el._t = setTimeout(() => el.classList.remove('show'), 2500);
   }
 
   function updateSyncBadge() {
-    const pill = document.getElementById('sync-pill');
-    const gh = getGhCfg();
+    const pill = document.getElementById('sync-pill'), gh = getGhCfg();
     pill.classList.remove('local', 'dirty');
-    if (state.localBackend) {
-      pill.classList.add('local');
-      pill.textContent = state.dirty ? '🖥️ 本機儲存中...' : '🖥️ 本機後台即時直存';
-    } else if (state.dirty) {
-      pill.classList.add('dirty');
-      pill.textContent = gh.token ? '🟡 有未同步修改（點同步上雲）' : '🟡 已存本機（點同步分享給對方）';
-    } else if (gh.token) {
-      pill.classList.add('local');
-      pill.textContent = '☁️ 雙人雲端同步就緒';
-    } else {
-      pill.textContent = '🌐 線上版（點右上可編輯同步）';
-    }
-    const meta = document.getElementById('meta-updated');
-    if (meta && state.data) {
-      meta.textContent = `最後更新：${state.data.updatedAt || '—'}（${state.data.updatedBy || '團隊'}）`;
-    }
+    if (state.localBackend) { pill.classList.add('local'); pill.textContent = '🖥️ 本機直存'; }
+    else if (state.dirty) { pill.classList.add('dirty'); pill.textContent = '🟡 待同步'; }
+    else if (gh.token) { pill.classList.add('local'); pill.textContent = '☁️ 雲端同步'; }
+    else { pill.textContent = '🌐 線上版'; }
+    if (state.data) document.getElementById('meta-updated').textContent = `更新：${state.data.updatedAt || '—'}（${state.data.updatedBy || '團隊'}）`;
   }
 
   async function persistChange(markDirty = true) {
     const gh = getGhCfg();
     state.data.updatedAt = nowStr();
-    state.data.updatedBy = gh.who || (state.localBackend ? '老闆本機後台' : '團隊成員');
+    state.data.updatedBy = gh.who || (state.localBackend ? '老闆' : '成員');
     try { localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(state.data)); } catch {}
     if (state.localBackend) {
       try {
-        const res = await fetch('/api/board', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ data: state.data })
-        });
-        if (res.ok) {
-          state.dirty = false;
-          updateSyncBadge();
-          return;
-        }
+        const res = await fetch('/api/board', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ data: state.data }) });
+        if (res.ok) { state.dirty = false; updateSyncBadge(); return; }
       } catch {}
     }
     if (markDirty) state.dirty = true;
@@ -832,37 +544,19 @@
       const r = await fetch('/api/board?t=' + Date.now());
       if (r.ok) {
         const j = await r.json();
-        if (j && j.localBackend && j.data) {
-          state.localBackend = true;
-          state.data = j.data;
+        if (j?.localBackend && j.data) {
+          state.localBackend = true; state.data = j.data;
           document.getElementById('local-backend-box').style.display = 'block';
-          renderAll();
-          return;
+          renderAll(); return;
         }
       }
     } catch {}
-
-    let remoteData = null;
-    try {
-      const r = await fetch('./board-data.json?t=' + Date.now(), { cache: 'no-store' });
-      if (r.ok) remoteData = await r.json();
-    } catch {}
-
-    let localDraft = null;
-    try {
-      const raw = localStorage.getItem(LOCAL_DRAFT_KEY);
-      if (raw) localDraft = JSON.parse(raw);
-    } catch {}
-
-    if (localDraft && (!remoteData || String(localDraft.updatedAt || '') > String(remoteData.updatedAt || ''))) {
-      state.data = localDraft;
-      state.dirty = true;
-    } else if (remoteData) {
-      state.data = remoteData;
-      state.dirty = false;
-    } else {
-      state.data = JSON.parse(JSON.stringify(FALLBACK_DATA));
-    }
+    let remote = null, draft = null;
+    try { const r = await fetch('./board-data.json?t=' + Date.now(), { cache:'no-store' }); if (r.ok) remote = await r.json(); } catch {}
+    try { const raw = localStorage.getItem(LOCAL_DRAFT_KEY); if (raw) draft = JSON.parse(raw); } catch {}
+    if (draft && (!remote || String(draft.updatedAt || '') > String(remote.updatedAt || ''))) { state.data = draft; state.dirty = true; }
+    else if (remote) { state.data = remote; state.dirty = false; }
+    else { state.data = JSON.parse(JSON.stringify(FALLBACK_DATA)); }
     renderAll();
   }
 
@@ -870,618 +564,322 @@
     if (!state.data) return;
     state.data.coopRules = state.data.coopRules || [];
     state.data.ideas = state.data.ideas || [];
-    document.getElementById('announcement-text').textContent = state.data.announcement || '';
-    renderKpis();
-    renderCoopRules();
-    renderIdeas();
-    renderP0Focus();
-    renderCatTabs();
-    renderBoard();
-    renderTemplates();
-    renderRedlines();
-    updateSyncBadge();
+    renderKpis(); renderCoopRules(); renderIdeas(); renderP0Focus(); renderCatTabs(); renderBoard(); renderTemplates(); renderRedlines(); updateSyncBadge();
   }
 
   function renderKpis() {
-    const tasks = state.data.tasks || [];
-    const done = tasks.filter(t => t.status === 'done').length;
-    const p0Open = tasks.filter(t => t.priority === 'P0' && t.status !== 'done').length;
-    const blocked = tasks.filter(t => t.status === 'blocked').length;
-    const meAll = tasks.filter(t => t.owner === 'me' || t.owner === 'both');
-    const meDone = meAll.filter(t => t.status === 'done').length;
-    const pAll = tasks.filter(t => t.owner === 'partner' || t.owner === 'both');
-    const pDone = pAll.filter(t => t.status === 'done').length;
-
-    document.getElementById('kpi-all').textContent = `${done} / ${tasks.length} 完成`;
-    document.getElementById('bar-all').style.width = (tasks.length ? Math.round(done / tasks.length * 100) : 0) + '%';
-    document.getElementById('kpi-p0').textContent = `${p0Open} 項未完`;
-    document.getElementById('kpi-blocked').textContent = blocked > 0 ? `🚨 目前有 ${blocked} 項卡關求救！` : '目前無卡關項目｜先清 P0 準沒錯';
-    document.getElementById('kpi-me').textContent = `${meDone} / ${meAll.length} 完成`;
-    document.getElementById('bar-me').style.width = (meAll.length ? Math.round(meDone / meAll.length * 100) : 0) + '%';
-    document.getElementById('kpi-partner').textContent = `${pDone} / ${pAll.length} 完成`;
-    document.getElementById('bar-partner').style.width = (pAll.length ? Math.round(pDone / pAll.length * 100) : 0) + '%';
+    const ts = state.data.tasks || [];
+    const done = ts.filter(t => t.status === 'done').length;
+    const p0 = ts.filter(t => t.priority === 'P0' && t.status !== 'done').length;
+    const blk = ts.filter(t => t.status === 'blocked').length;
+    const me = ts.filter(t => t.owner === 'me' || t.owner === 'both');
+    const pt = ts.filter(t => t.owner === 'partner' || t.owner === 'both');
+    document.getElementById('kpi-all').textContent = `${done}/${ts.length}`;
+    document.getElementById('kpi-p0').textContent = blk ? `${p0} 急 / ${blk} 卡` : `${p0} 項`;
+    document.getElementById('kpi-me').textContent = `${me.filter(t=>t.status==='done').length}/${me.length}`;
+    document.getElementById('kpi-partner').textContent = `${pt.filter(t=>t.status==='done').length}/${pt.length}`;
   }
 
   function renderCoopRules() {
-    const grid = document.getElementById('coop-grid');
-    const rules = state.data.coopRules || [];
-    grid.innerHTML = rules.map((r, i) => `<div class="coop-card">
-      <div class="coop-top">
-        <span class="coop-tag">${esc(r.tag || ('規則 ' + (i+1)))}</span>
-        <div style="display:flex;gap:4px;" class="no-print">
-          <button class="btn btn-xs admin-only" onclick="editCoopRule(${i})">✏️</button>
-          <button class="btn btn-rose btn-xs admin-only" onclick="delCoopRule(${i})">🗑️</button>
-        </div>
+    document.getElementById('coop-grid').innerHTML = (state.data.coopRules || []).map((r, i) => `<div class="r-pill">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b>${esc(r.tag)}</b>
+        <button class="btn btn-xs admin-only" onclick="editCoopRule(${i})">✏️</button>
       </div>
-      <b>${esc(r.title)}</b>
-      <p>${esc(r.desc)}</p>
+      <span>${esc(r.title)}</span>
     </div>`).join('');
   }
 
   function renderIdeas() {
-    const list = document.getElementById('idea-list');
-    const ideas = state.data.ideas || [];
-    const catsMap = Object.fromEntries((state.data.categories || []).map(c => [c.id, c]));
-    document.getElementById('idea-count').textContent = `${ideas.length} 則靈感停放中`;
-    if (!ideas.length) {
-      list.innerHTML = `<div class="box muted">目前停放區清空！老闆有新想法隨時打在上面框裡，完全不會干擾小龜今天的主線任務。</div>`;
-      return;
-    }
-    list.innerHTML = ideas.map((it, idx) => {
-      const cat = catsMap[it.category] || { icon: '💡', name: '其他' };
+    const list = document.getElementById('idea-list'), ideas = state.data.ideas || [];
+    const cmap = Object.fromEntries((state.data.categories || []).map(c => [c.id, c]));
+    document.getElementById('idea-count').textContent = `${ideas.length} 則`;
+    list.innerHTML = ideas.length ? ideas.map((it, idx) => {
+      const c = cmap[it.category] || { icon:'💡', name:'' };
       return `<div class="idea-item">
-        <div class="idea-txt"><span class="idea-meta">[${esc(cat.icon)} ${esc(cat.name)} · ${esc(it.createdAt || '')}]</span>${esc(it.text)}</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
-          <button class="btn btn-green btn-xs" onclick="promoteIdea(${idx})">⬆️ 轉成正式任務</button>
-          <button class="btn btn-rose btn-xs" onclick="deleteIdea(${idx})">🗑️ 淘汰</button>
+        <span><b class="a">[${esc(c.icon)}${esc(c.name)}]</b> ${esc(it.text)}</span>
+        <div style="display:flex;gap:5px;" class="no-print">
+          <button class="btn btn-green btn-xs" onclick="promoteIdea(${idx})">⬆️ 轉任務</button>
+          <button class="btn btn-rose btn-xs" onclick="deleteIdea(${idx})">✕</button>
         </div>
       </div>`;
-    }).join('');
+    }).join('') : `<div class="muted">目前空（有靈感隨時丟進來）。</div>`;
   }
 
   function renderP0Focus() {
     const list = document.getElementById('p0-list');
-    const catsMap = Object.fromEntries((state.data.categories || []).map(c => [c.id, c]));
-    const urgent = (state.data.tasks || []).filter(t => (t.priority === 'P0' || t.status === 'blocked') && t.status !== 'done');
-    urgent.sort((a, b) => (b.status === 'blocked' ? 1 : 0) - (a.status === 'blocked' ? 1 : 0));
-    if (!urgent.length) {
-      list.innerHTML = `<div class="box" style="grid-column:1/-1;color:#6ee7b7;font-weight:800;">🎉 目前所有 P0 死線與卡關項目已全部清空！可以往 P1 主線推進。</div>`;
-      return;
-    }
-    list.innerHTML = urgent.map((t, i) => {
-      const cat = catsMap[t.category] || { icon: '📌', name: t.category };
-      const ownerLbl = t.owner === 'me' ? '👑 老闆' : (t.owner === 'partner' ? '🐢 小龜' : '🤝 雙方');
-      const isBlk = t.status === 'blocked';
-      return `<div class="p0-chip" style="${isBlk ? 'border-color:#f43f5e;background:rgba(244,63,94,.12);' : ''}" onclick="openTaskModal('${esc(t.id)}')">
-        <span class="badge ${isBlk ? 'b-blk' : 'b-p0'}">${isBlk ? '🚨 卡關' : '#' + (i + 1)}</span>
-        <div style="min-width:0;">
-          <b>${esc(t.title)}</b>
-          <small>${esc(cat.icon)} ${esc(cat.name)} · ${ownerLbl} · ${esc(t.due || '優先')}</small>
-        </div>
+    const cmap = Object.fromEntries((state.data.categories || []).map(c => [c.id, c]));
+    const urgent = (state.data.tasks || []).filter(t => (t.priority === 'P0' || t.status === 'blocked') && t.status !== 'done')
+      .sort((a, b) => (b.status === 'blocked' ? 1 : 0) - (a.status === 'blocked' ? 1 : 0));
+    list.innerHTML = urgent.length ? urgent.map((t, i) => {
+      const c = cmap[t.category] || { icon:'📌', name:'' };
+      const ow = t.owner === 'me' ? '👑老闆' : (t.owner === 'partner' ? '🐢小龜' : '🤝雙方');
+      const blk = t.status === 'blocked';
+      return `<div class="p0-chip" onclick="openTaskModal('${esc(t.id)}')">
+        <span class="badge ${blk ? 'b-blk' : 'b-p0'}">${blk ? '🚨卡關' : '#' + (i+1)}</span>
+        <div style="min-width:0;"><b>${esc(t.title)}</b><small>${esc(c.icon)}${esc(c.name)} · ${ow} · ${esc(t.due || '優先')}</small></div>
       </div>`;
-    }).join('');
+    }).join('') : `<div class="g" style="font-weight:800;">🎉 今日 P0 全清空！</div>`;
   }
 
   function renderCatTabs() {
-    const wrap = document.getElementById('cat-tabs');
-    const tasks = state.data.tasks || [];
-    const allOpen = tasks.filter(t => t.status !== 'done').length;
-    let html = `<button class="cat-tab ${state.activeCat === 'all' ? 'active' : ''}" onclick="setActiveCat('all')">🌐 全部五大類 <span class="cat-cnt">${allOpen}/${tasks.length}</span></button>`;
+    const ts = state.data.tasks || [];
+    let html = `<button class="cat-tab ${state.activeCat==='all'?'active':''}" onclick="setActiveCat('all')">🌐 全部 <span class="cat-cnt">${ts.filter(t=>t.status!=='done').length}/${ts.length}</span></button>`;
     (state.data.categories || []).forEach(c => {
-      const cTasks = tasks.filter(t => t.category === c.id);
-      const cOpen = cTasks.filter(t => t.status !== 'done').length;
-      html += `<button class="cat-tab ${state.activeCat === c.id ? 'active' : ''}" onclick="setActiveCat('${esc(c.id)}')">${esc(c.icon)} ${esc(c.name)} <span class="cat-cnt">${cOpen}/${cTasks.length}</span></button>`;
+      const ct = ts.filter(t => t.category === c.id);
+      html += `<button class="cat-tab ${state.activeCat===c.id?'active':''}" onclick="setActiveCat('${esc(c.id)}')">${esc(c.icon)} ${esc(c.name)} <span class="cat-cnt">${ct.filter(t=>t.status!=='done').length}/${ct.length}</span></button>`;
     });
-    wrap.innerHTML = html;
+    document.getElementById('cat-tabs').innerHTML = html;
   }
 
   function renderBoard() {
-    const wrap = document.getElementById('board-container');
     const q = (document.getElementById('search-box')?.value || '').trim().toLowerCase();
     const cats = (state.data.categories || []).filter(c => state.activeCat === 'all' || c.id === state.activeCat);
-    const allTasks = state.data.tasks || [];
+    const all = state.data.tasks || [];
 
-    const htmlParts = cats.map(c => {
-      const cTasks = allTasks.filter(t => {
+    document.getElementById('board-container').innerHTML = cats.map(c => {
+      const cts = all.filter(t => {
         if (t.category !== c.id) return false;
         if (state.ownerFilter !== 'all' && t.owner !== state.ownerFilter && !(t.owner === 'both' && (state.ownerFilter === 'me' || state.ownerFilter === 'partner'))) return false;
         if (state.hideDone && t.status === 'done') return false;
         if (state.onlyP0 && t.priority !== 'P0') return false;
-        if (q) {
-          const hay = `${t.title} ${t.desc} ${t.dod || ''} ${t.proof || ''} ${t.note || ''} ${t.due || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (q && !`${t.title} ${t.dod||''} ${t.desc||''} ${t.proof||''}`.toLowerCase().includes(q)) return false;
         return true;
       });
-
-      const cardsHtml = cTasks.length ? cTasks.map(t => {
-        const isDone = t.status === 'done';
-        const isBlk = t.status === 'blocked';
-        const missingProof = isDone && !(t.proof && t.proof.trim());
-        const prioCls = t.priority === 'P0' ? 'b-p0' : (t.priority === 'P1' ? 'b-p1' : 'b-p2');
-        const ownerCls = t.owner === 'me' ? 'b-me' : (t.owner === 'partner' ? 'b-partner' : 'b-both');
-        const ownerTxt = t.owner === 'me' ? '👑 老闆（我）' : (t.owner === 'partner' ? '🐢 小龜' : '🤝 雙方協作');
-        const statusCls = t.status === 'doing' ? 's-doing' : (t.status === 'done' ? 's-done' : (t.status === 'blocked' ? 's-blocked' : (t.status === 'paused' ? 's-paused' : '')));
-        const safeLink = (t.link && /^https?:\/\//i.test(t.link)) ? `<a class="t-link" href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(t.link)}</a>` : '';
-        return `<div class="task-card ${isDone ? 'is-done' : ''} ${isBlk ? 'is-blocked' : ''}">
-          <input class="task-cb" type="checkbox" ${isDone ? 'checked' : ''} onchange="quickToggleDone('${esc(t.id)}', this.checked)" />
+      const cards = cts.length ? cts.map(t => {
+        const done = t.status === 'done', blk = t.status === 'blocked', miss = done && !(t.proof && t.proof.trim());
+        const pCls = t.priority === 'P0' ? 'b-p0' : (t.priority === 'P1' ? 'b-p1' : 'b-p2');
+        const oCls = t.owner === 'me' ? 'b-me' : (t.owner === 'partner' ? 'b-partner' : 'b-both');
+        const oTxt = t.owner === 'me' ? '👑老闆' : (t.owner === 'partner' ? '🐢小龜' : '🤝雙方');
+        const sCls = t.status === 'doing' ? 's-doing' : (done ? 's-done' : (blk ? 's-blocked' : ''));
+        const hasMore = (t.desc && t.desc.trim()) || (t.note && t.note.trim()) || (t.link && /^https?:\/\//i.test(t.link));
+        return `<div class="task-card ${done?'is-done':''} ${blk?'is-blocked':''}">
+          <input class="task-cb" type="checkbox" ${done?'checked':''} onchange="quickToggleDone('${esc(t.id)}', this.checked)" />
           <div class="task-main">
             <div class="task-top">
-              <span class="badge ${prioCls}">${esc(t.priority)}</span>
-              <span class="badge ${ownerCls}">${ownerTxt}</span>
-              ${isBlk ? `<span class="badge b-blk">🚨 卡關求救</span>` : ''}
-              ${t.due ? `<span class="badge b-due">⏱ ${esc(t.due)}</span>` : ''}
+              <span class="badge ${pCls}">${esc(t.priority)}</span>
+              <span class="badge ${oCls}">${oTxt}</span>
+              ${blk ? `<span class="badge b-blk">🚨卡關</span>` : ''}
+              ${t.due ? `<span class="badge b-due">${esc(t.due)}</span>` : ''}
               <span class="t-title">${esc(t.title)}</span>
             </div>
-            ${t.desc ? `<div class="t-desc">${esc(t.desc)}</div>` : ''}
-            ${t.dod ? `<div class="t-dod"><strong>✅ 驗收標準（怎麼算做完）：</strong>${esc(t.dod)}</div>` : ''}
-            ${t.proof && t.proof.trim() ? `<div class="t-proof"><strong>📎 交付證據：</strong>${esc(t.proof)}</div>` : ''}
-            ${missingProof ? `<div class="t-warn"><span>⚠️ 已勾完成但還沒填「交付證據（數字／連結／截圖）」！</span><button class="btn btn-rose btn-xs no-print" onclick="openTaskModal('${esc(t.id)}')">馬上補填</button></div>` : ''}
-            ${safeLink}
-            ${t.note ? `<div class="t-note">📝 備註：${esc(t.note)}</div>` : ''}
+            ${t.dod ? `<div class="t-dod">✅ 驗收：${esc(t.dod)}</div>` : ''}
+            ${t.proof && t.proof.trim() ? `<div class="t-proof">📎 證據：${esc(t.proof)}</div>` : ''}
+            ${miss ? `<div class="t-warn">⚠️ 漏填證據！請按右側「✏️」補連結或數字</div>` : ''}
+            ${hasMore ? `<details class="t-more"><summary>▸ 詳情與備註</summary><div class="t-more-body">${t.desc?`<div>${esc(t.desc)}</div>`:''}${t.note?`<div class="a">📝 ${esc(t.note)}</div>`:''}${(t.link&&/^https?:\/\//i.test(t.link))?`<a class="t-link" href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(t.link)}</a>`:''}</div></details>` : ''}
           </div>
           <div class="task-side no-print">
-            <select class="status-sel ${statusCls}" onchange="quickStatus('${esc(t.id)}', this.value)">
-              <option value="todo" ${t.status === 'todo' ? 'selected' : ''}>⬜ 待開始</option>
-              <option value="doing" ${t.status === 'doing' ? 'selected' : ''}>🔵 進行中</option>
-              <option value="blocked" ${t.status === 'blocked' ? 'selected' : ''}>🚨 卡關求救</option>
-              <option value="done" ${t.status === 'done' ? 'selected' : ''}>✅ 已完成</option>
-              <option value="paused" ${t.status === 'paused' ? 'selected' : ''}>⏸️ 暫緩</option>
+            <select class="status-sel ${sCls}" onchange="quickStatus('${esc(t.id)}', this.value)">
+              <option value="todo" ${t.status==='todo'?'selected':''}>⬜待辦</option>
+              <option value="doing" ${t.status==='doing'?'selected':''}>🔵進行</option>
+              <option value="blocked" ${t.status==='blocked'?'selected':''}>🚨卡關</option>
+              <option value="done" ${t.status==='done'?'selected':''}>✅完成</option>
+              <option value="paused" ${t.status==='paused'?'selected':''}>⏸️暫緩</option>
             </select>
-            <div class="task-tools">
-              <button class="btn btn-xs" onclick="openTaskModal('${esc(t.id)}')">✏️ 編輯／交證據</button>
-              <button class="btn btn-xs admin-only" title="上移" onclick="moveTask('${esc(t.id)}', -1)">↑</button>
-              <button class="btn btn-xs admin-only" title="下移" onclick="moveTask('${esc(t.id)}', 1)">↓</button>
-            </div>
+            <button class="btn btn-xs" onclick="openTaskModal('${esc(t.id)}')">✏️</button>
+            <button class="btn btn-xs admin-only" onclick="moveTask('${esc(t.id)}', -1)">↑</button>
+            <button class="btn btn-xs admin-only" onclick="moveTask('${esc(t.id)}', 1)">↓</button>
           </div>
         </div>`;
-      }).join('') : `<div class="box muted">（目前篩選條件下此分類沒有待辦項目，點右上角「➕ 新增任務」即可加入）</div>`;
+      }).join('') : `<div class="muted" style="padding:4px 8px;">（無符合項目）</div>`;
 
       return `<div class="cat-group">
         <div class="cat-head" style="border-left-color:${esc(c.color || '#10b981')};">
-          <div class="cat-head-top">
-            <h3>${esc(c.icon)} ${esc(c.name)}</h3>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
-              <button class="btn btn-xs" onclick="openTaskModal(null, '${esc(c.id)}')">➕ 在此分類新增</button>
-              <button class="btn btn-xs admin-only" onclick="openCatModal('${esc(c.id)}')">✏️ 改策略說明</button>
-            </div>
+          <div class="cat-head-left"><h3>${esc(c.icon)} ${esc(c.name)}</h3><span class="cat-goal">${esc(c.goal || '')}</span></div>
+          <div style="display:flex;gap:5px;" class="no-print">
+            <button class="btn btn-xs" onclick="openTaskModal(null, '${esc(c.id)}')">➕</button>
+            <button class="btn btn-xs admin-only" onclick="openCatModal('${esc(c.id)}')">✏️</button>
           </div>
-          <div class="cat-goal">🎯 目標：${esc(c.goal || '')}</div>
-          <div class="cat-strat">${esc(c.strategy || '')}</div>
         </div>
-        <div class="task-list">${cardsHtml}</div>
+        ${cards}
       </div>`;
-    });
-
-    wrap.innerHTML = htmlParts.join('');
+    }).join('');
   }
 
   function renderTemplates() {
-    const grid = document.getElementById('tpl-grid');
-    const tpls = state.data.templates || [];
-    if (!tpls.length) {
-      grid.innerHTML = `<div class="box muted">尚無私訊模板，點「開啟編輯後台 → 新增模板」即可建立。</div>`;
-      return;
-    }
-    grid.innerHTML = tpls.map(t => `<div class="tpl-card">
-      <div class="tpl-head">
+    document.getElementById('tpl-grid').innerHTML = (state.data.templates || []).map(t => `<div class="tpl-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
         <h3>${esc(t.title)}</h3>
-        <div style="display:flex;gap:5px;" class="no-print">
-          <button class="btn btn-xs admin-only" onclick="openTemplateModal('${esc(t.id)}')">✏️ 編輯</button>
+        <div style="display:flex;gap:4px;" class="no-print">
+          <button class="btn btn-xs admin-only" onclick="openTemplateModal('${esc(t.id)}')">✏️</button>
           <button class="btn btn-cyan btn-xs" onclick="copyTplById('${esc(t.id)}', this)">📋 複製</button>
         </div>
       </div>
       <pre class="tpl-pre">${esc(t.body)}</pre>
     </div>`).join('');
   }
-
-  function copyTplById(id, btn) {
-    const t = (state.data.templates || []).find(x => x.id === id);
-    if (t) copyText(t.body, btn);
-  }
+  function copyTplById(id, btn) { const t=(state.data.templates||[]).find(x=>x.id===id); if(t) copyText(t.body, btn); }
 
   function renderRedlines() {
-    const list = document.getElementById('red-list');
-    const arr = state.data.redlines || [];
-    list.innerHTML = arr.map((txt, idx) => `<div class="red-item">
+    document.getElementById('red-list').innerHTML = (state.data.redlines || []).map((txt, idx) => `<div class="red-item">
       <span>${esc(txt)}</span>
-      <div style="display:flex;gap:4px;shrink:0;" class="no-print">
+      <div style="display:flex;gap:4px;" class="no-print">
         <button class="btn btn-xs admin-only" onclick="editRedline(${idx})">✏️</button>
-        <button class="btn btn-rose btn-xs admin-only" onclick="delRedline(${idx})">🗑️</button>
+        <button class="btn btn-rose btn-xs admin-only" onclick="delRedline(${idx})">✕</button>
       </div>
     </div>`).join('');
   }
 
-  // ---- Idea Inbox Actions ----
+  // ---- Actions ----
   function addIdea() {
-    const inp = document.getElementById('idea-input');
-    const txt = inp.value.trim();
-    if (!txt) { toast('請輸入靈感內容', true); return; }
-    state.data.ideas = state.data.ideas || [];
-    state.data.ideas.unshift({
-      id: 'idea-' + Date.now(),
-      createdAt: todayStr(),
-      category: document.getElementById('idea-cat').value,
-      text: txt
-    });
-    inp.value = '';
-    persistChange();
-    renderIdeas();
-    toast('💡 已放進停放區！不會打斷小龜手頭工作');
+    const inp = document.getElementById('idea-input'), txt = inp.value.trim();
+    if (!txt) return;
+    state.data.ideas.unshift({ id:'idea-'+Date.now(), createdAt:todayStr().slice(5), category:document.getElementById('idea-cat').value, text:txt });
+    inp.value = ''; persistChange(); renderIdeas(); toast('💡 已放停放區');
   }
-
   function promoteIdea(idx) {
-    const it = (state.data.ideas || [])[idx];
-    if (!it) return;
+    const it = state.data.ideas[idx]; if (!it) return;
     openTaskModal(null, it.category);
     document.getElementById('f-from-idea').value = it.id;
-    document.getElementById('f-title').value = it.text.slice(0, 48);
+    document.getElementById('f-title').value = it.text.slice(0, 36);
     document.getElementById('f-desc').value = it.text;
     document.getElementById('f-owner').value = 'partner';
     document.getElementById('f-prio').value = 'P1';
-    toast('請設定優先級、負責人與驗收標準，儲存後會自動從停放區移出');
   }
-
-  function deleteIdea(idx) {
-    state.data.ideas.splice(idx, 1);
-    persistChange();
-    renderIdeas();
-    toast('🗑️ 已淘汰該靈感');
-  }
-
-  // ---- Coop Rules Actions ----
-  function addCoopRule() {
-    const tag = window.prompt('規則標籤（例如：防插隊／回報規格）：', '配合原則');
-    if (!tag) return;
-    const title = window.prompt('規則標題：', '');
-    if (!title) return;
-    const desc = window.prompt('詳細說明：', '');
-    state.data.coopRules.push({ id: 'r-' + Date.now(), tag: tag.trim(), title: title.trim(), desc: (desc || '').trim() });
-    persistChange();
-    renderCoopRules();
-  }
-
+  function deleteIdea(idx) { state.data.ideas.splice(idx, 1); persistChange(); renderIdeas(); }
   function editCoopRule(idx) {
-    const r = state.data.coopRules[idx];
-    if (!r) return;
-    const title = window.prompt('修改規則標題：', r.title);
-    if (title === null) return;
-    const desc = window.prompt('修改規則說明：', r.desc);
-    if (desc === null) return;
-    r.title = title.trim() || r.title;
-    r.desc = desc.trim();
-    persistChange();
-    renderCoopRules();
+    const r = state.data.coopRules[idx]; if (!r) return;
+    const t = window.prompt('改規則：', r.title); if (t === null) return;
+    r.title = t.trim() || r.title; persistChange(); renderCoopRules();
   }
 
-  function delCoopRule(idx) {
-    if (!confirm('確定刪除此配合規則？')) return;
-    state.data.coopRules.splice(idx, 1);
-    persistChange();
-    renderCoopRules();
-  }
-
-  // ---- Xiaogui 18:00 Daily Report Generator ----
-  function openDailyReportModal() {
-    refreshDailyPreview();
-    document.getElementById('daily-modal').classList.add('open');
-  }
-
+  function openDailyReportModal() { refreshDailyPreview(); document.getElementById('daily-modal').classList.add('open'); }
   function refreshDailyPreview() {
-    const myTasks = (state.data.tasks || []).filter(t => t.owner === 'partner' || t.owner === 'both');
-    const done = myTasks.filter(t => t.status === 'done');
-    const missingProof = done.filter(t => !(t.proof && t.proof.trim()));
-    const doing = myTasks.filter(t => t.status === 'doing');
-    const blocked = myTasks.filter(t => t.status === 'blocked');
-    const nextP0 = myTasks.filter(t => t.priority === 'P0' && t.status !== 'done').slice(0, 3);
-
-    const banner = document.getElementById('daily-check-banner');
-    if (missingProof.length > 0) {
-      banner.className = 'report-alert';
-      banner.innerHTML = `⚠️ <strong>防漏紅燈提醒：</strong>你有 <strong>${missingProof.length} 項</strong> 已勾選完成但「還沒填交付證據（連結／數字）」：${missingProof.map(x => `「${esc(x.title.slice(0, 22))}」`).join('、')}。建議先按「編輯／交證據」補上再交給老闆！`;
-    } else {
-      banner.className = 'report-ok';
-      banner.innerHTML = `✅ <strong>防漏檢查通過：</strong>已完成 ${done.length} 項、進行中 ${doing.length} 項、卡關 ${blocked.length} 項，所有完成項目均已附證據（無缺漏）。`;
-    }
-
-    const dm = document.getElementById('dr-dm').value || '0';
-    const rep = document.getElementById('dr-reply').value || '0';
-    const lds = document.getElementById('dr-leads').value || '0';
-    const med = (document.getElementById('dr-media').value || '').trim() || '無';
-    const blkTxt = (document.getElementById('dr-block').value || '').trim();
-
+    const my = (state.data.tasks || []).filter(t => t.owner === 'partner' || t.owner === 'both');
+    const done = my.filter(t => t.status === 'done'), miss = done.filter(t => !(t.proof && t.proof.trim()));
+    const doing = my.filter(t => t.status === 'doing'), blk = my.filter(t => t.status === 'blocked');
+    const nextP0 = my.filter(t => t.priority === 'P0' && t.status !== 'done').slice(0, 3);
+    const b = document.getElementById('daily-check-banner');
+    b.className = miss.length ? 'report-alert' : 'report-ok';
+    b.innerHTML = miss.length
+      ? `⚠️ 有 <b>${miss.length} 項</b>已完成但漏填證據：${miss.map(x=>esc(x.title)).join('、')}`
+      : `✅ 檢查通過（完成 ${done.length}｜進行 ${doing.length}｜卡關 ${blk.length}）`;
     const lines = [
-      `【🐢 小龜 18:00 每日戰報｜${todayStr()}】`,
-      ``,
-      `📊 一、今日核心量化數字`,
-      `• 海外私訊發送：${dm} 則｜收到回覆：${rep} 位`,
-      `• 複核名單／真人窗口：${lds} 筆`,
-      `• 短影音／SEO 產出：${med}`,
-      ``,
-      `✅ 二、今日已完成（附交付證據）`
+      `【🐢小龜日結｜${todayStr()}】`,
+      `📊 數字：私訊 ${document.getElementById('dr-dm').value||0}｜回覆 ${document.getElementById('dr-reply').value||0}｜窗口 ${document.getElementById('dr-leads').value||0}｜媒體 ${(document.getElementById('dr-media').value||'無').trim()}`,
+      `✅ 完成：${done.length ? '\n' + done.map(t=>`• ${t.title} → ${(t.proof||'⚠️缺證據').trim()}`).join('\n') : '無'}`,
+      `🔵 進行：${doing.length ? doing.map(t=>t.title).join('；') : '無'}`,
+      `🚨 卡關：${(blk.map(t=>t.title).concat((document.getElementById('dr-block').value||'').trim()?[document.getElementById('dr-block').value.trim()]:[])).join('；') || '無'}`,
+      `🎯 明日P0：${nextP0.length ? nextP0.map((t,i)=>`${i+1}.${t.title}`).join(' ') : '已清空，請老闆派單'}`
     ];
-    if (done.length) {
-      done.forEach(t => lines.push(`• [${t.priority}] ${t.title}\n  └ 證據：${(t.proof || '').trim() || '⚠️（尚未補填證據）'}`));
-    } else {
-      lines.push(`• （今日暫無勾選結案項）`);
-    }
-
-    lines.push(``, `🔵 三、目前進行中`);
-    if (doing.length) {
-      doing.forEach(t => lines.push(`• [${t.priority}] ${t.title}${t.note ? '（進度：' + t.note + '）' : ''}`));
-    } else {
-      lines.push(`• （無）`);
-    }
-
-    lines.push(``, `🚨 四、卡關求救（需老闆拍板）`);
-    if (blocked.length || blkTxt) {
-      blocked.forEach(t => lines.push(`• [卡關任務] ${t.title}${t.note ? ' — ' + t.note : ''}`));
-      if (blkTxt) lines.push(`• ${blkTxt}`);
-    } else {
-      lines.push(`• 無卡關，明天照表推進`);
-    }
-
-    lines.push(``, `🎯 五、明日 09:30 最優先 P0（Top 3）`);
-    if (nextP0.length) {
-      nextP0.forEach((t, i) => lines.push(`${i + 1}. ${t.title}（截止：${t.due || '優先'}）`));
-    } else {
-      lines.push(`• 所有 P0 已清空，明天請老闆從 P1 或靈感停放區指派下一批！`);
-    }
-
     document.getElementById('dr-preview').value = lines.join('\n');
   }
+  function copyDailyReport() { copyText(document.getElementById('dr-preview').value, null, '✅ 已複製日結！貼群組即可'); }
 
-  function copyDailyReport() {
-    const txt = document.getElementById('dr-preview').value;
-    copyText(txt, null, '✅ 已複製 18:00 標準日結！直接貼到群組給老闆即可');
-  }
-
-  // ---- Board Interactions ----
   function toggleAdminMode() {
     state.adminMode = !state.adminMode;
     document.body.classList.toggle('admin-mode', state.adminMode);
     const btn = document.getElementById('btn-admin-toggle');
     btn.classList.toggle('active', state.adminMode);
-    btn.textContent = state.adminMode ? '✅ 編輯後台開啟中' : '⚙️ 開啟編輯後台';
+    btn.textContent = state.adminMode ? '✅ 編輯中' : '⚙️ 編輯後台';
   }
-
-  function setActiveCat(catId) {
-    state.activeCat = catId;
-    renderCatTabs();
-    renderBoard();
-  }
-
-  function setOwnerFilter(owner, btn) {
-    state.ownerFilter = owner;
+  function setActiveCat(id) { state.activeCat = id; renderCatTabs(); renderBoard(); }
+  function setOwnerFilter(o, btn) {
+    state.ownerFilter = o;
     document.querySelectorAll('.f-pill[data-owner]').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    else {
-      const target = document.querySelector(`.f-pill[data-owner="${owner}"]`);
-      if (target) target.classList.add('active');
-    }
+    (btn || document.querySelector(`.f-pill[data-owner="${o}"]`))?.classList.add('active');
     renderBoard();
   }
-
-  function quickFilterXiaogui() {
-    setOwnerFilter('partner', null);
-    document.getElementById('board-section').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  function toggleHideDone(btn) {
-    state.hideDone = !state.hideDone;
-    btn.classList.toggle('active', state.hideDone);
-    renderBoard();
-  }
-
-  function toggleOnlyP0(btn) {
-    state.onlyP0 = !state.onlyP0;
-    btn.classList.toggle('active', state.onlyP0);
-    renderBoard();
-  }
-
-  function setOnlyP0() {
-    state.onlyP0 = true;
-    document.getElementById('pill-only-p0').classList.add('active');
-    renderBoard();
-    document.getElementById('board-section').scrollIntoView({ behavior: 'smooth' });
-  }
+  function quickFilterXiaogui() { setOwnerFilter('partner', null); document.getElementById('board-section').scrollIntoView({ behavior:'smooth' }); }
+  function toggleHideDone(btn) { state.hideDone = !state.hideDone; btn.classList.toggle('active', state.hideDone); renderBoard(); }
+  function toggleOnlyP0(btn) { state.onlyP0 = !state.onlyP0; btn.classList.toggle('active', state.onlyP0); renderBoard(); }
+  function setOnlyP0() { state.onlyP0 = true; document.getElementById('pill-only-p0').classList.add('active'); renderBoard(); document.getElementById('board-section').scrollIntoView({ behavior:'smooth' }); }
 
   function quickToggleDone(id, checked) {
-    const t = (state.data.tasks || []).find(x => x.id === id);
-    if (!t) return;
-    t.status = checked ? 'done' : 'todo';
-    persistChange();
-    renderAll();
-    if (checked && !(t.proof && t.proof.trim())) {
-      toast('⚠️ 已勾完成！別忘了點「編輯／交證據」補上數字或連結喔', true);
-    }
+    const t = state.data.tasks.find(x => x.id === id); if (!t) return;
+    t.status = checked ? 'done' : 'todo'; persistChange(); renderAll();
+    if (checked && !(t.proof && t.proof.trim())) toast('⚠️ 請點 ✏️ 補填交付證據', true);
   }
-
   function quickStatus(id, val) {
-    const t = (state.data.tasks || []).find(x => x.id === id);
-    if (!t) return;
-    t.status = val;
-    persistChange();
-    renderAll();
-    if (val === 'blocked') toast('🚨 已標記卡關並置頂！建議同步在備註寫清楚卡點與建議選項');
+    const t = state.data.tasks.find(x => x.id === id); if (!t) return;
+    t.status = val; persistChange(); renderAll();
   }
-
   function moveTask(id, delta) {
-    const arr = state.data.tasks || [];
-    const idx = arr.findIndex(x => x.id === id);
-    if (idx < 0) return;
-    const cat = arr[idx].category;
-    let target = idx + delta;
-    while (target >= 0 && target < arr.length && arr[target].category !== cat) target += delta;
-    if (target < 0 || target >= arr.length) return;
-    [arr[idx], arr[target]] = [arr[target], arr[idx]];
-    persistChange();
-    renderAll();
+    const arr = state.data.tasks, i = arr.findIndex(x => x.id === id); if (i < 0) return;
+    let j = i + delta; while (j >= 0 && j < arr.length && arr[j].category !== arr[i].category) j += delta;
+    if (j < 0 || j >= arr.length) return;
+    [arr[i], arr[j]] = [arr[j], arr[i]]; persistChange(); renderAll();
   }
 
-  function editAnnouncement() {
-    const next = window.prompt('修改頂部核心公告：', state.data.announcement || '');
-    if (next === null) return;
-    state.data.announcement = next.trim();
-    persistChange();
-    renderAll();
-    toast('已更新頂部公告');
-  }
-
-  function addRedline() {
-    const txt = window.prompt('輸入新的紅線提醒：', '❌ ');
-    if (!txt || !txt.trim()) return;
-    state.data.redlines = state.data.redlines || [];
-    state.data.redlines.push(txt.trim());
-    persistChange();
-    renderRedlines();
-  }
-
-  function editRedline(idx) {
-    const next = window.prompt('修改紅線提醒：', state.data.redlines[idx] || '');
-    if (next === null || !next.trim()) return;
-    state.data.redlines[idx] = next.trim();
-    persistChange();
-    renderRedlines();
-  }
-
-  function delRedline(idx) {
-    if (!confirm('確定要刪除這條紅線提醒嗎？')) return;
-    state.data.redlines.splice(idx, 1);
-    persistChange();
-    renderRedlines();
-  }
-
-  // ---- Modals ----
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
   function openTaskModal(taskId, presetCat) {
     const sel = document.getElementById('f-cat');
-    sel.innerHTML = (state.data.categories || []).map(c => `<option value="${esc(c.id)}">${esc(c.icon)} ${esc(c.name)}</option>`).join('');
-    const t = taskId ? (state.data.tasks || []).find(x => x.id === taskId) : null;
-    document.getElementById('task-modal-title').textContent = t ? '✏️ 編輯任務／填交付證據' : '➕ 新增正式任務';
+    sel.innerHTML = state.data.categories.map(c => `<option value="${esc(c.id)}">${esc(c.icon)} ${esc(c.name)}</option>`).join('');
+    const t = taskId ? state.data.tasks.find(x => x.id === taskId) : null;
+    document.getElementById('task-modal-title').textContent = t ? '✏️ 編輯／交證據' : '➕ 新增任務';
     document.getElementById('f-id').value = t ? t.id : '';
     document.getElementById('f-from-idea').value = '';
-    sel.value = t ? t.category : (presetCat || (state.activeCat !== 'all' ? state.activeCat : (state.data.categories[0]?.id || 'leads')));
+    sel.value = t ? t.category : (presetCat || (state.activeCat !== 'all' ? state.activeCat : 'leads'));
     document.getElementById('f-owner').value = t ? t.owner : 'partner';
     document.getElementById('f-prio').value = t ? t.priority : 'P0';
     document.getElementById('f-status').value = t ? t.status : 'todo';
     document.getElementById('f-title').value = t ? t.title : '';
-    document.getElementById('f-desc').value = t ? (t.desc || '') : '';
     document.getElementById('f-dod').value = t ? (t.dod || '') : '';
     document.getElementById('f-proof').value = t ? (t.proof || '') : '';
-    document.getElementById('f-due').value = t ? (t.due || '') : '本週內';
+    document.getElementById('f-due').value = t ? (t.due || '') : '本週';
     document.getElementById('f-link').value = t ? (t.link || '') : '';
+    document.getElementById('f-desc').value = t ? (t.desc || '') : '';
     document.getElementById('f-note').value = t ? (t.note || '') : '';
     document.getElementById('btn-del-task').style.display = t ? 'inline-flex' : 'none';
     document.getElementById('task-modal').classList.add('open');
   }
-
   function saveTaskModal() {
-    const title = document.getElementById('f-title').value.trim();
-    if (!title) { toast('請填寫任務標題', true); return; }
-    const id = document.getElementById('f-id').value;
-    const fromIdeaId = document.getElementById('f-from-idea').value;
+    const title = document.getElementById('f-title').value.trim(); if (!title) { toast('請填標題', true); return; }
+    const id = document.getElementById('f-id').value, fromIdea = document.getElementById('f-from-idea').value;
     const obj = {
-      id: id || ('t-' + Date.now()),
-      category: document.getElementById('f-cat').value,
-      owner: document.getElementById('f-owner').value,
-      priority: document.getElementById('f-prio').value,
-      status: document.getElementById('f-status').value,
-      title,
-      desc: document.getElementById('f-desc').value.trim(),
-      dod: document.getElementById('f-dod').value.trim(),
-      proof: document.getElementById('f-proof').value.trim(),
-      due: document.getElementById('f-due').value.trim(),
-      link: document.getElementById('f-link').value.trim(),
-      note: document.getElementById('f-note').value.trim()
+      id: id || ('t-' + Date.now()), category: document.getElementById('f-cat').value,
+      owner: document.getElementById('f-owner').value, priority: document.getElementById('f-prio').value,
+      status: document.getElementById('f-status').value, title,
+      dod: document.getElementById('f-dod').value.trim(), proof: document.getElementById('f-proof').value.trim(),
+      due: document.getElementById('f-due').value.trim(), link: document.getElementById('f-link').value.trim(),
+      desc: document.getElementById('f-desc').value.trim(), note: document.getElementById('f-note').value.trim()
     };
-    state.data.tasks = state.data.tasks || [];
     const idx = state.data.tasks.findIndex(x => x.id === obj.id);
-    if (idx >= 0) state.data.tasks[idx] = obj;
-    else state.data.tasks.unshift(obj);
-
-    if (fromIdeaId) {
-      state.data.ideas = (state.data.ideas || []).filter(x => x.id !== fromIdeaId);
-    }
-    persistChange();
-    renderAll();
-    closeModal('task-modal');
-    toast(fromIdeaId ? '✅ 已從靈感停放區轉為正式任務！' : (idx >= 0 ? '✅ 已更新任務' : '✅ 已新增任務'));
+    if (idx >= 0) state.data.tasks[idx] = obj; else state.data.tasks.unshift(obj);
+    if (fromIdea) state.data.ideas = state.data.ideas.filter(x => x.id !== fromIdea);
+    persistChange(); renderAll(); closeModal('task-modal'); toast('✅ 已儲存');
   }
-
   function deleteEditingTask() {
-    const id = document.getElementById('f-id').value;
-    if (!id || !confirm('確定要刪除這個任務嗎？')) return;
-    state.data.tasks = (state.data.tasks || []).filter(x => x.id !== id);
-    persistChange();
-    renderAll();
-    closeModal('task-modal');
-    toast('🗑️ 已刪除任務');
+    const id = document.getElementById('f-id').value; if (!id || !confirm('確定刪除？')) return;
+    state.data.tasks = state.data.tasks.filter(x => x.id !== id); persistChange(); renderAll(); closeModal('task-modal');
   }
 
-  function openCatModal(catId) {
-    const c = (state.data.categories || []).find(x => x.id === catId);
-    if (!c) return;
-    document.getElementById('c-id').value = c.id;
-    document.getElementById('c-icon').value = c.icon || '';
-    document.getElementById('c-name').value = c.name || '';
-    document.getElementById('c-goal').value = c.goal || '';
-    document.getElementById('c-strat').value = c.strategy || '';
-    document.getElementById('cat-modal').classList.add('open');
+  function openCatModal(id) {
+    const c = state.data.categories.find(x => x.id === id); if (!c) return;
+    document.getElementById('c-id').value = c.id; document.getElementById('c-icon').value = c.icon;
+    document.getElementById('c-name').value = c.name; document.getElementById('c-goal').value = c.goal;
+    document.getElementById('c-strat').value = c.strategy; document.getElementById('cat-modal').classList.add('open');
   }
-
   function saveCatModal() {
-    const id = document.getElementById('c-id').value;
-    const c = (state.data.categories || []).find(x => x.id === id);
-    if (!c) return;
-    c.icon = document.getElementById('c-icon').value.trim() || c.icon;
-    c.name = document.getElementById('c-name').value.trim() || c.name;
-    c.goal = document.getElementById('c-goal').value.trim();
-    c.strategy = document.getElementById('c-strat').value.trim();
-    persistChange();
-    renderAll();
-    closeModal('cat-modal');
-    toast('✅ 已更新分類策略');
+    const c = state.data.categories.find(x => x.id === document.getElementById('c-id').value); if (!c) return;
+    c.icon = document.getElementById('c-icon').value.trim() || c.icon; c.name = document.getElementById('c-name').value.trim() || c.name;
+    c.goal = document.getElementById('c-goal').value.trim(); c.strategy = document.getElementById('c-strat').value.trim();
+    persistChange(); renderAll(); closeModal('cat-modal');
   }
 
-  function openTemplateModal(tplId) {
-    const t = tplId ? (state.data.templates || []).find(x => x.id === tplId) : null;
-    document.getElementById('tpl-modal-title').textContent = t ? '✏️ 編輯私訊模板' : '➕ 新增私訊模板';
-    document.getElementById('t-id').value = t ? t.id : '';
-    document.getElementById('t-title').value = t ? t.title : '';
-    document.getElementById('t-body').value = t ? t.body : '';
-    document.getElementById('btn-del-tpl').style.display = t ? 'inline-flex' : 'none';
+  function openTemplateModal(id) {
+    const t = id ? state.data.templates.find(x => x.id === id) : null;
+    document.getElementById('t-id').value = t ? t.id : ''; document.getElementById('t-title').value = t ? t.title : '';
+    document.getElementById('t-body').value = t ? t.body : ''; document.getElementById('btn-del-tpl').style.display = t ? 'inline-flex' : 'none';
     document.getElementById('tpl-modal').classList.add('open');
   }
-
   function saveTplModal() {
-    const title = document.getElementById('t-title').value.trim();
-    const body = document.getElementById('t-body').value.trim();
-    if (!title || !body) { toast('標題與內文不可為空', true); return; }
+    const title = document.getElementById('t-title').value.trim(), body = document.getElementById('t-body').value.trim();
+    if (!title || !body) return;
     const id = document.getElementById('t-id').value || ('tpl-' + Date.now());
-    state.data.templates = state.data.templates || [];
-    const idx = state.data.templates.findIndex(x => x.id === id);
-    const obj = { id, category: 'leads', title, body };
-    if (idx >= 0) state.data.templates[idx] = obj;
-    else state.data.templates.push(obj);
-    persistChange();
-    renderTemplates();
-    closeModal('tpl-modal');
-    toast('✅ 已儲存私訊模板');
+    const idx = state.data.templates.findIndex(x => x.id === id), obj = { id, category:'leads', title, body };
+    if (idx >= 0) state.data.templates[idx] = obj; else state.data.templates.push(obj);
+    persistChange(); renderTemplates(); closeModal('tpl-modal');
   }
-
   function deleteEditingTpl() {
-    const id = document.getElementById('t-id').value;
-    if (!id || !confirm('確定要刪除這個模板嗎？')) return;
-    state.data.templates = (state.data.templates || []).filter(x => x.id !== id);
-    persistChange();
-    renderTemplates();
-    closeModal('tpl-modal');
-    toast('🗑️ 已刪除模板');
+    const id = document.getElementById('t-id').value; if (!id || !confirm('確定刪除？')) return;
+    state.data.templates = state.data.templates.filter(x => x.id !== id); persistChange(); renderTemplates(); closeModal('tpl-modal');
   }
+  function addRedline() { const t = window.prompt('新增紅線：', '❌ '); if (t && t.trim()) { state.data.redlines.push(t.trim()); persistChange(); renderRedlines(); } }
+  function editRedline(i) { const t = window.prompt('改紅線：', state.data.redlines[i]); if (t && t.trim()) { state.data.redlines[i] = t.trim(); persistChange(); renderRedlines(); } }
+  function delRedline(i) { if (confirm('確定刪除？')) { state.data.redlines.splice(i, 1); persistChange(); renderRedlines(); } }
 
-  // ---- Sync / Backend Functions ----
+  // ---- Sync ----
   function openSyncModal() {
     const gh = getGhCfg();
     document.getElementById('gh-who').value = gh.who || '老闆';
@@ -1489,207 +887,66 @@
     document.getElementById('gh-token').value = gh.token || '';
     document.getElementById('sync-modal').classList.add('open');
   }
-
   function saveGhSettings() {
-    const cfg = {
-      who: document.getElementById('gh-who').value.trim() || '團隊成員',
-      repo: document.getElementById('gh-repo').value.trim() || 'schmidtkaylan39-cpu/alpha-partner-blueprint',
-      token: document.getElementById('gh-token').value.trim()
-    };
-    localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
-    updateSyncBadge();
-    toast('🔑 已在本機瀏覽器記住雲端同步設定');
+    localStorage.setItem(GH_CFG_KEY, JSON.stringify({ who:document.getElementById('gh-who').value.trim()||'成員', repo:document.getElementById('gh-repo').value.trim(), token:document.getElementById('gh-token').value.trim() }));
+    updateSyncBadge(); toast('🔑 已記住設定');
   }
-
-  async function quickSaveCloudOrLocal() {
-    if (state.localBackend) await publishFromLocal();
-    else if (getGhCfg().token) await pushToGitHubApi();
-    else openSyncModal();
-  }
-
+  async function quickSaveCloudOrLocal() { if (state.localBackend) await publishFromLocal(); else if (getGhCfg().token) await pushToGitHubApi(); else openSyncModal(); }
   async function publishFromLocal() {
-    toast('🚀 正在寫回本機並發布給小龜...');
-    try {
-      const r = await fetch('/api/publish', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ data: state.data })
-      });
-      const j = await r.json();
-      if (j.ok) {
-        state.dirty = false;
-        updateSyncBadge();
-        toast('✅ ' + (j.message || '發布成功！'));
-      } else {
-        toast('❌ ' + (j.message || '發布失敗'), true);
-      }
-    } catch (e) {
-      toast('❌ 本機後台連線失敗：' + e.message, true);
-    }
+    toast('🚀 發布中...');
+    const r = await fetch('/api/publish', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ data: state.data }) });
+    const j = await r.json(); toast(j.ok ? '✅ ' + j.message : '❌ ' + j.message, !j.ok);
+    if (j.ok) { state.dirty = false; updateSyncBadge(); }
   }
-
   async function pushToGitHubApi() {
-    saveGhSettings();
-    const gh = getGhCfg();
-    if (!gh.token) { toast('請先填入 GitHub Fine-Grained Token', true); return; }
-    const apiUrl = `https://api.github.com/repos/${gh.repo}/contents/board-data.json`;
-    const headers = {
-      'Authorization': `Bearer ${gh.token}`,
-      'Accept': 'application/vnd.github+json',
-      'Content-Type': 'application/json'
-    };
-    try {
-      toast('☁️ 正在寫入雲端 board-data.json...');
-      let sha = undefined;
-      const getRes = await fetch(apiUrl + '?ref=main&t=' + Date.now(), { headers });
-      if (getRes.ok) sha = (await getRes.json()).sha;
-      state.data.updatedAt = nowStr();
-      state.data.updatedBy = gh.who || '團隊成員';
-      const jsonText = JSON.stringify(state.data, null, 2) + '\n';
-      const b64 = btoa(unescape(encodeURIComponent(jsonText)));
-      const putRes = await fetch(apiUrl, {
-        method: 'PUT',
-        headers,
-        body: JSON.stringify({
-          message: `chore: update ops board (${state.data.updatedBy} @ ${state.data.updatedAt})`,
-          content: b64,
-          branch: 'main',
-          ...(sha ? { sha } : {})
-        })
-      });
-      if (!putRes.ok) { toast('❌ 雲端儲存失敗：' + putRes.status, true); return; }
-      localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(state.data));
-      state.dirty = false;
-      updateSyncBadge();
-      toast('✅ 已同步到雲端！對方 30–60 秒重整即看到最新版');
-    } catch (e) {
-      toast('❌ 網路錯誤：' + e.message, true);
-    }
+    saveGhSettings(); const gh = getGhCfg(); if (!gh.token) { toast('請填 Token', true); return; }
+    const url = `https://api.github.com/repos/${gh.repo}/contents/board-data.json`;
+    const headers = { Authorization:`Bearer ${gh.token}`, Accept:'application/vnd.github+json', 'Content-Type':'application/json' };
+    let sha; const g = await fetch(url + '?ref=main&t=' + Date.now(), { headers }); if (g.ok) sha = (await g.json()).sha;
+    state.data.updatedAt = nowStr(); state.data.updatedBy = gh.who || '成員';
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(state.data, null, 2) + '\n')));
+    const p = await fetch(url, { method:'PUT', headers, body:JSON.stringify({ message:`chore: update board (${state.data.updatedBy})`, content:b64, branch:'main', ...(sha?{sha}:{}) }) });
+    if (!p.ok) { toast('❌ 儲存失敗 ' + p.status, true); return; }
+    localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(state.data)); state.dirty = false; updateSyncBadge(); toast('✅ 已同步到雲端');
   }
-
   async function pullLatestFromCloud(force) {
-    try {
-      const gh = getGhCfg();
-      let remote = null;
-      if (gh.token && gh.repo) {
-        const r = await fetch(`https://api.github.com/repos/${gh.repo}/contents/board-data.json?ref=main&t=${Date.now()}`, {
-          headers: { 'Authorization': `Bearer ${gh.token}`, 'Accept': 'application/vnd.github+json' }
-        });
-        if (r.ok) {
-          const j = await r.json();
-          remote = JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, '')))));
-        }
-      }
-      if (!remote) {
-        const r = await fetch('./board-data.json?t=' + Date.now(), { cache: 'no-store' });
-        if (r.ok) remote = await r.json();
-      }
-      if (!remote) { toast('無法拉取雲端資料', true); return; }
-      if (force || confirm('將以雲端最新版覆蓋本機草稿，確定繼續？')) {
-        state.data = remote;
-        localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(remote));
-        state.dirty = false;
-        renderAll();
-        toast('🔄 已拉取雲端最新內容！');
-      }
-    } catch (e) { toast('拉取失敗：' + e.message, true); }
-  }
-
-  function copySyncCode() {
-    const code = 'PNLBOARD:' + btoa(unescape(encodeURIComponent(JSON.stringify(state.data))));
-    copyText(code, null, '✅ 已複製同步碼！貼到群組讓對方套用即可同步');
-  }
-
-  function applySyncCode() {
-    const raw = document.getElementById('sync-paste-box').value.trim();
-    if (!raw) { toast('請先貼上同步碼或 JSON', true); return; }
-    try {
-      const jsonStr = raw.startsWith('PNLBOARD:')
-        ? decodeURIComponent(escape(atob(raw.slice(9).trim())))
-        : raw;
-      const parsed = JSON.parse(jsonStr);
-      if (!parsed || !Array.isArray(parsed.tasks)) throw new Error('格式缺少 tasks');
-      state.data = parsed;
-      persistChange(true);
-      renderAll();
-      closeModal('sync-modal');
-      toast('✅ 已套用最新同步內容！');
-    } catch (e) { toast('❌ 同步碼格式錯誤：' + e.message, true); }
-  }
-
-  function exportJsonFile() {
-    const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'board-data.json';
-    a.click();
-    toast('⬇️ 已下載 board-data.json');
-  }
-
-  function importJsonFile(ev) {
-    const file = ev.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(String(reader.result));
-        if (!Array.isArray(parsed.tasks)) throw new Error('缺少 tasks');
-        state.data = parsed;
-        persistChange(true);
-        renderAll();
-        closeModal('sync-modal');
-        toast('✅ 已匯入 JSON 資料！');
-      } catch (e) { toast('❌ 匯入失敗：' + e.message, true); }
-    };
-    reader.readAsText(file);
-  }
-
-  function resetToCloudDefault() {
-    if (!confirm('確定清除本機草稿並重新載入雲端預設資料？')) return;
-    localStorage.removeItem(LOCAL_DRAFT_KEY);
-    pullLatestFromCloud(true);
-  }
-
-  function copyText(txt, btn, customToast) {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(txt).then(() => {
-        if (btn) {
-          const prev = btn.textContent;
-          btn.textContent = '✅ 已複製';
-          setTimeout(() => btn.textContent = prev, 1600);
-        }
-        toast(customToast || '✅ 已複製到剪貼簿');
-      });
-    } else {
-      window.prompt('請手動複製：', txt);
+    const gh = getGhCfg(); let remote = null;
+    if (gh.token && gh.repo) {
+      const r = await fetch(`https://api.github.com/repos/${gh.repo}/contents/board-data.json?ref=main&t=${Date.now()}`, { headers:{ Authorization:`Bearer ${gh.token}`, Accept:'application/vnd.github+json' } });
+      if (r.ok) remote = JSON.parse(decodeURIComponent(escape(atob((await r.json()).content.replace(/\n/g,'')))));
     }
+    if (!remote) { const r = await fetch('./board-data.json?t=' + Date.now(), { cache:'no-store' }); if (r.ok) remote = await r.json(); }
+    if (!remote) return;
+    if (force || confirm('覆蓋本機草稿？')) { state.data = remote; localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(remote)); state.dirty = false; renderAll(); toast('🔄 已更新'); }
+  }
+  function copySyncCode() { copyText('PNLBOARD:' + btoa(unescape(encodeURIComponent(JSON.stringify(state.data)))), null, '✅ 已複製同步碼'); }
+  function applySyncCode() {
+    const raw = document.getElementById('sync-paste-box').value.trim(); if (!raw) return;
+    try {
+      const p = JSON.parse(raw.startsWith('PNLBOARD:') ? decodeURIComponent(escape(atob(raw.slice(9).trim()))) : raw);
+      if (!Array.isArray(p.tasks)) throw new Error('格式錯誤');
+      state.data = p; persistChange(true); renderAll(); closeModal('sync-modal'); toast('✅ 同步完成');
+    } catch (e) { toast('❌ ' + e.message, true); }
+  }
+  function exportJsonFile() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state.data,null,2)],{type:'application/json'})); a.download='board-data.json'; a.click(); }
+  function importJsonFile(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload=()=>{ try { const p=JSON.parse(String(r.result)); if(!Array.isArray(p.tasks)) throw 0; state.data=p; persistChange(true); renderAll(); closeModal('sync-modal'); toast('✅ 已匯入'); } catch { toast('❌ 格式錯',true); } }; r.readAsText(f); }
+  function resetToCloudDefault() { if (confirm('重載雲端預設？')) { localStorage.removeItem(LOCAL_DRAFT_KEY); pullLatestFromCloud(true); } }
+  function copyText(txt, btn, msg) {
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => { if(btn){const p=btn.textContent;btn.textContent='✅';setTimeout(()=>btn.textContent=p,1400);} toast(msg||'✅ 已複製'); });
+    else window.prompt('複製：', txt);
   }
 
-  // ---- Revenue Calculator ----
+  // ---- Calc ----
   const P = { m3:{b:0,k:5,v:3,d:35,a:0,r:80}, m12:{b:2,k:15,v:8,d:100,a:150,r:100}, y2:{b:10,k:25,v:8,d:200,a:500,r:100} };
   const f = n => Math.round(n).toLocaleString('en-US');
-  function goCalc(id, btn) {
-    const x = P[id];
-    sb.value=x.b; sk.value=x.k; sv.value=x.v; sd.value=x.d; sa.value=x.a; sr.value=x.r;
-    document.querySelectorAll('.pbtn').forEach(e=>e.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    runCalc();
-  }
+  function goCalc(id) { const x=P[id]; sb.value=x.b; sk.value=x.k; sv.value=x.v; sd.value=x.d; sa.value=x.a; sr.value=x.r; runCalc(); }
   function runCalc() {
     const b=+sb.value,k=+sk.value,v=+sv.value,d=+sd.value,a=+sa.value,r=+sr.value;
-    vb.textContent=b+' 位'; vk.textContent=k+' 位'; vv.textContent=v+' M U';
-    vd.textContent=d+' 戶'; va.textContent=f(a)+' 萬 U'; vr.textContent=r+'%';
-    const mult=r/100, br=b*50*80*mult, kr=k*v*100*mult, dr=d*0.3*220*mult;
-    const tr=br+kr+dr, cr=(a*10000*0.30*0.10)/12, g=tr+cr;
-    or.textContent=f(tr)+' U';
-    ors.textContent='大頭目 '+f(br)+'＋KOL '+f(kr)+'＋直客 '+f(dr);
-    oc.textContent=f(cr)+' U';
-    on.textContent=f(g)+' U';
-    oa.textContent=f(g*12)+' U / 年';
+    vb.textContent=b+'位'; vk.textContent=k+'位'; vv.textContent=v+'M'; vd.textContent=d+'戶'; va.textContent=f(a)+'萬U'; vr.textContent=r+'%';
+    const m=r/100, tr=(b*50*80+k*v*100+d*0.3*220)*m, cr=(a*10000*0.3*0.1)/12, g=tr+cr;
+    or.textContent=f(tr)+' U'; oc.textContent=f(cr)+' U'; on.textContent=f(g)+' U'; oa.textContent=f(g*12)+' U';
   }
-
-  runCalc();
-  bootData();
+  runCalc(); bootData();
 </script>
 </body>
 </html>
