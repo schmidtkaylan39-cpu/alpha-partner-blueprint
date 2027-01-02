@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>PnLAudit 夥伴開會重點（商業變現 × KOL 開發 × 影片選題）</title>
+  <title>PnLAudit 夥伴作戰看板（我 vs 夥伴代辦分類 × 四大主力路線 × 變現與 KOL）</title>
   <style>
     :root {
       --bg: #070b14; --card: #0e1626; --inset: #080d18; --border: #1e2d47;
       --text: #e6edf7; --muted: #93a4be; --dim: #64748b;
-      --green: #10b981; --amber: #f59e0b; --rose: #f43f5e; --cyan: #06b6d4;
+      --green: #10b981; --amber: #f59e0b; --rose: #f43f5e; --cyan: #06b6d4; --indigo: #818cf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.55; -webkit-font-smoothing: antialiased;
+      line-height: 1.56; -webkit-font-smoothing: antialiased;
     }
     .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     header {
@@ -25,7 +25,7 @@
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      max-width: 1080px; margin: 0 auto; padding: 10px 18px;
+      max-width: 1120px; margin: 0 auto; padding: 10px 18px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 15px; color: #fff; }
@@ -38,27 +38,28 @@
     .links a:hover { color: #fff; background: #142036; }
     .btn-sm { background: var(--green); color: #03150e; }
 
-    main { max-width: 1080px; margin: 0 auto; padding: 20px 18px 64px; display: flex; flex-direction: column; gap: 16px; }
-    section { scroll-margin-top: 66px; }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 18px 68px; display: flex; flex-direction: column; gap: 16px; }
+    section { scroll-margin-top: 68px; }
     .card {
-      background: linear-gradient(180deg, rgba(16, 26, 44, 0.86), rgba(10, 16, 29, 0.97));
-      border: 1px solid var(--border); border-radius: 14px; padding: 19px;
+      background: linear-gradient(180deg, rgba(16, 26, 44, 0.88), rgba(10, 16, 29, 0.97));
+      border: 1px solid var(--border); border-radius: 14px; padding: 20px;
     }
-    .c-green { border-color: rgba(16, 185, 129, 0.42); }
-    .c-amber { border-color: rgba(245, 158, 11, 0.42); }
-    .c-cyan { border-color: rgba(6, 182, 212, 0.42); }
+    .c-green { border-color: rgba(16, 185, 129, 0.44); }
+    .c-amber { border-color: rgba(245, 158, 11, 0.44); }
+    .c-cyan { border-color: rgba(6, 182, 212, 0.44); }
+    .c-rose { border-color: rgba(244, 63, 94, 0.44); }
 
     h1 { font-size: clamp(21px, 3vw, 29px); font-weight: 900; color: #fff; line-height: 1.3; margin-bottom: 6px; }
     h2 { font-size: 17.5px; font-weight: 900; color: #fff; margin-bottom: 10px; }
     h3 { font-size: 14.5px; font-weight: 800; color: #fff; margin-bottom: 7px; }
-    .sub { font-size: 13.5px; color: var(--muted); }
-    .g { color: #34d399; } .a { color: #fbbf24; } .r { color: #fb7185; } .c { color: #22d3ee; }
+    .sub { font-size: 13.4px; color: var(--muted); }
+    .g { color: #34d399; } .a { color: #fbbf24; } .r { color: #fb7185; } .c { color: #22d3ee; } .i { color: #a5b4fc; }
 
     .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
     .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
-    @media (max-width: 860px) { .g4 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: 1fr; } }
-    @media (max-width: 680px) { .g2, .g4 { grid-template-columns: 1fr; } .card { padding: 15px; } }
+    @media (max-width: 900px) { .g4 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .g2, .g4 { grid-template-columns: 1fr; } .card { padding: 15px; } }
 
     .box { background: var(--inset); border: 1px solid var(--border); border-radius: 11px; padding: 13px; }
     .kpi-l { font-size: 12px; color: var(--muted); font-weight: 700; }
@@ -70,18 +71,68 @@
     li::before { content: "▸"; position: absolute; left: 0; color: var(--green); font-weight: 900; }
     ul.amber li::before { color: var(--amber); }
     ul.cyan li::before { color: var(--cyan); }
+    ul.rose li::before { color: var(--rose); }
 
     .tag {
-      display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px;
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 9px;
       border-radius: 999px; margin-bottom: 7px;
     }
-    .tg { background: rgba(16,185,129,.15); color: #6ee7b7; }
-    .tc { background: rgba(6,182,212,.15); color: #67e8f9; }
-    .ta { background: rgba(245,158,11,.15); color: #fcd34d; }
-    .tr { background: rgba(244,63,94,.15); color: #fda4af; }
+    .tg { background: rgba(16,185,129,.16); color: #6ee7b7; }
+    .tc { background: rgba(6,182,212,.16); color: #67e8f9; }
+    .ta { background: rgba(245,158,11,.16); color: #fcd34d; }
+    .tr { background: rgba(244,63,94,.16); color: #fda4af; }
+    .ti { background: rgba(129,140,248,.16); color: #c7d2fe; }
+
+    /* Todo Board Controls */
+    .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+    .tab-btn {
+      background: var(--inset); border: 1px solid #2b3f63; color: var(--muted);
+      padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .tab-btn:hover { color: #fff; border-color: #4b6898; }
+    .tab-btn.active { background: rgba(16,185,129,.18); border-color: var(--green); color: #6ee7b7; }
+    .tab-btn.active-c { background: rgba(6,182,212,.18); border-color: var(--cyan); color: #67e8f9; }
+    .tab-btn.active-a { background: rgba(245,158,11,.18); border-color: var(--amber); color: #fcd34d; }
+
+    .todo-col { display: flex; flex-direction: column; gap: 10px; }
+    .todo-col.hidden { display: none; }
+    .todo-list { display: flex; flex-direction: column; gap: 9px; }
+    .todo-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      background: var(--inset); border: 1px solid var(--border); border-radius: 10px;
+      cursor: pointer; transition: border-color .15s, background .15s;
+    }
+    .todo-item:hover { border-color: #36507d; }
+    .todo-item.done { border-color: rgba(16,185,129,.52); background: rgba(16,185,129,.07); }
+    .todo-item.done .todo-title { text-decoration: line-through; color: #86efac; }
+    .todo-item input[type="checkbox"] { margin-top: 3px; width: 17px; height: 17px; accent-color: #10b981; flex-shrink: 0; cursor: pointer; }
+    .todo-body { flex: 1; min-width: 0; }
+    .todo-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .todo-title { font-size: 13.4px; font-weight: 800; color: #fff; }
+    .todo-desc { font-size: 12.2px; color: var(--muted); line-height: 1.5; }
+    .todo-desc code { background: #142038; color: #93c5fd; padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
+
+    .prio { font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+    .p0 { background: rgba(244,63,94,.2); color: #fda4af; border: 1px solid rgba(244,63,94,.4); }
+    .p1 { background: rgba(245,158,11,.18); color: #fcd34d; border: 1px solid rgba(245,158,11,.38); }
+    .p2 { background: rgba(100,116,139,.25); color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); }
+    .pdone { background: rgba(16,185,129,.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,.42); }
+
+    .prog-wrap { height: 7px; background: #0a1222; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin-top: 6px; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4); width: 0%; transition: width .25s ease; }
+
+    .ai-done-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 740px) { .ai-done-grid { grid-template-columns: 1fr; } }
+    .ai-item {
+      background: rgba(16,185,129,.06); border: 1px solid rgba(16,185,129,.34);
+      border-radius: 10px; padding: 11px 12px; font-size: 12.5px;
+    }
+    .ai-item b { color: #6ee7b7; display: block; margin-bottom: 3px; font-size: 13px; }
+    .ai-item span { color: #cbd5e1; }
 
     .twrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 11px; margin-top: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.8px; background: var(--inset); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.7px; background: var(--inset); }
     th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { background: #0d1525; color: #cbd5e1; font-weight: 800; white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
@@ -95,6 +146,27 @@
       margin-top: 11px; padding: 10px 13px; border-radius: 10px; font-size: 12.5px;
       background: rgba(6,182,212,.09); border: 1px solid rgba(6,182,212,.38); color: #cffafe;
     }
+    .alert-r {
+      margin-top: 11px; padding: 10px 13px; border-radius: 10px; font-size: 12.5px;
+      background: rgba(244,63,94,.09); border: 1px solid rgba(244,63,94,.38); color: #fecdd3;
+    }
+
+    /* Script Copy Cards */
+    .tpl-box {
+      background: var(--inset); border: 1px solid var(--border); border-radius: 11px;
+      padding: 13px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .tpl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tpl-pre {
+      background: #050811; border: 1px solid #1b2840; border-radius: 8px; padding: 10px 11px;
+      font-size: 12.2px; color: #dbe7f7; white-space: pre-wrap; line-height: 1.55;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    }
+    .btn-cp {
+      background: rgba(6,182,212,.16); border: 1px solid rgba(6,182,212,.45); color: #67e8f9;
+      font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+    }
+    .btn-cp:hover { background: rgba(6,182,212,.28); color: #fff; }
 
     .vgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-top: 11px; }
     @media (max-width: 720px) { .vgrid { grid-template-columns: 1fr; } }
@@ -118,17 +190,6 @@
     .shead { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
     input[type="range"] { width: 100%; accent-color: #10b981; cursor: pointer; }
 
-    /* Checklist */
-    .ck {
-      display: flex; align-items: flex-start; gap: 10px; padding: 10px 11px;
-      background: var(--inset); border: 1px solid var(--border); border-radius: 10px;
-      cursor: pointer; font-size: 13px;
-    }
-    .ck.on { border-color: rgba(16,185,129,.55); background: rgba(16,185,129,.07); }
-    .ck input { margin-top: 2px; width: 16px; height: 16px; accent-color: #10b981; flex-shrink: 0; }
-    .ck b { color: #fff; display: block; }
-    .ck span { color: var(--muted); font-size: 12px; }
-
     .bar {
       margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       padding: 11px 13px; border-radius: 10px; background: rgba(6,182,212,.09); border: 1px solid rgba(6,182,212,.35); font-size: 12.8px;
@@ -150,9 +211,9 @@
     @media print {
       header, .no-print { display: none !important; }
       body { background: #fff; color: #111; }
-      .card, .box, .srow, .ck, .vcard { background: #fff !important; border-color: #cbd5e1 !important; color: #111 !important; }
-      h1, h2, h3, .ck b { color: #0f172a !important; }
-      li, td, p, .sub, .kpi-l, .ck span { color: #334155 !important; }
+      .card, .box, .srow, .todo-item, .vcard, .tpl-box, .ai-item { background: #fff !important; border-color: #cbd5e1 !important; color: #111 !important; }
+      h1, h2, h3, .todo-title, .ai-item b { color: #0f172a !important; }
+      li, td, p, .sub, .kpi-l, .todo-desc, .tpl-pre { color: #334155 !important; }
     }
   </style>
 </head>
@@ -160,14 +221,15 @@
 
 <header class="no-print">
   <div class="nav">
-    <div class="brand"><span class="logo">PNL</span> 夥伴開會重點（變現 × KOL × 影片）</div>
+    <div class="brand"><span class="logo">PNL</span> 夥伴作戰看板（2027-01-03 定案版）</div>
     <div class="links">
-      <a href="#revenue">收入怎麼來</a>
-      <a href="#kol">KOL 怎麼拉</a>
-      <a href="#videos">影片拍什麼</a>
-      <a href="#calc">收入試算</a>
-      <a href="#conclusion">最終總結</a>
-      <a href="#plan">分工＋拍板</a>
+      <a href="#todos">✅ 我 vs 夥伴代辦</a>
+      <a href="#routes">🎯 四大路線＆實盤</a>
+      <a href="#scripts">💬 私訊模板</a>
+      <a href="#revenue">💰 收入結構</a>
+      <a href="#kol">🤝 KOL 策略</a>
+      <a href="#videos">🎬 影片賽道</a>
+      <a href="#calc">🧮 試算機</a>
       <button class="btn-sm" onclick="window.print()">列印 PDF</button>
     </div>
   </div>
@@ -175,26 +237,318 @@
 
 <main>
 
-  <!-- HERO -->
+  <!-- HERO + LIVE PROGRESS SUMMARY -->
   <section class="card c-green">
-    <span class="tag tg">🎯 夥伴會議三核心</span>
-    <h1>只對齊三件事：<span class="g">收入怎麼來</span> × <span class="c">KOL 怎麼拉</span> × <span class="a">影片拍什麼</span></h1>
-    <p class="sub">定位：<strong>PnL Audit｜全球 AI 交易研究與創作者合作平台</strong>。對外靠雙語爆款數據內容與免費工具抓海外流量，對內靠頂級代理批發差價＋低回撤實盤帶單把流量放大成現金流。</p>
+    <span class="tag tg">🚀 2027-01-03 最新更新｜我 vs 夥伴代辦分類 ＋ AI 技術收尾完工</span>
+    <h1>不再空轉堆功能：把<span class="g">我的待辦</span>與<span class="c">夥伴待辦</span>切乾淨，明天照表衝業績</h1>
+    <p class="sub">本頁整合最新紅隊審核定案（<strong>四大海外主力路線、封殺台灣綠葉場、開源 Passivbot 全開 Post-Only Maker 實盤參數</strong>），並將「創辦人親辦 / 夥伴執行 / AI 已完工驗收」三軌分欄，勾選進度自動保存在本機瀏覽器。</p>
     <div class="g3" style="margin-top:13px;">
-      <div class="box" style="border-color:rgba(16,185,129,.45);">
-        <div class="kpi-l">💰 收入來源（四大現金流）</div>
-        <div class="kpi-v g">返傭批發 ＋ 實盤分潤</div>
-        <div class="kpi-s">直客返傭｜中小 KOL｜大頭目代理｜帶單 10% 分潤</div>
+      <div class="box" style="border-color:rgba(16,185,129,.48);">
+        <div class="kpi-l">👑 我的待辦（創辦人：實盤＋BD＋成交）</div>
+        <div class="kpi-v g mono" id="kpi-me">0 / 6 完成</div>
+        <div class="prog-wrap"><div class="prog-fill" id="bar-me"></div></div>
+        <div class="kpi-s" style="margin-top:5px;">實盤開跑、Passivbot/CuanBot、BD 條款、大咖成交</div>
       </div>
-      <div class="box" style="border-color:rgba(6,182,212,.45);">
-        <div class="kpi-l">🤝 現有海外大戶精準池</div>
-        <div class="kpi-v c mono">65 位大帶單員 ＋ 精選大社群</div>
-        <div class="kpi-s">鎖定付費交易學院／MCN／戰隊隊長（嚴排台灣與禁用區）</div>
+      <div class="box" style="border-color:rgba(6,182,212,.48);">
+        <div class="kpi-l">⚡ 夥伴待辦（全職夥伴：開發＋名單＋內容）</div>
+        <div class="kpi-v c mono" id="kpi-partner">0 / 6 完成</div>
+        <div class="prog-wrap"><div class="prog-fill" id="bar-partner"></div></div>
+        <div class="kpi-s" style="margin-top:5px;">路線 3 高頻小號、路線 4 量化/EA、46 筆名單、雙語短片</div>
       </div>
-      <div class="box" style="border-color:rgba(245,158,11,.45);">
-        <div class="kpi-l">🎬 爆款內容飛輪（中＋英）</div>
-        <div class="kpi-v a">5 大主力影片賽道</div>
-        <div class="kpi-s">1of10 實測驗證 365x～837x 高流量題型</div>
+      <div class="box" style="border-color:rgba(245,158,11,.48);">
+        <div class="kpi-l">🤖 AI 本次已完工並通過驗證</div>
+        <div class="kpi-v a mono">7 / 7 完工</div>
+        <div class="prog-wrap"><div class="prog-fill" style="width:100%;background:#f59e0b;"></div></div>
+        <div class="kpi-s" style="margin-top:5px;">5 項站內硬傷修復＋Passivbot Post-Only＋4 語小工具＋模板</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE 0: CATEGORIZED INTERACTIVE TO-DO BOARD -->
+  <section id="todos" class="card c-cyan">
+    <span class="tag tc">✅ 分類待辦事項總表（可勾選追蹤｜點擊下方切換只看自己負責項目）</span>
+    <h2>三人分工零重疊：創辦人抓「實盤＋大咖成交」，夥伴抓「路線 3＋4 開發＋雙語內容」，AI 已把技術債清完</h2>
+
+    <div class="tabs no-print">
+      <button class="tab-btn active" data-view="all" onclick="setView('all', this)">📋 全部顯示（我 ＋ 夥伴 ＋ AI 完工）</button>
+      <button class="tab-btn" data-view="me" onclick="setView('me', this)">👑 只看我的待辦（創辦人）</button>
+      <button class="tab-btn" data-view="partner" onclick="setView('partner', this)">⚡ 只看夥伴待辦（全職夥伴）</button>
+      <button class="tab-btn" data-view="ai" onclick="setView('ai', this)">🤖 只看 AI 本次已做完的事</button>
+    </div>
+
+    <div class="g2" id="human-grid">
+      <!-- FOUNDER COLUMN -->
+      <div class="todo-col" data-col="me">
+        <div class="box" style="border-color:rgba(16,185,129,.45);">
+          <h3 class="g" style="margin-bottom:9px;">👑 我的待辦（創辦人專屬｜帳號、實盤、BD、成交）</h3>
+          <div class="todo-list">
+
+            <label class="todo-item" data-owner="me" data-id="m1">
+              <input type="checkbox" onchange="toggleTodo(this)" />
+              <div class="todo-body">
+                <div class="todo-top"><span class="prio p0">P0 今天必做</span><span class="todo-title">開源 Passivbot v9 防禦實盤上線（全開 Post-Only Maker）</span></div>
+                <div class="todo-desc">先用賠得起的小額自有資金開跑 <strong>1 個核心防禦實盤</strong>（勿拿大資金重押 20% 進攻盤），並與代理帳號 100% 物理隔離。AI 已將 <code>track_c_passivbot_1_55x_bitget.json</code> 與 <code>1_8x.json</code> 鎖定 <code>time_in_force: "post_only"</code> ＋ <code>market_orders_allowed: false</code>（預掛限價網格等價格來撞，無漏單脫鉤；HSL 強平維持 <code>market</code> 保命）。填入真實 API Key 即可跑滿 30–90 天官方紀錄。</div>
+              </div>
+            </label>
+
+            <label class="todo-item" data-owner="me" data-id="m2">
+              <input type="checkbox" onchange="toggleTodo(this)" />
+              <div class="todo-body">
+                <div class="todo-top"><span class="prio p0">P0 今天必做</span><span class="todo-title">調整已架好的 CuanBot 跟單機器人參數（1.0x＋混合執行）</span></div>
+                <div class="todo-desc">幣安原頁實測翻案：<strong>CuanBot</strong> 597 天 365D <code>+93.68%</code>、MDD 僅 <code>8.54%</code>、零提現補倉。請將倍數由 2x 調回 <strong>1.0x</strong>（免 10% 分潤已穩達目標區間且回撤可控）；若採 API 追訊號複製，務必用<strong>混合執行</strong>（首倉 Post-Only 5–10s 漲超 +0.15% 放棄、DCA 等 10s 轉限價、止盈 2–3s 轉 IOC/Taker、止損 100% Taker）。多空組合：<code>CuanBot (1.0x 純多)</code> ＋ <code>Eenis</code>/<code>Alpha猎手2026</code> ＋ 小倉偏空 <code>星辰社区-意钦</code>（硬止損 -15%）＋ 留 40%–50% 冷倉現金。</div>
+              </div>
+            </label>
+
+            <label class="todo-item" data-owner="me" data-id="m3">
+              <input type="checkbox" onchange="toggleTodo(this)" />
+              <div class="todo-body">
+                <div class="todo-top"><span class="prio p0">P0 今天核對</span><span class="todo-title">檢查幣安 360 天+老號的歷史 365D 最大回撤（決定用老號或新號）</span></div>
+                <div class="todo-desc">若老號過去 <code>-5%</code> 背後的歷史 MDD <strong>&lt; 10%</strong> 且無爆倉黑歷史 → <strong>優先用老號</strong>，2–3 週穩打翻正後同時吃 30D 短期榜 ＋ 365D 大戶篩選紅利；若曾有大回撤黑歷史 → 直接換全新乾淨號起跑。</div>
+              </div>
+            </label>
+
+            <label class="todo-item" data-owner="me" data-id="m4">
+              <input type="checkbox" onchange="toggleTodo(this)" />
+              <div class="todo-body">
+                <div class="todo-top"><span class="prio p0">P0 本週必問</span><span class="todo-title">向 Bitget 官方 BD 書面確認 4 項關鍵條款</span></div>
+                <div class="todo-desc">① 最新開放國家白名單（核對拉美/印尼/越南/菲律賓/土耳其/印度等）；② 50% 無考核子代理繼承 ＋ 月量破 5,000 萬 U 階梯特批 55%；③ 申請 <strong>Bitget Live 網頁版直播權限</strong>，並白紙黑字確認「Live 激勵與 75% 主約交易量是否互斥」（嚴禁掛機與預錄播）；④ 確認好友自動返現已親手調成 <code>20%</code>。</div>
+              </div>
+            </label>
+
+            <label class="todo-item" data-owner="me" data-id="m5">
+              <input type="checkbox" onchange="toggleTodo(this)" />
+              <div class="todo-body">
+                <div class="todo-top"><span class="prio p1">P1 14 天衝首單</span><span class="todo-title">每週親自展示與成交 15–20 位 SSS/SS 決策者</span></div>
+                <div class="todo-desc">鎖定付費交易學院（Skool/Whop）、MCN、戰隊隊長、前 18 大帶單員。用「1 頁冠名交易成本健檢樣張」換 10 分鐘展示，<strong>先 50% 起步（絕不一開始讓 55%）</strong>，14 天內拼出首單與前 3–5 個真實出量案例。</div>
+              </div>
+            </label>
+
+            <label class="todo-item" data-owner="me" data-id="m6">
+              <input type="checkbox" onchange="toggleTodo(this)" />
+              <div class="todo-body">
+                <div class="todo-top"><span class="prio p1">P1 上線放行</span><span class="todo-title">填入 Cloudflare Secrets 上線 PnLAudit.com ＋ 正式收費前確認律師意見書</span></div>
+                <div class="todo-desc">依 <code>ENGINEER_SOP.md</code> 執行 <code>wrangler pages secret put</code> 寫入加密連結與 Discord OAuth2（站內已修完 Fail-Closed 白名單且主站自動 404 隱藏本會議頁）；正式對外收費或開帶單抽成前，完成台灣專業律師法遵定性。</div>
+              </div>
+            </label>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTNER COLUMN -->
+      <div class="todo-col" data-col="partner">
+        <div class="box" style="border-color:rgba(6,182,212,.45);">
+          <h3 class="c" style="margin-bottom:9px;">⚡ 夥伴待辦（全職夥伴專屬｜明天立刻開打收現金＋內容執行）</h3>
+          <div class="todo-list">
+
+            <label class="todo-item" data-owner="partner" data-id="p1">
+              <input type="checkbox" onchange="toggleTodo(this)" />
+              <div class="todo-body">
+                <div class="todo-top"><span class="prio p0">P0 明天立刻打</span><span class="todo-title">【路線 3】海外高頻合約小號精準開發（只吃 75% 代理線）</span></div>
+                <div class="todo-desc">在 <strong>X、幣安廣場</strong> 每日精篩 15–20 位「<strong>300–3,000 粉、日更合約對帳、截圖為幣安/OKX/Bybit、非台灣且非禁區</strong>」的高頻玩家。⚠️ <strong>幣安廣場嚴禁站內導流</strong>，透過簡介/同名反查其 X 帳號於站外私訊；<strong>絕口不提帶單</strong>，直接複製下方【模板 A】丟「勝率 70% 為何倒賠 / 手續費計算機」只談合規省費！</div>
+              </div>
+            </label>
+
+            <label class="todo-item" data-owner="partner" data-id="p2">
+              <input type="checkbox" onchange="toggleTodo(this)" />
+              <div class="todo-body">
+                <div class="todo-top"><span class="prio p0">P0 本週並行</span><span class="todo-title">【路線 4】跨界海外量化客 ＋ 外匯 MT4/5 EA / FTMO 交易員開發</span></div>
+                <div class="todo-desc">在海外 <strong>FMZ / Freqtrade / Python 量化社群</strong> 與 <strong>外匯 EA / FTMO 考試社群</strong>（嚴排台灣與禁區）篩選高新戶率目標。嚴禁使用「喊單老師」語氣，全部用數學語言（Maker 費率、API 延遲、夏普、MDD）切入，直接套用下方【模板 B】與【模板 C】。</div>
+              </div>
+            </label>
+
+            <label class="todo-item" data-owner="partner" data-id="p3">
+              <input type="checkbox" onchange="toggleTodo(this)" />
+              <div class="todo-body">
+                <div class="todo-top"><span class="prio p1">P1 本週必查</span><span class="todo-title">人工複核現有 46 筆海外洗淨名單 ＋ 前 18 大帶單員真人窗口</span></div>
+                <div class="todo-desc">打開本機已洗淨零台零禁區的 <code>00_B2B_TOP50_START_TODAY.csv</code>（46 筆）與 <code>00_CEX_LEAD_TRADERS_SEED_QUEUE.csv</code>（前 18 大優先）。不要只發冷 Email，改查<strong>官網 Partnerships / LinkedIn / X / Discord 商務工單 / 越南 Zalo OA</strong>，每天登記 CRM 漏斗（研究→觸達→回覆→展示→成交）。</div>
+              </div>
+            </label>
+
+            <label class="todo-item" data-owner="partner" data-id="p4">
+              <input type="checkbox" onchange="toggleTodo(this)" />
+              <div class="todo-body">
+                <div class="todo-top"><span class="prio p1">P1 週更 2–3 支</span><span class="todo-title">海外雙語「實盤實驗室」45–55 秒快剪短片（只攻 YT Shorts ＋ X）</span></div>
+                <div class="todo-desc">視覺固定用 <strong>TradingView 乾淨圖表／自家 <code>PnLAudit.com</code> 工具頁</strong>（不露臉、不滿屏馬賽克、不硬追日更）。主題只拍獨家硬核題：<strong>407 組深度查帳、100 群去識別化反指、勝率 70% 為何倒賠</strong>。務必用<strong>家用寬頻 IP</strong> 分獨立 Chrome Profile 上傳，口播與簡介 0 交易所名、0 邀請碼。</div>
+              </div>
+            </label>
+
+            <label class="todo-item" data-owner="partner" data-id="p5">
+              <input type="checkbox" onchange="toggleTodo(this)" />
+              <div class="todo-body">
+                <div class="todo-top"><span class="prio p1">P1 隨時備戰</span><span class="todo-title">【路線 5】100 群暴跌警報監控 ＋ 暴跌後 48h 扛針素材與直播看板</span></div>
+                <div class="todo-desc">以 100 個付費群為全網情緒警報器，一出現全網插針爆倉潮，48 小時內協助整理我方公開實盤「這次實際回撤多少、如何扛住」的對照圖卡（絕不保證未來回撤上限），配合創辦人開海外華語/英語 Bitget Live 並收錄成回放。</div>
+              </div>
+            </label>
+
+            <label class="todo-item" data-owner="partner" data-id="p6">
+              <input type="checkbox" onchange="toggleTodo(this)" />
+              <div class="todo-body">
+                <div class="todo-top"><span class="prio p2">P2 紅線牢記</span><span class="todo-title">永久封殺 3 顆地雷（台灣綠葉場、台灣 100U 短片號、禁區返傭）</span></div>
+                <div class="todo-desc">❌ <strong>絕不碰 PTT 與台灣 Threads 綠葉放貸圈</strong>（80/20 衛星配置改打海外英文/華語 DeFi Aave/美債收息圈）；❌ 不另開台灣 100 U 個人號、不發即時開單限動、不點名任何 VIP 群主；❌ 禁區（<code>TW/CN/RU/BY/KZ/BR/KR/US/GB/SG/HK/MY/JP/TH/AE/EU</code>）與國別不明帳號禁發返傭邀約。</div>
+              </div>
+            </label>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI COMPLETED PANEL -->
+    <div class="todo-col" data-col="ai" style="margin-top:13px;">
+      <div class="box" style="border-color:rgba(245,158,11,.42);">
+        <h3 class="a" style="margin-bottom:9px;">🤖 AI 本次已幫你「做完並實測通過」的 7 項硬核工程收尾</h3>
+        <div class="ai-done-grid">
+          <div class="ai-item">
+            <b>✅ 1. 開源 Passivbot v9 全開 Post-Only Maker（已通過單元測試）</b>
+            <span>已將 <code>track_c_passivbot_1_55x_bitget.json</code>、<code>track_c_passivbot_1_8x.json</code> 與產生腳本全面改為 <code>time_in_force: "post_only"</code> ＋ <code>market_orders_allowed: false</code>（HSL 緊急強平保留 <code>market</code>），並於 <code>test_lead_engine_safety.py</code> 加入回歸斷言保護。</span>
+          </div>
+          <div class="ai-item">
+            <b>✅ 2. 修復 <code>ai_pk_daily_runner.py</code> 3 項精算失真硬傷</b>
+            <span>① 修正勝率在扣出場摩擦前就誤判獲勝的 Bug；② 改接 Binance USDT-M 永續合約 K 線＋真實 8 小時資金費率；③ 移除守關池獨享 20% 費率特權改全場公平同基準，並新增 <code>--append-ledger</code> 追加帳本模式與模擬標籤透明化。</span>
+          </div>
+          <div class="ai-item">
+            <b>✅ 3. 修復首頁同屏數字打架與手續費 <code>-$0.0</code> 顯示 Bug</b>
+            <span>移除 <code>index.html</code> 與 <code>funnel-config.js</code> 寫死的 <code>&lt; 6.0%</code> 矛盾標語，改由 <code>pk_scoreboard.json</code> 即時同源驅動 Hero 卡片，並修妥排行榜漏讀 <code>fees_paid_usd</code>、<code>equity_usd</code>、<code>day_number</code> 的欄位錯誤。</span>
+          </div>
+          <div class="ai-item">
+            <b>✅ 4. 升級 <code>_middleware.js</code> 嚴格 Fail-Closed 白名單 ＋ CSP ＋ 404 防洩漏</b>
+            <span>未列入開放白名單之國碼（含 <code>MY/TH/AE/KR/BR/EU</code>）一律預設降級 <code>NO_CEX</code>，補齊 <code>Content-Security-Policy</code>，且在公開主站 <code>PnLAudit.com</code> 自動把 <code>/meeting.html</code> 等內部頁回傳 HTTP 404 徹底防外洩。</span>
+          </div>
+          <div class="ai-item">
+            <b>✅ 5. 替換 <code>whale-radar.html</code> 全部 11 個 <code>$0.00</code> 死地址</b>
+            <span>實連 Hyperliquid API 逐一驗收，將全部 11 個無效佔位地址換為真實活躍高資金地址（含 <code>+convexity</code>、<code>HyperGrowth</code> 等），全榜 14/14 皆為真實鏈上非零數據。</span>
+          </div>
+          <div class="ai-item">
+            <b>✅ 6. 上線第 10 款免費四語引流小工具 <code>winrate-trap.html</code></b>
+            <span>已將「勝率 70%，為什麼還倒賠？」（繁中／英文／印尼文／西語）接入 <code>PnLAudit.com</code> 首頁與全站鏡像，免上傳、無外洩網址，可直接當路線 3 開發敲門磚。</span>
+          </div>
+          <div class="ai-item" style="grid-column: 1 / -1;">
+            <b>✅ 7. 補齊路線 3＋4 海外精準篩人規則 ＋ 中／英零廣告感私訊模板 ＋ 全專案自動化驗收</b>
+            <span>已內嵌於下方【私訊軍火庫】供夥伴一鍵複製直接開打；同步完成 <code>sync_web_mirrors.py</code> 鏡像同步、<code>verify_all.py</code> 全檢、<code>test_lead_engine_safety.py</code> 安全測試與本線上作戰頁更新。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bar no-print">
+      <span>每次開完早會或收工前勾選完成項目，點右側按鈕即可一鍵複製「我與夥伴的最新執行回報」貼給對方或 AI。</span>
+      <button class="btn-go" id="cp-todo" onclick="copyTodoStatus()">📋 複製我與夥伴的代辦進度</button>
+    </div>
+  </section>
+
+  <!-- SECTION: 4 GREENLIT EXECUTION ROUTES + PASSIVBOT LIVE SPEC -->
+  <section id="routes" class="card c-green">
+    <span class="tag tg">🎯 最新拍板｜四大主力執行路線（已拆雷定案）＋ 實盤執行引擎規範</span>
+    <h2>保留高轉換 4 條主力路線，正式封殺台灣綠葉場；實盤與跟單執行規則一次寫清楚</h2>
+
+    <div class="twrap">
+      <table>
+        <thead>
+          <tr>
+            <th>主力路線</th>
+            <th>評級與負責人</th>
+            <th>執行核心與必守拆雷細節</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>路線 3：海外高頻合約小號精準開發</strong><br /><span class="g">最快見現金｜只吃 75% 代理線</span></td>
+            <td><span class="prio p0">98 分 SSS</span><br /><strong>夥伴明天立刻打</strong></td>
+            <td>X、幣安廣場精篩 300–3,000 粉、日更合約對帳且截圖為幣安/OKX/Bybit 之海外玩家。<strong>幣安廣場絕不站內導流</strong>（反查 X 站外聯繫）；<strong>絕口不提帶單</strong>，丟「手續費失血 / 勝率 70% 小工具」談合規降費；嚴排台灣與所有禁區。</td>
+          </tr>
+          <tr>
+            <td><strong>路線 4：跨界高風險意識客群</strong><br /><span class="c">高新戶率藍海</span></td>
+            <td><span class="prio p0">92 分 S 級</span><br /><strong>夥伴本週並行</strong></td>
+            <td>① 海外程式量化客（FMZ、Freqtrade、Python 社群）；② 海外外匯 MT4/5 EA 與 Prop Firm（FTMO 考試）玩家。全程純數學指標（MDD、夏普、Maker 費率、API 延遲），零喊單感。</td>
+          </tr>
+          <tr>
+            <td><strong>路線 5：暴跌後 48h 事件收割 ＋ 30 天試跑轉介紹</strong><br /><span class="a">高轉換核彈</span></td>
+            <td><span class="prio p1">90 分 A+</span><br /><strong>創辦人＋夥伴聯動</strong></td>
+            <td>以 100 群作暴跌警報器，全網爆倉後 48 小時內公開實盤扛針完整紀錄（只陳述本次實測回撤，絕不承諾未來上限）；透過小額試跑 30 天建信任，自然引爆同量級朋友轉介紹。</td>
+          </tr>
+          <tr>
+            <td><strong>路線 1：Bitget 站內自然流量 ＋ Bitget Live</strong><br /><span class="c">站內現成帶資流量</span></td>
+            <td><span class="prio p1">88 分 拆雷後上</span><br /><strong>創辦人主導 BD</strong></td>
+            <td>先開 <strong>1 個小額自有防禦實盤</strong>起跑計時；開播前先向 BD 書面確認 <strong>Live 激勵不與 75% 主約衝突</strong>，嚴禁掛機／預錄播，採海外華語／英語純語音＋螢幕實盤復盤，徹底切斷台灣私訊導流。</td>
+          </tr>
+          <tr>
+            <td><strong class="r">❌ 路線 2（已修正）：封殺台灣 PTT／Threads 綠葉場</strong></td>
+            <td><span class="prio p2">台灣場 30 分封殺</span><br /><strong>全面轉海外</strong></td>
+            <td>台灣放貸老錢觸台灣法規紅線且極端風險厭惡最易報案。<strong>保留「80% 穩健保底＋20% 低回撤衛星配置」好話術</strong>，戰場全面改打海外英文／海外華語 DeFi 穩定幣理財圈（Aave／美債收息圈），<strong>永久不碰 PTT 與台灣 Threads</strong>。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="g2" style="margin-top:12px;">
+      <div class="box" style="border-color:rgba(16,185,129,.42);">
+        <h3 class="g">⚙️ 情境 A｜直接自己跑開源 Passivbot v9（Bitget / Bybit）</h3>
+        <ul>
+          <li><strong>✅ 放心全開 Post-Only Maker：</strong>Passivbot 是預先把一整排限價網格掛在盤口等價格自己來撞，<strong>沒有追訊號漏單與脫鉤問題</strong>，能完整吃滿 Maker 低費率與零滑點。</li>
+          <li><strong>AI 已鎖死參數：</strong><code>live.execution.time_in_force = "post_only"</code>、<code>market_orders_allowed = false</code>、<code>hedge_mode = true</code>、<code>portfolio HSL</code>（緊急強平維持 <code>market</code> 保命）。</li>
+        </ul>
+      </div>
+      <div class="box" style="border-color:rgba(245,158,11,.42);">
+        <h3 class="a">⚖️ 情境 B｜API 跟單機器人追蹤外部訊號（如 CuanBot）</h3>
+        <ul class="amber">
+          <li><strong>⚠️ 不可全開 Post-Only：</strong>追外部訊號全掛 Post-Only 會觸發「好單踏空、套牢爛單全接」逆向選擇與止盈脫鉤。</li>
+          <li><strong>標準混合執行引擎：</strong>首倉 Post-Only 等 5–10s（漲超 +0.15% 放棄）｜DCA 補倉 Post-Only 等 10s 超時轉限價｜止盈 Post-Only 等 2–3s 轉 IOC/Taker｜<strong>強制止損 100% Taker 市價</strong>。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: READY-TO-COPY OUTREACH SCRIPTS FOR PARTNER -->
+  <section id="scripts" class="card c-amber">
+    <span class="tag ta">💬 夥伴明天直接開打軍火庫｜路線 3 ＋ 路線 4 篩人規則與一鍵複製私訊模板</span>
+    <h2>零廣告感、零喊單味、只講數學與省手續費（附繁中／海外簡中／英文三組直接複製）</h2>
+
+    <div class="alert-c" style="margin-top:0;margin-bottom:12px;">
+      🔍 <strong>篩人 4 條硬標準（缺一不私訊）：</strong>① 地區確認非台灣、非禁區（看貼文語系/時區/簡介，不明地區先跳過）；② 路線 3 挑 300–3,000 粉且每週曬 3 次以上合約對帳單的真實玩家（非純轉發新聞號）；③ <strong>幣安廣場絕對不在站內留任何連結或聯絡方式</strong>，只用同名／頭像反查 X 帳號後於 X 私訊；④ 每個 X 號每日私訊控制在 10–15 則真人客製句，絕不群發完全一模一樣的罐頭文。
+    </div>
+
+    <div class="g2">
+      <div class="tpl-box">
+        <div class="tpl-head">
+          <h3 class="g" style="margin:0;">模板 A1｜路線 3 高頻合約小號（海外華語）</h3>
+          <button class="btn-cp no-print" onclick="copyTpl('tpl-a1', this)">📋 一鍵複製</button>
+        </div>
+        <pre class="tpl-pre" id="tpl-a1">哥，最近常刷到你的合約實盤復盤，執行節奏蠻穩的。
+順手問一句（不推帶單、不賣課）：我看你這頻率月成交量應該不小，目前主帳有掛高比例的手續費自動退還嗎？
+我自己最近做了一個免費本地算帳小工具（不用連帳戶也不上傳資料），很多人一拉才發現光雙邊手續費一年就白繳掉 20%～40% 本金。
+如果你之後有打算開備用倉做高頻單，我們這邊有合規的 20% 系統自動退費通道（沒交易量考核），工具連結放這有空自己玩玩看，完全不推銷，純交流：PnLAudit.com/winrate-trap.html</pre>
+      </div>
+
+      <div class="tpl-box">
+        <div class="tpl-head">
+          <h3 class="c" style="margin:0;">模板 A2｜Route 3 High-Freq Trader (English)</h3>
+          <button class="btn-cp no-print" onclick="copyTpl('tpl-a2', this)">📋 一鍵複製</button>
+        </div>
+        <pre class="tpl-pre" id="tpl-a2">Hey [Name], been following your daily perp recaps — clean execution discipline.
+Quick question (no signals, no paid group): at your turnover rate, are you already getting an automated fee rebate on your alt/backup exchange?
+We built a zero-login local calculator showing how round-trip fees quietly turn a 70% win-rate system negative over 10+ trades: PnLAudit.com/winrate-trap.html?lang=en
+If you ever run a secondary high-turnover account outside restricted regions, we have a direct 20% auto-rebate desk with zero volume quota. No pitch—happy to share the math if useful.</pre>
+      </div>
+
+      <div class="tpl-box">
+        <div class="tpl-head">
+          <h3 class="a" style="margin:0;">模板 B｜路線 4 程式量化客（FMZ / Freqtrade / Python）</h3>
+          <button class="btn-cp no-print" onclick="copyTpl('tpl-b', this)">📋 一鍵複製</button>
+        </div>
+        <pre class="tpl-pre" id="tpl-b">Hi [Name], saw your post on [Freqtrade / Passivbot / Python perp grid].
+One thing most backtests underestimate is live taker + funding drag once turnover scales up. We open-sourced a local browser fee &amp; funding bleed benchmark (zero upload, no API key needed): PnLAudit.com/copy.html?lang=en
+For quant devs running live bots in eligible regions, we also set up direct 20% automated fee rebates (plus higher partner tiers for quant communities) so the strategy edge doesn't go to exchange fees. Let me know if you want to compare effective maker/taker numbers.</pre>
+      </div>
+
+      <div class="tpl-box">
+        <div class="tpl-head">
+          <h3 class="i" style="margin:0;">模板 C｜路線 4 外匯 EA / FTMO 交易員（English）</h3>
+          <button class="btn-cp no-print" onclick="copyTpl('tpl-c', this)">📋 一鍵複製</button>
+        </div>
+        <pre class="tpl-pre" id="tpl-c">Hey [Name], respected your breakdown on keeping max drawdown under prop-firm limits — most crypto traders completely ignore DD math.
+We run an independent crypto quantitative audit terminal (PnLAudit.com) focused strictly on drawdown control, fee friction, and exposing hidden martingale/bag-holding traps.
+Since you already think in Sharpe &amp; MDD rather than 100x hype, thought you might enjoy our 10-trade cost simulator (PnLAudit.com/winrate-trap.html?lang=en). If you ever diversify part of your systematic trading into 24/7 crypto perps (non-restricted regions), happy to compare execution &amp; fee structures.</pre>
       </div>
     </div>
   </section>
@@ -207,17 +561,17 @@
       <div class="box">
         <h3 class="g">1. 主所 75% 頂級合約：兩層批發＋直客（佔總營收 70%+）</h3>
         <ul>
-          <li><strong>官網自然直客：</strong>影片＋免費工具引流，用戶拿 20% 退傭，我方實拿 <strong>55%</strong>（每百萬交易量賺 <strong>220 U</strong>）。</li>
+          <li><strong>官網自然直客＋路線 3 高頻小號：</strong>用戶拿 20% 自動退傭，我方實拿 <strong>55%</strong>（每百萬交易量賺 <strong>220 U</strong>）。</li>
           <li><strong>中小 KOL 批發（前期破蛋主力）：</strong>後台直開 <strong>50%</strong>（免考核、絕不手動補差），我方淨賺 <strong>25%</strong> 差價（每百萬量 <strong>100 U</strong>）。</li>
-          <li><strong>大頭目／MCN／區域團長（衝百萬 U 核彈）：</strong>專攻月量 5,000 萬 U 的代理團隊與付費交易學院。<strong>嚴禁一開始就給 55%</strong>（給 55% 淨留降 20%，對方須多帶 <strong>+25% 交易量</strong>才打平）——一律先 50% 起步，實測月量破 5,000 萬 U 才申請後台階梯特批 <strong>55%</strong>（淨留 <strong>20%</strong>＝每百萬量 80 U，1 位抵 17 位小博主）。</li>
+          <li><strong>大頭目／MCN／區域團長（衝百萬 U 核彈）：</strong>一律先 50% 起步，實測月量破 5,000 萬 U 才申請後台階梯特批 <strong>55%</strong>（淨留 <strong>20%</strong>＝每百萬量 80 U，1 位抵 17 位小博主）。</li>
         </ul>
       </div>
       <div class="box">
         <h3 class="c">2. 跨所實盤分潤 ＋ 受限區不漏單變現</h3>
         <ul class="cyan">
-          <li><strong>多所公開實盤帶單（10% 績效分潤）：</strong>在主流大所公開低回撤實盤曲線，不只靠自家推，更讓其他交易所的大 KOL 用<strong>他自己的碼</strong>推我方實盤 → 他吃返傭、我收 <strong>10% 分潤</strong>並把總跟單規模滾大。</li>
-          <li><strong>受限區流量變現（美/英/星/港/馬/歐盟）：</strong>依法規不推交易所返傭的地區，改導<strong>合法工具聯盟（VPS / TradingView / 硬體冷錢包）</strong>＋ 100% 本地端免費 CSV 帳單體檢工具（同步輕測 19 U 單次報告需求，暫不重工蓋 SaaS）。</li>
-          <li><strong>AI 節目與實盤徹底分家：</strong>三大 AI PK 專抓流量；實盤量化專做成績單，絕不混貼標籤。</li>
+          <li><strong>多所公開實盤帶單（10% 績效分潤）：</strong>在主流大所公開低回撤實盤曲線，讓其他交易所的大 KOL 用<strong>他自己的碼</strong>推我方實盤 → 他吃返傭、我收 <strong>10% 分潤</strong>並把總跟單規模滾大。</li>
+          <li><strong>受限區流量變現（美/英/星/港/馬/歐盟）：</strong>依法規不推交易所返傭的地區，改導<strong>合法工具聯盟（VPS / TradingView / 硬體冷錢包）</strong>＋ 100% 本地免費 CSV 與四語摩擦工具。</li>
+          <li><strong>AI 節目與實盤徹底分家：</strong>三大 AI 基準 PK 專抓流量；實盤量化專做成績單，絕不混貼標籤。</li>
         </ul>
       </div>
     </div>
@@ -249,7 +603,7 @@
             <td class="mono">24.0 萬 U</td>
           </tr>
           <tr>
-            <td><strong>3. 網站／頻道活躍直客</strong></td>
+            <td><strong>3. 網站／路線 3 活躍直客</strong></td>
             <td><strong>200 戶</strong> × 每戶月量 30 萬 U</td>
             <td>淨留 55%（每百萬 220 U）</td>
             <td class="mono c"><strong>13,200 U</strong></td>
@@ -272,14 +626,11 @@
         </tbody>
       </table>
     </div>
-    <div class="alert-a">
-      📌 <strong>寫實節奏對齊：</strong>計入 80% 返傭實現率與每月約 5% 自然流失，從 0 起步先用 <strong>14 天衝刺拿到首單</strong>、90 天跑出 <strong>3～5 個可展示成功案例</strong>與公開實盤，M4 起才複製放大攻 MCN 與大頭目；目標 <strong>明年年底單月衝上 8.5 萬 U（年化百萬 U），後年全年穩破百萬 U</strong>。
-    </div>
   </section>
 
   <!-- 2. KOL ACQUISITION PLAYBOOK -->
   <section id="kol" class="card c-cyan">
-    <span class="tag tc">🤝 核心二｜未來大戶與 KOL 怎麼拉攏？（SSS 決策者分層 × 樣張敲門 × 合規市場）</span>
+    <span class="tag tc">🤝 核心二｜大戶與 KOL 怎麼拉攏？（SSS 決策者分層 × 樣張敲門 × 合規國家）</span>
     <h2>鎖定「掌握會員權與多 KOL 的商業決策者」：付費交易學院、MCN、大帶單員，用樣張敲門不白嫖</h2>
 
     <div class="twrap">
@@ -289,124 +640,80 @@
             <th>合作對象與優先度</th>
             <th>什麼時候打？</th>
             <th>對方真實痛點</th>
-            <th>我們的敲門磚與成交籌碼（先給價值、出量再給重交付）</th>
+            <th>敲門磚與成交籌碼（先給價值、出量再給重交付）</th>
             <th>我們賺什麼？</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>SSS 級｜MCN／經紀公司／付費交易學院</strong><br /><span class="g">Skool / Whop / 千人付費社群</span><br />（談下 1 位負責人 ＝ 引薦 10 位 KOL）</td>
+            <td><strong>SSS 級｜MCN／經紀公司／付費交易學院</strong><br /><span class="g">Skool / Whop / 千人付費社群</span></td>
             <td><strong>立刻開打</strong><br />（M1 起主力）</td>
-            <td>最怕會員虧錢退訂、自己每週備課做教材太累；光送一個免費機器人未必打動他</td>
-            <td>① <strong>0 權限 1 頁冠名樣張敲門</strong>（AI 5 分鐘產出「會員交易成本與風控分析教材」約 10 分鐘展示，<strong>簽約出量後才解鎖每週客製腳本</strong>防白嫖）；<br />② 保留對方品牌與客戶關係，導入後台 <strong>50% 批發返傭</strong>（月量破 5,000 萬 U 階梯解鎖 55%）</td>
-            <td>批發淨抽 <strong>20%～25%</strong> ＋ 高單價工具授權（1 家學院／MCN 抵 10 位散戶博主）</td>
+            <td>怕會員虧錢退訂、每週備課太累</td>
+            <td>① <strong>0 權限 1 頁冠名樣張敲門</strong>（簽約出量後才解鎖每週客製腳本防白嫖）；<br />② 導入後台 <strong>50% 批發返傭</strong>（月量破 5,000 萬 U 階梯解鎖 55%）</td>
+            <td>批發淨抽 <strong>20%～25%</strong>（1 家學院抵 10 位散戶博主）</td>
           </tr>
           <tr>
-            <td><strong>SS 級｜大賽戰隊隊長 ＋ 65 位高追蹤大帶單員</strong><br /><span class="c">WSOT 隊長 / 已有 100～1,000+ 跟單戶</span><br />（本機庫存前 18 大優先複核）</td>
-            <td><strong>立刻查窗口，實盤滿 90 天強攻</strong><br />（M1 建交 → M4 成交）</td>
-            <td>最怕粉絲跟到爆倉策略 2 週陣亡（返傭斷鏈）；絕不會放棄原本他所的高返傭線</td>
-            <td>① <strong>不搶他原所代理！</strong>讓他繼續用<strong>他自己的邀請碼</strong>導流來跟我們的跨所公開實盤，幫他把粉絲壽命拉長 3 倍；<br />② 非主所戰隊隊長：實盤滿 90 天後配<strong>後台 50% 起步 → 5,000 萬 U 階梯特批 55%</strong></td>
-            <td>他吃 100% 原所返傭，我吃 <strong>10% 績效分潤＋放大 AUM</strong>；或收 <strong>20%～25% 批發差價</strong></td>
+            <td><strong>SS 級｜大賽戰隊隊長 ＋ 前 18 大帶單員</strong><br /><span class="c">WSOT 隊長 / 已有百人以上跟單戶</span></td>
+            <td><strong>M1 查窗口，實盤滿 90 天強攻</strong></td>
+            <td>怕粉絲跟爆倉策略 2 週陣亡斷返傭</td>
+            <td>① <strong>不搶他原所代理！</strong>用他自己的碼導流來跟我們跨所實盤；<br />② 非主所戰隊隊長配 50% 起步 → 破量階梯 55%</td>
+            <td>他吃原所返傭，我吃 <strong>10% 績效分潤</strong>或批發差價</td>
           </tr>
           <tr>
-            <td><strong>S / A 級｜海外中小型交易創作者</strong><br /><span class="a">YouTube / TG / X 合約直播與群主</span><br />（3K–50K 粉｜冷啟動破蛋主力）</td>
-            <td><strong>立刻開打</strong><br />（M1～M3）</td>
-            <td>沒官方 BD 理他、自己開只拿低檔比例且有考核壓力、群裡缺每日互動題材</td>
-            <td>① <strong>免費冠名數據 Bot 敲門</strong>（零推銷、100% 綁對方自己碼，先掛進群建信任）；<br />② 後台直開 <strong>50% 無考核子代理</strong> ＋ 出量後解鎖每週多語圖卡與 3 支 Shorts 腳本</td>
-            <td>淨抽 <strong>25% 批發差價</strong><br />（月帶 300～800 萬 U ＝ 300～800 U/月，快速跑出首單案例）</td>
+            <td><strong>S / A 級｜海外中小創作者 ＋ 路線 3 高頻小號</strong><br /><span class="a">300–50K 粉｜冷啟動現金流主力</span></td>
+            <td><strong>明天立刻開打</strong><br />（M1～M3）</td>
+            <td>燒手續費兇、拿不到官方高返傭、沒 BD 理他</td>
+            <td>① 路線 3 直客給 <strong>20% 自動退費</strong>（淨留 55%）；<br />② 中小 KOL 給免費冠名工具＋後台直開 <strong>50% 無考核子代理</strong></td>
+            <td>直客淨抽 <strong>55%</strong>；子代理淨抽 <strong>25%</strong></td>
           </tr>
         </tbody>
       </table>
-    </div>
-
-    <div class="g2" style="margin-top:12px;">
-      <div class="box">
-        <h3 class="c">🔍 怎麼找人與多管道觸達？（別再只靠 Email！）</h3>
-        <ul class="cyan">
-          <li><strong>名單實測修正：</strong>Top 50 裡有 <strong>17 筆沒 Email</strong>、且 <strong>22 筆 TG 代稱只是公開頻道（非真人管理員）</strong>！一律改走公開商務入口：<strong>官網 Partnerships/Media Kit 頁 → LinkedIn（找 Founder/BD）→ X 進階搜尋 → Discord 商務工單 → 區域官方窗口（越南 Zalo OA / 拉美印尼 IG 商務）</strong>。</li>
-          <li><strong>高含金量新來源＋78 組決策者詞：</strong>優先挖 <strong>Skool / Whop 付費學院、Telemetrio TG 榜、Bybit WSOT 歷屆隊長、Binance/OKX 帶單榜（本機現有 65 位先查前 18 大）、KOL Capital / LABITCONF 講者</strong>，專搜 <code>media kit / partnerships / trading academy / co-host webinar</code> 抓決策者。</li>
-          <li><strong>兩階段防白嫖節奏：</strong>首輪只給 1 份 AI 靜態樣張或 30 秒 Bot 預覽換 10 分鐘展示；確認合作並出量後，AI 才開啟每週客製不撞稿素材包。</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3 class="a">🛡️ 國家合規分流與 3 條保命紅線（最新實查更新）</h3>
-        <ul class="amber">
-          <li><strong>第一波合法返傭優先區（前 90 天集中火力）：</strong><strong>拉美西語（MX/AR/CO/PE/SV/CL）45%</strong> ＋ <strong>印尼 25%</strong> ＋ <strong>越南／菲律賓／土耳其 20%</strong> ＋ <strong>開放英語區 10%</strong>（本週須請主所 BD 書面核對最新開放國白名單）。</li>
-          <li><strong>強制隔離進 B 軌（僅做數據工具／內容聯名，嚴禁發返傭邀約）：</strong><strong>俄／白俄／哈薩克</strong>（主所官方禁用）、<strong>巴西</strong>（合約與一鍵跟單受限）、<strong>韓國</strong>（主管機關嚴打未登記境外返傭仲介）、<strong>美／英／加／歐盟／星／港／馬／泰／日</strong>，以及<strong>國家不明帳號</strong>（查清前禁發返傭）；<strong>台灣永久底層排除</strong>。</li>
-          <li><strong>絕不手動補差 ＋ 不挖自家牆腳 ＋ 實盤隔離：</strong>絕不挖主所既有大代理／KCGI 隊長；只給後台結算（50% 起步，破量才階梯特批 55%）；實盤帳號與代理帳號 100% 物理隔離。</li>
-        </ul>
-      </div>
     </div>
   </section>
 
   <!-- 3. VIDEO TOPICS & CONTENT ENGINE -->
   <section id="videos" class="card c-amber">
-    <span class="tag ta">🎬 核心三｜影片主題是哪些？（雙語雙頻 × 1of10 實測爆款主軸）</span>
-    <h2>五大主力影片賽道：用「客觀數據實測＋AI 追劇」抓破圈流量，再把信任導進工具、社群與跟單</h2>
-    <p class="sub">依據本機 <strong>1of10 爆款工具掃描近 90 天 788 支全球真實 YouTube 影片</strong>驗證，集中火力只拍以下 5 條已證明小頻道能爆的賽道（中英雙頻同步上架）：</p>
+    <span class="tag ta">🎬 核心三｜海外雙語影片賽道（週更 2–3 支不硬追日更 × 1of10 實測爆款）</span>
+    <h2>只攻海外 YT Shorts ＋ X：用「實盤實驗室＋客觀查帳」抓破圈流量，導進工具與返傭</h2>
 
     <div class="vgrid">
       <div class="vcard" style="border-color:rgba(16,185,129,.42);">
         <div class="vtop">
-          <h3>1. 《三大真 AI 實盤對決》連續劇（30%）</h3>
+          <h3>1. 《三大 AI 對決 vs 低頻守關》連續劇（30%）</h3>
           <span class="badge bg">實測最高 365x～632x</span>
         </div>
-        <ul>
-          <li><strong>拍什麼：</strong>ChatGPT vs Claude vs Gemini 同起跑線對決，改接<strong>真實大模型 API ＋ 真實永續合約費率與資金費率</strong>，每週／每日更新戰況（對標爆款《給 3 隻 AI 各 1,000 美金跑 30 天》45.8 萬觀看）。</li>
-          <li><strong>角色定位：</strong>純媒體公開實驗（獨立帳本，與實盤帶單切開），最吃首頁推薦＋留言押注互動，片尾直導官網追即時榜。</li>
-        </ul>
+        <p>永續合約含真實 8h 資金費率公平同基準結算（與公開實盤切開），每週更新戰況，片尾直導 <code>PnLAudit.com</code> 追即時榜。</p>
       </div>
 
       <div class="vcard" style="border-color:rgba(6,182,212,.42);">
         <div class="vtop">
-          <h3>2. 《全球 372 萬榜單池 → 407 組深度查帳》系列（25%）</h3>
+          <h3>2. 《372 萬榜單池 → 407 組深度查帳》（25%）</h3>
           <span class="badge bc">全網獨家權威王牌</span>
         </div>
-        <ul>
-          <li><strong>拍什麼（EP01～EP04）：</strong>拆解「為何高勝率帶單員照樣讓散戶虧錢」、「同個交易員旗下不同金庫風險差多少」、「定額跟單 vs 比例跟單為何一個賺一個爆」。</li>
-          <li><strong>必守口徑：</strong>統一講「<strong>從覆蓋全球 372 萬人的公開榜單池，初篩 407 組頭部候選深度查帳，僅 1 組完整過關</strong>」；不罵人騙子、不放交易所 Logo 當反面教材（與官方淘汰爆倉帶單員利益一致）。</li>
-        </ul>
+        <p>拆解高勝率為何倒賠、同錢包兄弟金庫爆倉溯源、定額 vs 比例跟單真相；不罵人、不貼交易所 Logo 當反面教材。</p>
       </div>
 
       <div class="vcard" style="border-color:rgba(245,158,11,.42);">
         <div class="vtop">
-          <h3>3. 《1of10 幣圈打假與網紅策略實測》（20%）</h3>
-          <span class="badge">賽道總觀看 3,934 萬｜最高 837x</span>
+          <h3>3. 《勝率 70% 為何倒賠 ＋ 100 群去識別化反指》（25%）</h3>
+          <span class="badge">獨家護城河｜直導工具</span>
         </div>
-        <ul>
-          <li><strong>拍什麼：</strong>截胡全網熱搜痛點——拆解 7 分鐘盜幣套利機器人、網紅神指標 2 年 K 線真回測、Polymarket 套利機器人實跑真相、16 位老師共用返傭鏈結構。</li>
-          <li><strong>轉換鉤子：</strong>片尾直接引導觀眾用站內「<strong>100% 瀏覽器本地免費 CSV 手續費與扛單體檢工具</strong>」，自然承接省費開戶與工具聯盟。</li>
-        </ul>
+        <p>用自家 <code>winrate-trap.html</code> 四語工具與 100 群匿名擁擠度統計，取代爛大街的 100 U 測 MACD，直接引導高頻交易者算手續費失血。</p>
       </div>
 
       <div class="vcard">
         <div class="vtop">
-          <h3>4. 《實盤回撤期真實復盤 ＋ 大戶認知課》（15%）</h3>
-          <span class="badge bg">最高轉換｜專吸大資金與 KOL</span>
+          <h3>4. 《暴跌後 48h 實盤回撤復盤 ＋ 鏈上巨鯨解剖》（20%）</h3>
+          <span class="badge bg">最高轉換｜專吸大資金</span>
         </div>
-        <ul>
-          <li><strong>拍什麼：</strong>不只曬賺錢！專門拍系統遇到連續止損、回撤 5%～8% 時，風控怎麼自動保住本金並爬回來；搭配「傳統資產 vs 低回撤量化配置對比」、「10 萬 U 為何不能打 5 分鐘短線」。</li>
-          <li><strong>為什麼有效：</strong>成熟資金與大頭目根本不信「只賺不賠」，敢把最醜的回撤期攤開查帳，反而最容易成交。</li>
-        </ul>
+        <p>大暴跌後 48 小時曬實盤風控怎麼保本爬回（不保證未來上限），搭配 <code>whale-radar.html</code> 14 組真實鏈上活躍地址解剖，零客訴吸大戶。</p>
       </div>
-
-      <div class="vcard span2">
-        <div class="vtop">
-          <h3>5. 《鏈上巨鯨 1 分 K 解剖（Whale Radar）＋ 60 秒反直覺短影音 Shorts》（10% ＋ 日更切片）</h3>
-          <span class="badge bc">零客訴吸鏈上大戶 ＋ 5 粉打出 106x 實測題型</span>
-        </div>
-        <p><strong>長片：</strong>追蹤真實公開鏈上巨鯨錢包與同地址兄弟金庫溯源（100% 區塊鏈公開數據，無客訴風險，順勢導流鏈上返傭）。<strong>短片（Shorts/Reels）：</strong>每天從長片切片＋單點爆破（例如「為什麼寧願選勝率 45% 也不要 98%」、「實測連虧兩天淨值保衛戰」），全天候導流回主頻與官網。</p>
-      </div>
-    </div>
-
-    <div class="alert-c">
-      🛡️ <strong>影片發佈 3 條鐵律：</strong>① 口播與資訊欄 <strong>0 交易所名、0 邀請碼、0 公開喊跟單</strong>，片尾統一只放 <code>PnLAudit.com</code>，由網站依訪客所在國家自動白名單分流（受限區不顯示交易所返傭）；② 100 個免費 VIP 群<strong>只做內部數據統計與選題靈感</strong>，絕不點名、絕不對外轉賣喊單；③ 早期不把 YouTube 廣告費當主要指望，影片的核心任務是<strong>拉直客進站 ＋ 拿破萬實績去簽海外 KOL</strong>。
     </div>
   </section>
 
-  <!-- 4. REVENUE CALCULATOR (PURE REVENUE, NO PERSONAL CAPITAL/BURN) -->
+  <!-- 4. REVENUE CALCULATOR -->
   <section id="calc" class="card c-green">
-    <span class="tag tg">🧮 現場「收入怎麼來」互動試算機（0.04% 均費實算｜拖動直接看營收結構）</span>
+    <span class="tag tg">🧮 互動「收入怎麼來」試算機（0.04% 均費實算｜拖動直接看營收結構）</span>
     <div class="presets no-print">
       <button class="pbtn active" onclick="go('m3',this)">🌱 初期站穩（5 小 KOL＋35 直客｜80% 壓力）</button>
       <button class="pbtn" onclick="go('m12',this)">💰 成長期（2 大頭目＋15 小 KOL＋100 直客）</button>
@@ -416,7 +723,7 @@
       <div class="srow"><div class="shead"><span>大頭目／團隊代理（月量 5,000 萬 U｜淨留 20%＝80 U/M）</span><span class="g mono" id="vb">0 位</span></div><input type="range" id="sb" min="0" max="20" value="0" oninput="run()" /></div>
       <div class="srow"><div class="shead"><span>中小 KOL 子代理（給 50%｜淨留 25%＝100 U/M）</span><span class="g mono" id="vk">5 位</span></div><input type="range" id="sk" min="0" max="50" value="5" oninput="run()" /></div>
       <div class="srow"><div class="shead"><span>每位中小 KOL 月帶量（百萬 U）</span><span class="g mono" id="vv">3 M U</span></div><input type="range" id="sv" min="1" max="20" value="3" oninput="run()" /></div>
-      <div class="srow"><div class="shead"><span>官網活躍直客（淨留 55%｜均 30 萬 U/月）</span><span class="c mono" id="vd">35 戶</span></div><input type="range" id="sd" min="0" max="300" step="5" value="35" oninput="run()" /></div>
+      <div class="srow"><div class="shead"><span>官網／路線 3 活躍直客（淨留 55%｜均 30 萬 U/月）</span><span class="c mono" id="vd">35 戶</span></div><input type="range" id="sd" min="0" max="300" step="5" value="35" oninput="run()" /></div>
       <div class="srow"><div class="shead"><span>實盤總跟單 AUM（年化 30% × 10% 分潤）</span><span class="c mono" id="va">0 萬 U</span></div><input type="range" id="sa" min="0" max="1000" step="25" value="0" oninput="run()" /></div>
       <div class="srow"><div class="shead"><span>返傭實際達成率（含折扣／不合格交易扣減）</span><span class="a mono" id="vr">80%（壓力）</span></div><input type="range" id="sr" min="50" max="100" step="5" value="80" oninput="run()" /></div>
       <div class="srow" style="grid-column: span 2;"><div class="shead"><span>雙語 YT 廣告＋受限區合法工具分潤（選配加分項，預設為 0）</span><span class="a mono" id="vy">0 U / 月</span></div><input type="range" id="sy" min="0" max="12000" step="500" value="0" oninput="run()" /></div>
@@ -427,187 +734,163 @@
       <div class="box"><div class="kpi-l">工具＋頻道 / 月</div><div class="kpi-v a mono" id="om">0 U</div><div class="kpi-s">額外加分項（預設不計）</div></div>
       <div class="box" style="border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.08);"><div class="kpi-l">合計月總收入</div><div class="kpi-v g mono" id="on">3,048 U</div><div class="kpi-s mono" id="oa">穩態年化：36,576 U</div></div>
     </div>
-    <div class="alert-a">
-      📌 <strong>算法透明提醒：</strong>「穩態年化」為達標單月 × 12 的產能規模；從 0 起步爬坡的 12 個月累積實收約為穩態年化的 45%～55%。
-    </div>
   </section>
 
-  <!-- 5. FINAL EXECUTIVE CONCLUSION (5 GAPS + 70/15/15 + 90/180-DAY BOTTOM LINE) -->
+  <!-- 5. TIME ALLOCATION + 90-DAY BOTTOM LINE -->
   <section id="conclusion" class="card c-amber">
-    <span class="tag ta">📌 會議最終總結論（最缺的 5 件事 × 70/15/15 時間分配 × 90/180 天底線）</span>
-    <h2>把火力 100% 鎖死在「真能生錢的大客戶與真績效」——停止堆功能、立刻去談大咖</h2>
-
-    <div class="g2" style="margin-top:10px;">
-      <div class="box" style="border-color:rgba(245,158,11,.42);">
-        <h3 class="a">🎯 現在最缺的 5 件事（全場再次強調）</h3>
-        <ul class="amber">
-          <li><strong>1. 找大咖決策者，別死磕小散戶（最重要）：</strong>1 個月量 <strong>1 億 U</strong> 的大團隊，單月就貢獻 8,000～1 萬 U。直接專攻<strong>付費交易學院（Skool/Whop）、MCN 經紀公司、大代理、戰隊隊長（WSOT）、現有 65 位高追蹤大帶單員</strong>；打法升級為「<strong>1 頁冠名交易成本健檢樣張敲門</strong>」，簽約出量後才解鎖每週客製腳本。</li>
-          <li><strong>2. 用 AI 做商務研究、多管道窗口與客製樣張：</strong>把禁用／受限國（俄/白俄/哈/巴西/韓國/不明國）移出返傭線，補抓<strong>官網商務頁、LinkedIn、X、Discord 商務工單</strong>並補入 <strong>78 組決策者關鍵詞</strong>；<strong>創辦人本人只專心「展示、建立信任、成交」</strong>。</li>
-          <li><strong>3. 拿出真的實盤成績（結束 DRY_RUN）：</strong>沒有 <strong>90 天以上真錢績效</strong>（公開最大回撤、真實滑價、跟單實際到手收益），沒有大咖敢放幾百萬 U 讓我們帶單；實盤計時器優先級絕不能被免費教材稀釋。</li>
-          <li><strong>4. 跟交易所談更好且合規的書面條件：</strong>本週向 BD 書面核對<strong>最新開放國家白名單</strong>、50% 無考核、<strong>月量破 5,000 萬 U 階梯特批 55%</strong>（絕不輕易先讓 55%），並同步談拉高帶單分潤（15%～20%）、資金上限與官方曝光。</li>
-          <li><strong>5. 加一個「不只靠單一返傭」的精簡數據工具收銀台：</strong>絕不堆 10 個雜魚小軟體！只保留 <strong>3 合 1（免費本地 CSV 帳單健檢 ＋ 帶單驗鈔機 ＋ 去識別化 100 群多空溫度計）</strong>——開放區「綁 UID 免費解鎖」放大返傭；受限區以 <strong>19 U 單次報告／29～39 U 月訂</strong>先掛按鈕測真實買單，同時作為付費學院的免費試用樣張。</li>
+    <span class="tag ta">📌 紀律鎖死｜70 / 15 / 15 時間分配 ＋ 14 / 90 / 180 天底線</span>
+    <div class="g2">
+      <div class="box" style="border-color:rgba(16,185,129,.42);">
+        <h3 class="g">⏱️ 時間強制重分配（別再花時間堆新點子）</h3>
+        <div class="tbar">
+          <div class="tb1" title="BD 談大客戶／路線 3+4 45%"></div>
+          <div class="tb2" title="跑實盤驗證 25%"></div>
+          <div class="tb3" title="名單複核與樣張 15%"></div>
+          <div class="tb4" title="海外短片與工具維護 15%"></div>
+        </div>
+        <ul>
+          <li><strong class="g">70% 抓在生錢的事：</strong>BD 談大客戶＋路線 3/4 開發 <strong>45%</strong> ＋ 公開低回撤實盤驗證 <strong>25%</strong>。</li>
+          <li><strong class="a">15% 做名單複核與客製樣張：</strong>合規國家複核、多管道真人窗口與 CRM 追蹤。</li>
+          <li><strong class="c">15% 做海外流量門面：</strong>週更 2–3 支海外短片 <strong>10%</strong> ＋ 現有工具維護 <strong>5%</strong>。</li>
         </ul>
       </div>
-
-      <div style="display:flex;flex-direction:column;gap:11px;">
-        <div class="box" style="border-color:rgba(16,185,129,.42);">
-          <h3 class="g">⏱️ 時間強制重分配（70% / 15% / 15%｜別再花太多時間搞門面）</h3>
-          <div class="tbar" aria-label="70% 生錢 / 15% AI BD / 15% 內容工具">
-            <div class="tb1" title="找大咖／談合作 45%"></div>
-            <div class="tb2" title="跑實盤驗證 25%"></div>
-            <div class="tb3" title="AI 商務開發自動化 15%"></div>
-            <div class="tb4" title="拍 YouTube 10% ＋ 網站工具 5%"></div>
-          </div>
-          <ul>
-            <li><strong class="g">70% 抓在真正生錢的事上：</strong>BD 談大客戶 <strong>45%</strong>（<strong>25% 付費交易社群／學院 ＋ 20% 大代理／MCN／戰隊隊長／65 筆大帶單員</strong>）＋ <strong>實盤驗證與聯名樣張 25%</strong>。</li>
-            <li><strong class="a">15% 做 AI 商務研究與名單複核：</strong>合規國家分流、多管道真商務窗口、AI 產單頁樣張與簽約後週報。</li>
-            <li><strong class="c">15% 做流量與工具門面：</strong>拍 YouTube <strong>10%</strong> ＋ 精簡 3 合 1 工具 <strong>5%</strong>（點到為止，絕不喧賓奪主）。</li>
-          </ul>
-        </div>
-
-        <div class="box" style="border-color:rgba(6,182,212,.42);">
-          <h3 class="c">🚨 14 天破冰 → 90 天／180 天硬底線與停損校準</h3>
-          <ul class="cyan">
-            <li><strong>前 14 天破冰驗證（先拿首單案例）：</strong>深度研究 <strong>20 家</strong> → 有效觸達 <strong>10 家</strong> → <strong>3 位</strong>決策者回覆 → <strong>2 場</strong>樣張展示 → <strong>1 家</strong>首單試跑（先拼出 <strong>3～5 個真實案例</strong>再放大）。</li>
-            <li><strong>前 90 天底線：</strong>簽下並驗證 <strong>5 個連兩月實量</strong>的合作夥伴 ＋ 跑滿 90 天可核對真錢實盤成績。</li>
-            <li><strong>前 180 天目標與停損校準：</strong>搭起大代理／學院／MCN 網，朝月量 7.5 億 U、跟單資金 500～800 萬 U 邁進；半年若量還差很遠，果斷校準節奏改第二年再衝百萬，絕不盲燒。</li>
-          </ul>
-        </div>
+      <div class="box" style="border-color:rgba(6,182,212,.42);">
+        <h3 class="c">🚨 14 天破冰 → 90 天／180 天底線</h3>
+        <ul class="cyan">
+          <li><strong>前 14 天：</strong>路線 3 高頻小號率先出單 ＋ 深度研究 20 家大咖 → 觸達 10 家 → 3 回覆 → 2 展示 → <strong>1 家首單試跑</strong>。</li>
+          <li><strong>前 90 天：</strong><strong>≥ 5 個連兩月實量夥伴</strong> ＋ 35+ 活躍直客 ＋ 跑滿 90 天公開可查實盤成績單。</li>
+          <li><strong>前 180 天：</strong>放大大頭目／學院／MCN 網，若量未達預期果斷校準節奏，絕不盲燒。</li>
+        </ul>
       </div>
     </div>
-
     <div class="motto">
-      💡 白話總結：AI 應該拿來幫我們「找大客戶、服務代理、驗證策略」，不是拿來繼續堆功能。
-    </div>
-  </section>
-
-  <!-- 6. DIVISION OF LABOR + 90-DAY RHYTHM + SIGN-OFF -->
-  <section id="plan" class="card c-cyan">
-    <span class="tag tc">🧭 執行分工 ＋ 90 天推進節奏 ＋ 現場拍板</span>
-    <h2>開完會立刻開跑：一邊談首批 Top 50 KOL，一邊把實盤與雙語內容飛輪轉起來</h2>
-
-    <div class="g3">
-      <div class="box" style="border-color:rgba(16,185,129,.4);">
-        <h3 class="g">👑 創辦人（主力：BD 成交＋實盤）</h3>
-        <ul>
-          <li>本週向主所 BD 書面確認：<strong>最新開放國家白名單</strong>、<strong>50% 無考核繼承</strong>、<strong>月量破 5,000 萬 U 階梯特批 55%</strong> 與高分潤條款。</li>
-          <li>啟動公開低回撤實盤計時器（與代理帳號 100% 物理隔離），絕不被免費教材拖延。</li>
-          <li><strong>前 14 天衝刺首單：</strong>用「1 頁冠名樣張」每週觸達 15～20 位付費學院／MCN／大帶單員，拼出首批 3～5 個真實成功案例。</li>
-        </ul>
-      </div>
-      <div class="box" style="border-color:rgba(6,182,212,.4);">
-        <h3 class="c">⚡ 全職夥伴（主力：大戶複核＋影片＋社群）</h3>
-        <ul>
-          <li><strong>優先查現有金礦！</strong>先人工複核本機 <strong>65 位高追蹤帶單員（前 18 大優先）</strong>＋拉美／印尼／越南／菲律賓洗淨名單，改走官網商務頁／LinkedIn／Discord／Zalo 找真人窗口。</li>
-          <li>中/英雙頻道剪輯上架（EP01～EP04 ＋ 三大真 AI PK ＋ 60 秒 Shorts 切片）。</li>
-          <li>維護 CRM 漏斗紀錄（研究→觸達→回覆→展示→成交）＋申請受限區合法工具分潤連結。</li>
-        </ul>
-      </div>
-      <div class="box" style="border-color:rgba(245,158,11,.4);">
-        <h3 class="a">🤖 AI 輔助（14 天整備＋合規與樣張軍火）</h3>
-        <ul>
-          <li><strong>開完會立刻下架公開 <code>meeting.html</code></strong>並修妥網站白名單、數據口徑、真 AI PK 與本地免費 CSV 體檢。</li>
-          <li><strong>名單合規急修：</strong>把俄/白俄/哈/巴西/韓國/不明國移出返傭線（轉 B 軌禁發返傭）、修掉 TG 頻道誤判管理員、匯入 <strong>78 組商業決策者詞</strong>。</li>
-          <li>自動生成「1 頁冠名交易成本健檢樣張」（多語模板），簽約出量後才解鎖每週客製腳本包。</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="twrap">
-      <table>
-        <thead>
-          <tr>
-            <th>階段</th>
-            <th>KOL 拉攏推進</th>
-            <th>影片與工具上線（中＋英）</th>
-            <th>公開實盤進度</th>
-            <th>階段驗收目標</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>M1</strong><br /><span class="g">破蛋</span></td>
-            <td>BD 條款書面確認；深談首批 <strong>30～50 位</strong>開放區中小 KOL</td>
-            <td>網站白名單修復＋免費 CSV 體檢上線＋發 4 支王牌長片＋真 AI PK 開播</td>
-            <td>啟動公開實盤跑滿 30 天</td>
-            <td>簽下 <strong>2～3 位出量 KOL</strong>，驗證首批真實結算返傭</td>
-          </tr>
-          <tr>
-            <td><strong>M2</strong><br /><span class="c">放大</span></td>
-            <td>驗證首批 KOL 留存與交易量，累積破 100+ 精準商務對話</td>
-            <td>雙語穩定週更＋1of10 打假爆款＋受限區工具聯盟上線</td>
-            <td>跑滿 60 天，每週公開回撤與風控復盤</td>
-            <td>累計 <strong>4～5 位穩定出量 KOL</strong>＋直客開始自然開戶</td>
-          </tr>
-          <tr>
-            <td><strong>M3</strong><br /><span class="a">升級</span></td>
-            <td>達標即啟動 <strong>M4 大頭目計畫</strong>（專攻月量 5,000 萬 U 團長＋擴編海外 BD）</td>
-            <td>雙語內容飛輪穩定；為出量 KOL 供應每週客製不撞稿素材包</td>
-            <td><strong>滿 90 天成績單出爐！</strong>成為簽大頭目與他所大咖的王牌</td>
-            <td><strong>≥ 5 位連兩月出量 KOL</strong> ＋ 35+ 活躍直客 ＋ 實盤公開可查</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="g2" id="cks" style="margin-top:13px;">
-      <label class="ck"><input type="checkbox" data-k="1" onchange="tg(this)"><div><b>1. 確認四大收入來源與「50% 起步→破量階梯特批 55%」鐵律</b><span>絕不一開始就讓 55%；本週向 BD 書面確認最新開放國白名單、50% 無考核與高分潤條款</span></div></label>
-      <label class="ck"><input type="checkbox" data-k="2" onchange="tg(this)"><div><b>2. 鎖定付費學院／MCN／65 位大帶單員，改用「1 頁冠名樣張」多管道敲門</b><span>俄/白俄/哈/巴西/韓國/不明國轉 B 軌禁發返傭；改走官網商務頁/LinkedIn/Discord/Zalo 查真人窗口</span></div></label>
-      <label class="ck"><input type="checkbox" data-k="3" onchange="tg(this)"><div><b>3. 拍板五大影片主軸與數據防打臉口徑</b><span>統一「372 萬榜單池→407 組查帳」；真三大 AI PK 與公開實盤徹底分家；雙語同步發佈</span></div></label>
-      <label class="ck"><input type="checkbox" data-k="4" onchange="tg(this)"><div><b>4. 鎖死 70/15/15 時間分配與「14 天首單 → 90/180 天底線」</b><span>25% 學院＋20% 大代理/MCN＋25% 實盤驗證；14 天衝 20 研究/10 觸達/3 回覆/2 展示/1 首單</span></div></label>
-      <label class="ck" style="grid-column: span 2;"><input type="checkbox" data-k="5" onchange="tg(this)"><div><b>5. 開完會授權 AI 下架本頁並啟動整備衝刺</b><span>下架公開 meeting.html、修妥名單國家合規與 TG 窗口誤判＋匯入 78 決策者詞、修網站白名單與免費本地 CSV 體檢</span></div></label>
-    </div>
-    <div class="bar no-print">
-      <span>開完會勾選確認後按右鍵複製貼回對話 → AI 立刻下架本頁、產出 Top 50 名單並執行網站與工具整備。</span>
-      <button class="btn-go" id="cp" onclick="cp()">📋 複製會議拍板決議</button>
+      💡 唯一核心句：工具與程式碼 AI 已經全部清乾淨了，現在唯一拉開差距的動作叫「實盤開跑 ＋ 每天發 15 則海外精準私訊拿到第 1 單」。
     </div>
   </section>
 
 </main>
 
 <script>
-  const P={
-    m3:{b:0,k:5,v:3,d:35,a:0,r:80,y:0},
-    m12:{b:2,k:15,v:8,d:100,a:150,r:100,y:0},
-    y2:{b:10,k:25,v:8,d:200,a:500,r:100,y:0}
+  // ---- Interactive Categorized To-Do Board ----
+  const TODO_KEY = 'pnl_todo_v2027_01_03_';
+  function updateTodoStats() {
+    ['me', 'partner'].forEach(owner => {
+      const items = Array.from(document.querySelectorAll(`.todo-item[data-owner="${owner}"]`));
+      const done = items.filter(el => el.querySelector('input').checked).length;
+      const total = items.length || 1;
+      const pct = Math.round((done / total) * 100);
+      const kpi = document.getElementById('kpi-' + owner);
+      const bar = document.getElementById('bar-' + owner);
+      if (kpi) kpi.textContent = `${done} / ${items.length} 完成`;
+      if (bar) bar.style.width = pct + '%';
+    });
+  }
+
+  function toggleTodo(cb) {
+    const item = cb.closest('.todo-item');
+    item.classList.toggle('done', cb.checked);
+    try { localStorage.setItem(TODO_KEY + item.dataset.id, cb.checked ? '1' : '0'); } catch (e) {}
+    updateTodoStats();
+  }
+
+  function setView(view, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active', 'active-c', 'active-a'));
+    if (btn) {
+      btn.classList.add(view === 'partner' ? 'active-c' : view === 'ai' ? 'active-a' : 'active');
+    }
+    const humanGrid = document.getElementById('human-grid');
+    document.querySelectorAll('.todo-col').forEach(col => {
+      const c = col.dataset.col;
+      const show = (view === 'all') || (view === c);
+      col.classList.toggle('hidden', !show);
+    });
+    if (humanGrid) {
+      humanGrid.style.gridTemplateColumns = (view === 'me' || view === 'partner') ? '1fr' : '';
+    }
+  }
+
+  function copyTodoStatus() {
+    const lines = ['【PnL Audit 最新代辦進度回報｜2027-01-03】', '\n👑 創辦人（我）：'];
+    document.querySelectorAll('.todo-item[data-owner="me"]').forEach(el => {
+      const ok = el.querySelector('input').checked;
+      lines.push((ok ? '[已完成] ' : '[進行中] ') + el.querySelector('.todo-title').textContent);
+    });
+    lines.push('\n⚡ 全職夥伴：');
+    document.querySelectorAll('.todo-item[data-owner="partner"]').forEach(el => {
+      const ok = el.querySelector('input').checked;
+      lines.push((ok ? '[已完成] ' : '[進行中] ') + el.querySelector('.todo-title').textContent);
+    });
+    lines.push('\n🤖 AI 技術收尾：7/7 全部完成（Passivbot Post-Only、5 項站內修復、WinRate 四語工具、路線 3+4 模板）。');
+    const txt = lines.join('\n');
+    const btn = document.getElementById('cp-todo');
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(txt).then(() => {
+        btn.textContent = '✅ 已複製進度摘要！';
+        setTimeout(() => btn.textContent = '📋 複製我與夥伴的代辦進度', 2400);
+      });
+    } else {
+      window.prompt('複製進度：', txt);
+    }
+  }
+
+  function copyTpl(id, btn) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const txt = el.textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(txt).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = '✅ 已複製';
+        setTimeout(() => btn.textContent = prev, 1800);
+      });
+    } else {
+      window.prompt('複製私訊模板：', txt);
+    }
+  }
+
+  // Restore saved checkbox state
+  document.querySelectorAll('.todo-item').forEach(item => {
+    try {
+      if (localStorage.getItem(TODO_KEY + item.dataset.id) === '1') {
+        const cb = item.querySelector('input');
+        cb.checked = true;
+        item.classList.add('done');
+      }
+    } catch (e) {}
+  });
+  updateTodoStats();
+
+  // ---- Revenue Calculator ----
+  const P = {
+    m3: { b: 0, k: 5, v: 3, d: 35, a: 0, r: 80, y: 0 },
+    m12: { b: 2, k: 15, v: 8, d: 100, a: 150, r: 100, y: 0 },
+    y2: { b: 10, k: 25, v: 8, d: 200, a: 500, r: 100, y: 0 }
   };
-  const f=n=>Math.round(n).toLocaleString('en-US');
-  function go(id,btn){
-    const x=P[id];
-    sb.value=x.b; sk.value=x.k; sv.value=x.v; sd.value=x.d;
-    sa.value=x.a; sr.value=x.r; sy.value=x.y;
-    document.querySelectorAll('.pbtn').forEach(e=>e.classList.remove('active'));
-    if(btn)btn.classList.add('active');
+  const f = n => Math.round(n).toLocaleString('en-US');
+  function go(id, btn) {
+    const x = P[id];
+    sb.value = x.b; sk.value = x.k; sv.value = x.v; sd.value = x.d;
+    sa.value = x.a; sr.value = x.r; sy.value = x.y;
+    document.querySelectorAll('.pbtn').forEach(e => e.classList.remove('active'));
+    if (btn) btn.classList.add('active');
     run();
   }
-  function run(){
-    const b=+sb.value,k=+sk.value,v=+sv.value,d=+sd.value,a=+sa.value,r=+sr.value,y=+sy.value;
-    vb.textContent=b+' 位'; vk.textContent=k+' 位'; vv.textContent=v+' M U';
-    vd.textContent=d+' 戶'; va.textContent=f(a)+' 萬 U';
-    vr.textContent=r+'%'+(r<=80?'（壓力）':'');
-    vy.textContent=f(y)+' U / 月';
-    const mult=r/100;
-    const br=b*50*80*mult, kr=k*v*100*mult, dr=d*0.3*220*mult;
-    const tr=br+kr+dr, cr=(a*10000*0.30*0.10)/12;
-    const g=tr+cr+y;
-    or.textContent=f(tr)+' U';
-    ors.textContent='大頭目 '+f(br)+'＋KOL '+f(kr)+'＋直客 '+f(dr);
-    oc.textContent=f(cr)+' U';
-    om.textContent=f(y)+' U';
-    on.textContent=f(g)+' U';
-    oa.textContent='穩態年化：'+f(g*12)+' U';
-  }
-  function tg(c){ c.closest('.ck').classList.toggle('on',c.checked); try{localStorage.setItem('pm3_'+c.dataset.k,c.checked?'1':'0');}catch(e){} }
-  document.querySelectorAll('#cks input').forEach(c=>{ try{if(localStorage.getItem('pm3_'+c.dataset.k)==='1'){c.checked=true;c.closest('.ck').classList.add('on');}}catch(e){} });
-  function cp(){
-    const out=['【夥伴開會拍板決議】'];
-    document.querySelectorAll('#cks .ck').forEach(el=>{
-      const c=el.querySelector('input'); out.push((c.checked?'[已拍板] ':'[待確認] ')+el.querySelector('b').textContent);
-    });
-    out.push('\n請依拍板決議立刻執行：1. 下架公開 meeting.html；2. 永久清除 DB 台灣名單並產出 Top 50 開放區 KOL 名單；3. 執行網站白名單、口徑、真 AI PK 與本地免費 CSV 體檢修復衝刺。');
-    const t=out.join('\n');
-    if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{ document.getElementById('cp').textContent='✅ 已複製！貼回對話即可開工'; setTimeout(()=>document.getElementById('cp').textContent='📋 複製會議拍板決議',2500); });
-    else window.prompt('複製決議：',t);
+  function run() {
+    const b = +sb.value, k = +sk.value, v = +sv.value, d = +sd.value, a = +sa.value, r = +sr.value, y = +sy.value;
+    vb.textContent = b + ' 位'; vk.textContent = k + ' 位'; vv.textContent = v + ' M U';
+    vd.textContent = d + ' 戶'; va.textContent = f(a) + ' 萬 U';
+    vr.textContent = r + '%' + (r <= 80 ? '（壓力）' : '');
+    vy.textContent = f(y) + ' U / 月';
+    const mult = r / 100;
+    const br = b * 50 * 80 * mult, kr = k * v * 100 * mult, dr = d * 0.3 * 220 * mult;
+    const tr = br + kr + dr, cr = (a * 10000 * 0.30 * 0.10) / 12;
+    const g = tr + cr + y;
+    or.textContent = f(tr) + ' U';
+    ors.textContent = '大頭目 ' + f(br) + '＋KOL ' + f(kr) + '＋直客 ' + f(dr);
+    oc.textContent = f(cr) + ' U';
+    om.textContent = f(y) + ' U';
+    on.textContent = f(g) + ' U';
+    oa.textContent = '穩態年化：' + f(g * 12) + ' U';
   }
   run();
 </script>
