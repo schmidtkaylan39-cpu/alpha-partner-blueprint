@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>PnLAudit 老闆 × 🐢小龜 作戰後台</title>
+  <title>PnLAudit 老闆 × 🐢小龜 極簡作戰後台</title>
   <style>
     :root {
       --bg: #070b14; --card: #0e1626; --inset: #080d18; --border: #1e2d47;
-      --text: #e6edf7; --muted: #93a4be; --dim: #64748b;
+      --text: #e6edf7; --muted: #8fa2bf; --dim: #64748b;
       --green: #10b981; --amber: #f59e0b; --rose: #f43f5e; --cyan: #06b6d4; --purple: #a78bfa;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.48; font-size: 13.5px; -webkit-font-smoothing: antialiased;
+      line-height: 1.45; font-size: 13.5px; -webkit-font-smoothing: antialiased;
     }
     .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
@@ -25,23 +25,20 @@
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      max-width: 1120px; margin: 0 auto; padding: 9px 16px;
+      max-width: 1060px; margin: 0 auto; padding: 9px 16px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 14.5px; color: #fff; }
     .logo { background: linear-gradient(135deg, #10b981, #06b6d4); color: #041016; font-size: 11px; padding: 3px 7px; border-radius: 6px; }
-    .sync-pill {
-      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
-      background: rgba(6,182,212,.14); border: 1px solid rgba(6,182,212,.36); color: #67e8f9;
-    }
-    .sync-pill.local { background: rgba(16,185,129,.16); border-color: rgba(16,185,129,.45); color: #6ee7b7; }
-    .sync-pill.dirty { background: rgba(245,158,11,.18); border-color: rgba(245,158,11,.48); color: #fcd34d; }
+    .sync-pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(6,182,212,.14); color: #67e8f9; }
+    .sync-pill.local { background: rgba(16,185,129,.16); color: #6ee7b7; }
+    .sync-pill.dirty { background: rgba(245,158,11,.18); color: #fcd34d; }
 
-    .nav-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .btn {
       font-family: inherit; font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 8px;
       border: 1px solid var(--border); background: #101b30; color: #dbe7f7; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 4px; transition: all .14s;
+      display: inline-flex; align-items: center; gap: 4px;
     }
     .btn:hover { background: #182947; color: #fff; }
     .btn-green { background: var(--green); border-color: var(--green); color: #03150e; }
@@ -52,136 +49,102 @@
     .btn-rose { background: rgba(244,63,94,.14); border-color: rgba(244,63,94,.42); color: #fda4af; }
     .btn-xs { font-size: 11px; padding: 3px 7px; border-radius: 6px; }
 
-    main { max-width: 1120px; margin: 0 auto; padding: 14px 16px 64px; display: flex; flex-direction: column; gap: 12px; }
+    main { max-width: 1060px; margin: 0 auto; padding: 14px 16px 56px; display: flex; flex-direction: column; gap: 11px; }
     .card {
       background: linear-gradient(180deg, rgba(15, 25, 42, 0.92), rgba(10, 16, 29, 0.98));
-      border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px;
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
     }
-    .c-green { border-color: rgba(16,185,129,.4); }
-    .c-cyan { border-color: rgba(6,182,212,.4); }
-    .c-amber { border-color: rgba(245,158,11,.4); }
-    .c-rose { border-color: rgba(244,63,94,.4); }
-    .c-purple { border-color: rgba(167,139,250,.4); }
+    .c-amber { border-color: rgba(245,158,11,.36); }
+    .c-cyan { border-color: rgba(6,182,212,.36); }
 
-    h2 { font-size: 15px; font-weight: 900; color: #fff; }
+    h2 { font-size: 14px; font-weight: 900; color: #fff; }
     h3 { font-size: 13.5px; font-weight: 800; color: #fff; }
-    .muted { color: var(--muted); font-size: 12.2px; }
-    .g { color: #34d399; } .c { color: #22d3ee; } .a { color: #fbbf24; } .r { color: #fb7185; } .p { color: #c4b5fd; }
-
-    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 860px) { .g4 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 680px) { .g2, .g4 { grid-template-columns: 1fr; } }
+    .muted { color: var(--muted); font-size: 12px; }
+    .g { color: #34d399; } .c { color: #22d3ee; } .a { color: #fbbf24; } .r { color: #fb7185; }
 
     .admin-bar {
-      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-      padding: 9px 13px; border-radius: 10px;
-      background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.48); color: #fde68a; font-size: 12.2px;
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; border-radius: 10px;
+      background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.45); color: #fde68a; font-size: 12px;
     }
     body.admin-mode .admin-bar { display: flex; }
     .admin-only { display: none !important; }
     body.admin-mode .admin-only { display: inline-flex !important; }
 
-    /* Compact KPI + Rhythm Strip */
-    .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 760px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
-    .kbox { background: var(--inset); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
-    .kbox .kl { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .kbox .kv { font-size: 18px; font-weight: 900; margin-top: 1px; }
-
-    .rhythm-strip {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
+    /* 4-step slim bar */
+    .rules-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    @media (max-width: 780px) { .rules-bar { grid-template-columns: repeat(2, 1fr); } }
+    .rule-chip {
+      background: rgba(167,139,250,.08); border: 1px solid rgba(167,139,250,.3); border-radius: 9px;
+      padding: 7px 9px; font-size: 12px;
     }
-    @media (max-width: 820px) { .rhythm-strip { grid-template-columns: repeat(2, 1fr); } }
-    .r-pill {
-      background: rgba(167,139,250,.08); border: 1px solid rgba(167,139,250,.32); border-radius: 9px;
-      padding: 8px 10px; font-size: 12px;
-    }
-    .r-pill b { display: block; color: #ddd6fe; font-size: 11.5px; margin-bottom: 2px; }
-    .r-pill span { color: #e2e8f0; font-weight: 700; }
+    .rule-chip b { color: #ddd6fe; font-size: 11px; display: block; }
+    .rule-chip span { color: #f1f5f9; font-weight: 700; }
 
-    /* Idea Inbox */
-    .idea-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    /* Idea inbox */
+    .idea-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
     .idea-row input, .idea-row select {
       background: #060a14; border: 1px solid #2b3f63; color: #fff; border-radius: 8px;
-      padding: 7px 10px; font-size: 12.5px; font-family: inherit; outline: none;
+      padding: 6px 9px; font-size: 12.5px; font-family: inherit; outline: none;
     }
-    .idea-row input { flex: 1; min-width: 200px; }
-    .idea-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .idea-row input { flex: 1; min-width: 190px; }
+    .idea-list { display: flex; flex-direction: column; gap: 5px; margin-top: 7px; }
     .idea-item {
-      background: rgba(245,158,11,.06); border: 1px solid rgba(245,158,11,.26); border-radius: 8px;
-      padding: 7px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 12.4px; color: #fef3c7;
+      background: rgba(245,158,11,.06); border: 1px solid rgba(245,158,11,.24); border-radius: 8px;
+      padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12.3px; color: #fef3c7;
     }
 
-    /* Urgent P0 Chips */
-    .p0-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
-    @media (max-width: 740px) { .p0-grid { grid-template-columns: 1fr; } }
-    .p0-chip {
-      background: var(--inset); border: 1px solid rgba(244,63,94,.34); border-radius: 9px;
-      padding: 8px 10px; display: flex; align-items: center; gap: 8px; cursor: pointer;
-    }
-    .p0-chip:hover { border-color: rgba(244,63,94,.75); }
-    .p0-chip b { font-size: 12.8px; color: #fff; }
-    .p0-chip small { display: block; font-size: 11px; color: var(--muted); }
-
-    /* Tabs & Filters */
-    .cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cat-tab {
+    /* Filter Bar */
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tab {
       background: var(--inset); border: 1px solid #283c5e; color: var(--muted);
-      padding: 6px 10px; border-radius: 9px; font-size: 12.4px; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .cat-tab.active { background: rgba(16,185,129,.18); border-color: var(--green); color: #fff; }
-    .cat-cnt { font-size: 10.5px; padding: 1px 5px; border-radius: 999px; background: rgba(148,163,184,.16); color: #cbd5e1; }
-    .cat-tab.active .cat-cnt { background: rgba(16,185,129,.3); color: #6ee7b7; }
-
-    .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); }
-    .f-pill { background: var(--inset); border: 1px solid var(--border); color: var(--muted); padding: 4px 9px; border-radius: 999px; font-size: 11.8px; font-weight: 700; cursor: pointer; }
+    .tab.active { background: rgba(16,185,129,.18); border-color: var(--green); color: #fff; }
+    .f-pill {
+      background: var(--inset); border: 1px solid var(--border); color: var(--muted);
+      padding: 4px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
     .f-pill.active { background: rgba(6,182,212,.18); border-color: var(--cyan); color: #67e8f9; }
-    .search-input { margin-left: auto; min-width: 150px; background: var(--inset); border: 1px solid var(--border); color: #fff; padding: 5px 9px; border-radius: 8px; font-size: 12px; outline: none; }
 
-    /* Compact Task List */
-    .cat-group { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    /* Ultra-clean 1-row task list */
+    .cat-group { margin-top: 11px; display: flex; flex-direction: column; gap: 5px; }
     .cat-head {
-      background: #0b1323; border: 1px solid var(--border); border-left: 4px solid var(--green);
-      border-radius: 9px; padding: 8px 11px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 10px; border-radius: 8px; background: #0b1323; border-left: 3px solid var(--green);
     }
-    .cat-head-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
-    .cat-goal { font-size: 12px; color: var(--muted); }
+    .cat-head-l { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 
-    .task-card {
-      background: var(--inset); border: 1px solid var(--border); border-radius: 10px;
-      padding: 9px 11px; display: flex; align-items: flex-start; gap: 9px;
+    .task-row {
+      background: var(--inset); border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 10px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
     }
-    .task-card:hover { border-color: #344d77; }
-    .task-card.is-done { border-color: rgba(16,185,129,.4); background: rgba(16,185,129,.05); opacity: 0.85; }
-    .task-card.is-blocked { border-color: rgba(244,63,94,.72); background: rgba(244,63,94,.08); }
-    .task-card.is-done .t-title { text-decoration: line-through; color: #86efac; }
-    .task-cb { margin-top: 2px; width: 17px; height: 17px; accent-color: #10b981; cursor: pointer; flex-shrink: 0; }
-    .task-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-    .task-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-    .t-title { font-size: 13.4px; font-weight: 800; color: #fff; }
-    .t-dod { font-size: 11.8px; color: #a5f3fc; }
-    .t-proof { font-size: 11.8px; color: #86efac; }
-    .t-warn { font-size: 11.5px; font-weight: 800; color: #fda4af; }
-    .t-more { margin-top: 2px; }
-    .t-more summary { font-size: 11.2px; color: var(--dim); cursor: pointer; user-select: none; }
-    .t-more summary:hover { color: #cbd5e1; }
-    .t-more-body { margin-top: 5px; padding: 7px 9px; border-radius: 7px; background: #060a14; border: 1px solid #1b2840; font-size: 12px; color: #cbd5e1; display: flex; flex-direction: column; gap: 4px; }
-    .t-link { color: #38bdf8; text-decoration: none; word-break: break-all; }
+    .task-row:hover { border-color: #344d77; }
+    .task-row.is-done { opacity: 0.72; border-color: rgba(16,185,129,.35); }
+    .task-row.is-done .t-title { text-decoration: line-through; color: #86efac; }
+    .task-row.is-blocked { border-color: rgba(244,63,94,.75); background: rgba(244,63,94,.08); }
+    .task-cb { width: 16px; height: 16px; accent-color: #10b981; cursor: pointer; flex-shrink: 0; }
+    .task-body { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 2px; }
+    .task-line1 { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .t-title { font-size: 13.3px; font-weight: 800; color: #fff; cursor: pointer; }
+    .t-sub { font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
+    .t-dod { color: #67e8f9; }
+    .t-proof { color: #6ee7b7; }
+    .t-warn { color: #fda4af; font-weight: 800; }
 
     .badge { font-size: 10.5px; font-weight: 900; padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
-    .b-p0 { background: rgba(244,63,94,.2); color: #fda4af; border: 1px solid rgba(244,63,94,.42); }
-    .b-p1 { background: rgba(245,158,11,.18); color: #fcd34d; border: 1px solid rgba(245,158,11,.4); }
+    .b-p0 { background: rgba(244,63,94,.22); color: #fda4af; }
+    .b-p1 { background: rgba(245,158,11,.18); color: #fcd34d; }
     .b-p2 { background: rgba(100,116,139,.25); color: #cbd5e1; }
     .b-me { background: rgba(16,185,129,.16); color: #6ee7b7; }
     .b-partner { background: rgba(6,182,212,.16); color: #67e8f9; }
     .b-both { background: rgba(167,139,250,.18); color: #ddd6fe; }
-    .b-due { background: #131f36; color: #94a3b8; }
-    .b-blk { background: rgba(244,63,94,.28); color: #fecdd3; }
+    .b-blk { background: rgba(244,63,94,.3); color: #fff; }
+    .b-due { color: var(--dim); font-size: 11px; }
 
-    .task-side { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; shrink: 0; }
+    .task-side { display: flex; align-items: center; gap: 5px; margin-left: auto; }
     .status-sel {
       background: #0d1629; border: 1px solid #2b3f63; color: #e2e8f0;
       font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 6px; cursor: pointer;
@@ -190,59 +153,38 @@
     .status-sel.s-done { border-color: #10b981; color: #6ee7b7; }
     .status-sel.s-blocked { border-color: #f43f5e; color: #fda4af; }
 
-    /* Collapsible Toolboxes */
-    details.box-acc {
-      background: linear-gradient(180deg, rgba(15, 25, 42, 0.9), rgba(10, 16, 29, 0.98));
-      border: 1px solid var(--border); border-radius: 12px; padding: 11px 15px;
+    /* Bottom collapsed drawers */
+    .bottom-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 720px) { .bottom-grid { grid-template-columns: 1fr; } }
+    details.drawer {
+      background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 10px 13px;
     }
-    details.box-acc summary {
-      font-size: 14px; font-weight: 900; color: #fff; cursor: pointer; list-style: none;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    details.drawer summary {
+      font-size: 13px; font-weight: 900; color: #fff; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    details.box-acc summary::-webkit-details-marker { display: none; }
-    details.box-acc[open] summary { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-    .acc-hint { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-
-    .tpl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-    @media (max-width: 740px) { .tpl-grid { grid-template-columns: 1fr; } }
-    .tpl-card { background: var(--inset); border: 1px solid var(--border); border-radius: 9px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
-    .tpl-pre { background: #050811; border: 1px solid #1b2840; border-radius: 7px; padding: 8px 9px; font-size: 11.8px; color: #dbe7f7; white-space: pre-wrap; font-family: inherit; }
-    .red-item { background: rgba(244,63,94,.07); border: 1px solid rgba(244,63,94,.3); border-radius: 8px; padding: 7px 10px; font-size: 12.2px; color: #fecdd3; display: flex; justify-content: space-between; gap: 8px; }
+    details.drawer summary::-webkit-details-marker { display: none; }
+    details.drawer[open] summary { margin-bottom: 9px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
+    .tpl-card { background: var(--inset); border: 1px solid var(--border); border-radius: 8px; padding: 8px 9px; margin-bottom: 7px; }
+    .tpl-pre { font-size: 11.6px; color: #cbd5e1; white-space: pre-wrap; margin-top: 5px; font-family: inherit; }
+    .red-item { background: rgba(244,63,94,.07); border: 1px solid rgba(244,63,94,.28); border-radius: 7px; padding: 6px 9px; font-size: 12px; color: #fecdd3; margin-bottom: 5px; display: flex; justify-content: space-between; gap: 6px; }
 
     /* Modals */
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 90; background: rgba(2, 6, 14, 0.8); backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center; padding: 14px;
-    }
+    .modal-bg { position: fixed; inset: 0; z-index: 90; background: rgba(2,6,14,.8); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-bg.open { display: flex; }
-    .modal {
-      width: 100%; max-width: 600px; max-height: 92vh; overflow-y: auto;
-      background: #0e1626; border: 1px solid #304973; border-radius: 15px; padding: 18px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
+    .modal { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: #0e1626; border: 1px solid #304973; border-radius: 14px; padding: 17px; display: flex; flex-direction: column; gap: 9px; }
     .modal-head { display: flex; align-items: center; justify-content: space-between; }
-    .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 11.8px; font-weight: 800; color: #cbd5e1; }
-    .field input, .field select, .field textarea {
-      width: 100%; background: #070c17; border: 1px solid #2b3f63; color: #fff;
-      border-radius: 8px; padding: 7px 10px; font-family: inherit; font-size: 12.8px; outline: none;
-    }
-    .field textarea { min-height: 68px; resize: vertical; }
-    .modal-foot { display: flex; justify-content: flex-end; gap: 7px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border); }
-    .report-alert { padding: 8px 10px; border-radius: 8px; font-size: 12px; background: rgba(244,63,94,.12); border: 1px solid rgba(244,63,94,.45); color: #fecdd3; }
-    .report-ok { padding: 8px 10px; border-radius: 8px; font-size: 12px; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.42); color: #a7f3d0; }
-
-    .toast {
-      position: fixed; bottom: 18px; right: 18px; z-index: 100;
-      background: #0d2a20; border: 1px solid #10b981; color: #d1fae5;
-      padding: 9px 14px; border-radius: 9px; font-size: 12.4px; font-weight: 800;
-      opacity: 0; transform: translateY(8px); pointer-events: none; transition: all .2s;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    .srow { background: var(--inset); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; }
-    .shead { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; }
-    input[type="range"] { width: 100%; accent-color: #10b981; }
+    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 560px) { .g2 { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 3px; }
+    .field label { font-size: 11.5px; font-weight: 800; color: #cbd5e1; }
+    .field input, .field select, .field textarea { width: 100%; background: #070c17; border: 1px solid #2b3f63; color: #fff; border-radius: 7px; padding: 7px 9px; font-family: inherit; font-size: 12.6px; outline: none; }
+    .field textarea { min-height: 62px; resize: vertical; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 7px; padding-top: 6px; border-top: 1px solid var(--border); }
+    .report-alert { padding: 7px 9px; border-radius: 7px; font-size: 11.8px; background: rgba(244,63,94,.14); color: #fecdd3; }
+    .report-ok { padding: 7px 9px; border-radius: 7px; font-size: 11.8px; background: rgba(16,185,129,.14); color: #a7f3d0; }
+    .toast { position: fixed; bottom: 16px; right: 16px; z-index: 100; background: #0d2a20; border: 1px solid #10b981; color: #d1fae5; padding: 8px 13px; border-radius: 8px; font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -251,12 +193,13 @@
   <div class="nav">
     <div class="brand">
       <span class="logo">PNL</span>
-      <span>老闆 × 🐢小龜 作戰後台</span>
+      <span>老闆 × 🐢小龜</span>
       <span class="sync-pill" id="sync-pill">載入中</span>
+      <span class="muted mono" id="kpi-mini" style="font-size:11.5px;"></span>
     </div>
     <div class="nav-actions">
       <button class="btn btn-purple" onclick="openDailyReportModal()">🐢 18:00 日結</button>
-      <button class="btn btn-amber" id="btn-admin-toggle" onclick="toggleAdminMode()">⚙️ 編輯後台</button>
+      <button class="btn btn-amber" id="btn-admin-toggle" onclick="toggleAdminMode()">⚙️ 編輯</button>
       <button class="btn btn-green" onclick="openTaskModal(null)">➕ 新增</button>
       <button class="btn btn-cyan" onclick="openSyncModal()">☁️ 同步</button>
     </div>
@@ -266,130 +209,82 @@
 <main>
 
   <div class="admin-bar no-print">
-    <span><strong>🛠️ 編輯模式：</strong>可改規則、分類、任務順序、模板與紅線。</span>
+    <span><strong>🛠️ 編輯模式開啟：</strong>可改文字、順序、模板與紅線。</span>
     <div style="display:flex;gap:6px;">
       <button class="btn btn-green btn-xs" onclick="quickSaveCloudOrLocal()">💾 儲存同步</button>
       <button class="btn btn-xs" onclick="toggleAdminMode()">✅ 完成</button>
     </div>
   </div>
 
-  <!-- TOP OVERVIEW + 4-STEP REMOTE RHYTHM -->
-  <section class="card c-green">
-    <div class="kpi-strip">
-      <div class="kbox"><div class="kl">📊 總進度</div><div class="kv g mono" id="kpi-all">0/0</div></div>
-      <div class="kbox"><div class="kl">🔥 P0 急件 / 🚨 卡關</div><div class="kv r mono" id="kpi-p0">0 項</div></div>
-      <div class="kbox"><div class="kl">👑 老闆待辦</div><div class="kv g mono" id="kpi-me">0/0</div></div>
-      <div class="kbox"><div class="kl">🐢 小龜待辦</div><div class="kv c mono" id="kpi-partner">0/0</div></div>
-    </div>
-    <div class="rhythm-strip" id="coop-grid"></div>
-  </section>
+  <!-- 4 SHORT COOP RULES -->
+  <div class="rules-bar" id="coop-grid"></div>
 
-  <!-- BOSS IDEA PARKING LOT -->
+  <!-- IDEA PARKING LOT -->
   <section class="card c-amber">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-      <h2>💡 老闆靈感停放區 <span class="muted">（小龜別動，轉正式任務才做）</span></h2>
-      <span class="badge b-p1 mono" id="idea-count">0 則</span>
+      <h2>💡 老闆靈感停放區 <span class="muted">（小龜別動，轉任務才做）</span></h2>
+      <span class="muted mono" id="idea-count">0 則</span>
     </div>
     <div class="idea-row no-print">
       <select id="idea-cat">
-        <option value="leads">📋 採集名單</option>
-        <option value="copy">🤖 自動跟單</option>
+        <option value="leads">📋 名單</option>
+        <option value="copy">🤖 跟單</option>
         <option value="video">🎬 短影音</option>
         <option value="seo">🔍 SEO</option>
-        <option value="tools">🧰 7個軟體</option>
+        <option value="tools">🧰 7軟體</option>
       </select>
-      <input type="text" id="idea-input" placeholder="老闆有新點子直接丟這，不打斷小龜..." onkeydown="if(event.key==='Enter')addIdea()" />
-      <button class="btn btn-amber" onclick="addIdea()">💡 先存</button>
+      <input type="text" id="idea-input" placeholder="新點子先丟這，不打斷小龜..." onkeydown="if(event.key==='Enter')addIdea()" />
+      <button class="btn btn-amber" onclick="addIdea()">先存</button>
     </div>
     <div class="idea-list" id="idea-list"></div>
   </section>
 
-  <!-- TODAY P0 FOCUS -->
-  <section class="card c-rose">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-      <h2>🔥 今日最急 P0 ＋ 🚨 卡關</h2>
-      <div style="display:flex;gap:6px;" class="no-print">
-        <button class="btn btn-cyan btn-xs" onclick="quickFilterXiaogui()">🐢 只看小龜</button>
-        <button class="btn btn-xs" onclick="setOnlyP0()">🎯 下方只看 P0</button>
+  <!-- MAIN 5-PILLAR BOARD -->
+  <section class="card c-cyan">
+    <div class="toolbar no-print">
+      <div class="tabs" id="cat-tabs"></div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button class="f-pill active" data-owner="all" onclick="setOwnerFilter('all',this)">全部</button>
+        <button class="f-pill" data-owner="me" onclick="setOwnerFilter('me',this)">👑老闆</button>
+        <button class="f-pill" data-owner="partner" onclick="setOwnerFilter('partner',this)">🐢小龜</button>
+        <button class="f-pill" id="pill-only-p0" onclick="toggleOnlyP0(this)">🔥只看P0</button>
+        <button class="f-pill" id="pill-hide-done" onclick="toggleHideDone(this)">👀藏完成</button>
       </div>
-    </div>
-    <div class="p0-grid" id="p0-list"></div>
-  </section>
-
-  <!-- 5-PILLAR COMPACT TASK BOARD -->
-  <section class="card c-cyan" id="board-section">
-    <div class="cat-tabs no-print" id="cat-tabs"></div>
-    <div class="filters no-print">
-      <button class="f-pill active" data-owner="all" onclick="setOwnerFilter('all', this)">👥 全部</button>
-      <button class="f-pill" data-owner="me" onclick="setOwnerFilter('me', this)">👑 老闆</button>
-      <button class="f-pill" data-owner="partner" onclick="setOwnerFilter('partner', this)">🐢 小龜</button>
-      <button class="f-pill" data-owner="both" onclick="setOwnerFilter('both', this)">🤝 雙方</button>
-      <button class="f-pill" id="pill-hide-done" onclick="toggleHideDone(this)">👀 藏已完成</button>
-      <button class="f-pill" id="pill-only-p0" onclick="toggleOnlyP0(this)">🔥 只看 P0</button>
-      <input class="search-input" id="search-box" type="search" placeholder="🔎 搜尋..." oninput="renderBoard()" />
     </div>
     <div id="board-container"></div>
   </section>
 
-  <!-- COLLAPSIBLE SECONDARY TOOLS -->
-  <details class="box-acc">
-    <summary><span>💬 私訊模板庫（路線 3＋4 一鍵複製）</span><span class="acc-hint">點擊展開 ▾</span></summary>
-    <div style="margin-bottom:8px;" class="no-print"><button class="btn btn-amber btn-xs admin-only" onclick="openTemplateModal(null)">➕ 新增模板</button></div>
-    <div class="tpl-grid" id="tpl-grid"></div>
-  </details>
+  <!-- 2 COMPACT DRAWERS -->
+  <div class="bottom-grid">
+    <details class="drawer">
+      <summary><span>💬 私訊模板（一鍵複製）</span><span class="muted">展開 ▾</span></summary>
+      <div style="margin-bottom:7px;" class="no-print"><button class="btn btn-amber btn-xs admin-only" onclick="openTemplateModal(null)">➕ 新增</button></div>
+      <div id="tpl-grid"></div>
+    </details>
+    <details class="drawer">
+      <summary><span>🛡️ 團隊 4 條紅線</span><span class="muted">展開 ▾</span></summary>
+      <div style="margin-bottom:7px;" class="no-print"><button class="btn btn-rose btn-xs admin-only" onclick="addRedline()">➕ 新增</button></div>
+      <div id="red-list"></div>
+    </details>
+  </div>
 
-  <details class="box-acc">
-    <summary><span>🛡️ 團隊 4 條紅線（絕不踩雷）</span><span class="acc-hint">點擊展開 ▾</span></summary>
-    <div style="margin-bottom:8px;" class="no-print"><button class="btn btn-rose btn-xs admin-only" onclick="addRedline()">➕ 新增紅線</button></div>
-    <div style="display:flex;flex-direction:column;gap:6px;" id="red-list"></div>
-  </details>
-
-  <details class="box-acc">
-    <summary><span>🧮 收入試算機（0.04% 均費）</span><span class="acc-hint">點擊展開 ▾</span></summary>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px;" class="no-print">
-      <button class="btn btn-xs" onclick="goCalc('m3')">🌱 初期站穩</button>
-      <button class="btn btn-xs" onclick="goCalc('m12')">💰 成長期</button>
-      <button class="btn btn-xs" onclick="goCalc('y2')">🚀 年化百萬 U</button>
-    </div>
-    <div class="g2">
-      <div class="srow"><div class="shead"><span>大頭目（5,000萬U｜淨20%）</span><span class="g mono" id="vb">0位</span></div><input type="range" id="sb" min="0" max="20" value="0" oninput="runCalc()" /></div>
-      <div class="srow"><div class="shead"><span>中小KOL（淨25%）</span><span class="g mono" id="vk">5位</span></div><input type="range" id="sk" min="0" max="50" value="5" oninput="runCalc()" /></div>
-      <div class="srow"><div class="shead"><span>KOL月量（百萬U）</span><span class="g mono" id="vv">3M</span></div><input type="range" id="sv" min="1" max="20" value="3" oninput="runCalc()" /></div>
-      <div class="srow"><div class="shead"><span>直客（淨55%｜30萬U/月）</span><span class="c mono" id="vd">35戶</span></div><input type="range" id="sd" min="0" max="300" step="5" value="35" oninput="runCalc()" /></div>
-      <div class="srow"><div class="shead"><span>實盤AUM（年30%×10%）</span><span class="c mono" id="va">0萬U</span></div><input type="range" id="sa" min="0" max="1000" step="25" value="0" oninput="runCalc()" /></div>
-      <div class="srow"><div class="shead"><span>達成率</span><span class="a mono" id="vr">80%</span></div><input type="range" id="sr" min="50" max="100" step="5" value="80" oninput="runCalc()" /></div>
-    </div>
-    <div class="kpi-strip" style="margin-top:9px;">
-      <div class="kbox"><div class="kl">月返傭</div><div class="kv g mono" id="or">0 U</div></div>
-      <div class="kbox"><div class="kl">月分潤</div><div class="kv c mono" id="oc">0 U</div></div>
-      <div class="kbox"><div class="kl">合計月收</div><div class="kv g mono" id="on">0 U</div></div>
-      <div class="kbox"><div class="kl">穩態年化</div><div class="kv g mono" id="oa">0 U</div></div>
-    </div>
-  </details>
-
-  <div class="muted mono" style="text-align:right;font-size:11px;" id="meta-updated">最後更新：—</div>
-
+  <div class="muted mono" style="text-align:right;font-size:11px;" id="meta-updated">—</div>
 </main>
 
 <!-- 18:00 DAILY REPORT MODAL -->
 <div class="modal-bg" id="daily-modal">
   <div class="modal">
-    <div class="modal-head">
-      <h2>🐢 小龜 18:00 日結產生器</h2>
-      <button class="btn btn-xs" onclick="closeModal('daily-modal')">✕</button>
-    </div>
+    <div class="modal-head"><h2>🐢 小龜 18:00 日結</h2><button class="btn btn-xs" onclick="closeModal('daily-modal')">✕</button></div>
     <div id="daily-check-banner"></div>
     <div class="g2">
       <div class="field"><label>📨 今日私訊數</label><input type="number" id="dr-dm" min="0" value="0" oninput="refreshDailyPreview()" /></div>
       <div class="field"><label>💬 收到回覆數</label><input type="number" id="dr-reply" min="0" value="0" oninput="refreshDailyPreview()" /></div>
-      <div class="field"><label>🔍 複核窗口數</label><input type="number" id="dr-leads" min="0" value="0" oninput="refreshDailyPreview()" /></div>
-      <div class="field"><label>🎬 短片/SEO 產出</label><input type="text" id="dr-media" placeholder="例：剪完 1 支 Shorts" oninput="refreshDailyPreview()" /></div>
     </div>
-    <div class="field"><label>🚨 卡關（卡點＋請老闆選 A/B）</label><textarea id="dr-block" style="min-height:52px;" placeholder="沒卡留空" oninput="refreshDailyPreview()"></textarea></div>
-    <div class="field"><label>📋 自動生成日結（一鍵複製貼群組）</label><textarea id="dr-preview" style="min-height:175px;font-family:ui-monospace,Consolas,monospace;font-size:11.8px;"></textarea></div>
+    <div class="field"><label>🚨 卡關（沒卡留空；有卡寫 A/B 選項）</label><input type="text" id="dr-block" placeholder="例：卡在 XX，請問選 A 還是 B？" oninput="refreshDailyPreview()" /></div>
+    <div class="field"><label>📋 自動生成日結</label><textarea id="dr-preview" style="min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:11.8px;"></textarea></div>
     <div class="modal-foot">
       <button class="btn" onclick="closeModal('daily-modal')">關閉</button>
-      <button class="btn btn-green" onclick="copyDailyReport()">📋 複製 18:00 日結</button>
+      <button class="btn btn-green" onclick="copyDailyReport()">📋 複製貼給老闆</button>
     </div>
   </div>
 </div>
@@ -397,58 +292,40 @@
 <!-- TASK MODAL -->
 <div class="modal-bg" id="task-modal">
   <div class="modal">
-    <div class="modal-head">
-      <h2 id="task-modal-title">編輯任務</h2>
-      <button class="btn btn-xs" onclick="closeModal('task-modal')">✕</button>
-    </div>
-    <input type="hidden" id="f-id" />
-    <input type="hidden" id="f-from-idea" />
+    <div class="modal-head"><h2 id="task-modal-title">編輯任務</h2><button class="btn btn-xs" onclick="closeModal('task-modal')">✕</button></div>
+    <input type="hidden" id="f-id" /><input type="hidden" id="f-from-idea" />
     <div class="g2">
       <div class="field"><label>分類</label><select id="f-cat"></select></div>
       <div class="field"><label>負責人</label><select id="f-owner"><option value="me">👑 老闆</option><option value="partner">🐢 小龜</option><option value="both">🤝 雙方</option></select></div>
     </div>
     <div class="g2">
-      <div class="field"><label>優先級</label><select id="f-prio"><option value="P0">🔴 P0 今日死線</option><option value="P1">🟡 P1 本週主線</option><option value="P2">🔵 P2 有空再做</option></select></div>
-      <div class="field"><label>狀態</label><select id="f-status"><option value="todo">⬜ 待開始</option><option value="doing">🔵 進行中</option><option value="blocked">🚨 卡關求救</option><option value="done">✅ 已完成</option><option value="paused">⏸️ 暫緩</option></select></div>
+      <div class="field"><label>優先級</label><select id="f-prio"><option value="P0">🔴 P0 今日急</option><option value="P1">🟡 P1 本週做</option><option value="P2">🔵 P2 有空做</option></select></div>
+      <div class="field"><label>狀態</label><select id="f-status"><option value="todo">⬜ 待辦</option><option value="doing">🔵 進行</option><option value="blocked">🚨 卡關</option><option value="done">✅ 完成</option><option value="paused">⏸️ 暫緩</option></select></div>
     </div>
-    <div class="field"><label>標題（簡短精準）</label><input type="text" id="f-title" /></div>
-    <div class="field"><label>✅ 驗收標準（怎麼算做完）</label><input type="text" id="f-dod" /></div>
-    <div class="field"><label>📎 交付證據（連結／數字，完成必填）</label><input type="text" id="f-proof" placeholder="例：1/3 發 15 則回覆 3 位，表單 https://..." /></div>
+    <div class="field"><label>標題</label><input type="text" id="f-title" /></div>
     <div class="g2">
-      <div class="field"><label>截止時限</label><input type="text" id="f-due" /></div>
-      <div class="field"><label>連結（選填）</label><input type="text" id="f-link" /></div>
+      <div class="field"><label>✅ 驗收標準</label><input type="text" id="f-dod" /></div>
+      <div class="field"><label>⏱ 時限</label><input type="text" id="f-due" /></div>
     </div>
-    <div class="field"><label>詳細步驟（收納在詳情裡）</label><textarea id="f-desc"></textarea></div>
-    <div class="field"><label>備註</label><input type="text" id="f-note" /></div>
+    <div class="field"><label>📎 交付證據（完成必填：數字或連結）</label><input type="text" id="f-proof" placeholder="例：1/3 發 15 則回覆 3 位" /></div>
+    <div class="field"><label>備註／連結</label><textarea id="f-note"></textarea></div>
     <div class="modal-foot">
-      <button class="btn btn-rose" id="btn-del-task" style="margin-right:auto;" onclick="deleteEditingTask()">🗑️ 刪除</button>
+      <button class="btn btn-rose" id="btn-del-task" style="margin-right:auto;" onclick="deleteEditingTask()">刪除</button>
       <button class="btn" onclick="closeModal('task-modal')">取消</button>
       <button class="btn btn-green" onclick="saveTaskModal()">💾 儲存</button>
     </div>
   </div>
 </div>
 
-<!-- CATEGORY MODAL -->
-<div class="modal-bg" id="cat-modal">
-  <div class="modal">
-    <div class="modal-head"><h2>✏️ 改分類</h2><button class="btn btn-xs" onclick="closeModal('cat-modal')">✕</button></div>
-    <input type="hidden" id="c-id" />
-    <div class="g2"><div class="field"><label>圖示</label><input type="text" id="c-icon" /></div><div class="field"><label>名稱</label><input type="text" id="c-name" /></div></div>
-    <div class="field"><label>一句話目標</label><input type="text" id="c-goal" /></div>
-    <div class="field"><label>備註</label><textarea id="c-strat"></textarea></div>
-    <div class="modal-foot"><button class="btn" onclick="closeModal('cat-modal')">取消</button><button class="btn btn-green" onclick="saveCatModal()">💾 儲存</button></div>
-  </div>
-</div>
-
 <!-- TEMPLATE MODAL -->
 <div class="modal-bg" id="tpl-modal">
   <div class="modal">
-    <div class="modal-head"><h2 id="tpl-modal-title">編輯模板</h2><button class="btn btn-xs" onclick="closeModal('tpl-modal')">✕</button></div>
+    <div class="modal-head"><h2>私訊模板</h2><button class="btn btn-xs" onclick="closeModal('tpl-modal')">✕</button></div>
     <input type="hidden" id="t-id" />
     <div class="field"><label>標題</label><input type="text" id="t-title" /></div>
-    <div class="field"><label>內文</label><textarea id="t-body" style="min-height:130px;"></textarea></div>
+    <div class="field"><label>內文</label><textarea id="t-body" style="min-height:110px;"></textarea></div>
     <div class="modal-foot">
-      <button class="btn btn-rose" id="btn-del-tpl" style="margin-right:auto;" onclick="deleteEditingTpl()">🗑️ 刪除</button>
+      <button class="btn btn-rose" id="btn-del-tpl" style="margin-right:auto;" onclick="deleteEditingTpl()">刪除</button>
       <button class="btn" onclick="closeModal('tpl-modal')">取消</button>
       <button class="btn btn-green" onclick="saveTplModal()">💾 儲存</button>
     </div>
@@ -459,33 +336,31 @@
 <div class="modal-bg" id="sync-modal">
   <div class="modal">
     <div class="modal-head"><h2>☁️ 雙人同步／發布</h2><button class="btn btn-xs" onclick="closeModal('sync-modal')">✕</button></div>
-    <div class="kbox" id="local-backend-box" style="display:none;border-color:rgba(16,185,129,.5);">
-      <div class="g" style="font-weight:800;margin-bottom:6px;">🖥️ 本機後台已連線（自動存檔）</div>
+    <div class="card" id="local-backend-box" style="display:none;border-color:rgba(16,185,129,.5);">
+      <div class="g" style="font-weight:800;margin-bottom:6px;">🖥️ 本機直存已連線</div>
       <button class="btn btn-green" onclick="publishFromLocal()">🚀 一鍵發布給小龜</button>
     </div>
-    <div class="kbox" style="border-color:rgba(6,182,212,.45);">
-      <div class="c" style="font-weight:800;margin-bottom:6px;">☁️ 雲端直存（貼一次單倉 Token 雙人互同步）</div>
+    <div class="card" style="border-color:rgba(6,182,212,.4);">
+      <div class="c" style="font-weight:800;margin-bottom:6px;">☁️ 雙人雲端直存（貼一次 Token 互同步）</div>
       <div class="g2">
         <div class="field"><label>身分</label><input type="text" id="gh-who" placeholder="老闆 / 小龜" /></div>
         <div class="field"><label>倉庫</label><input type="text" id="gh-repo" value="schmidtkaylan39-cpu/alpha-partner-blueprint" /></div>
       </div>
       <div class="field" style="margin-top:6px;"><label>GitHub Token</label><input type="password" id="gh-token" placeholder="github_pat_..." /></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+      <div style="display:flex;gap:6px;margin-top:8px;">
         <button class="btn btn-cyan btn-xs" onclick="saveGhSettings()">🔑 記住</button>
-        <button class="btn btn-green btn-xs" onclick="pushToGitHubApi()">☁️ 存到雲端</button>
-        <button class="btn btn-xs" onclick="pullLatestFromCloud(true)">🔄 拉最新版</button>
+        <button class="btn btn-green btn-xs" onclick="pushToGitHubApi()">☁️ 存雲端</button>
+        <button class="btn btn-xs" onclick="pullLatestFromCloud(true)">🔄 拉最新</button>
       </div>
     </div>
-    <div class="kbox" style="border-color:rgba(245,158,11,.42);">
-      <div class="a" style="font-weight:800;margin-bottom:6px;">🔗 免 Token 同步碼 / JSON</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px;">
+    <div class="card" style="border-color:rgba(245,158,11,.36);">
+      <div class="a" style="font-weight:800;margin-bottom:6px;">🔗 免 Token 同步碼</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
         <button class="btn btn-amber btn-xs" onclick="copySyncCode()">📋 複製同步碼</button>
-        <button class="btn btn-xs" onclick="exportJsonFile()">⬇️ 匯出 JSON</button>
-        <button class="btn btn-xs" onclick="document.getElementById('json-upload').click()">⬆️ 匯入</button>
-        <input type="file" id="json-upload" accept=".json" style="display:none;" onchange="importJsonFile(event)" />
+        <button class="btn btn-xs" onclick="exportJsonFile()">⬇️ 匯出</button>
         <button class="btn btn-rose btn-xs" onclick="resetToCloudDefault()">♻️ 重載雲端版</button>
       </div>
-      <textarea id="sync-paste-box" style="width:100%;min-height:54px;background:#060a14;border:1px solid #2b3f63;color:#fff;border-radius:7px;padding:6px;font-size:12px;" placeholder="貼上對方同步碼..."></textarea>
+      <textarea id="sync-paste-box" style="width:100%;min-height:48px;background:#060a14;border:1px solid #2b3f63;color:#fff;border-radius:7px;padding:6px;font-size:12px;" placeholder="貼上對方同步碼..."></textarea>
       <div style="margin-top:6px;"><button class="btn btn-green btn-xs" onclick="applySyncCode()">📥 套用同步碼</button></div>
     </div>
   </div>
@@ -494,14 +369,14 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const LOCAL_DRAFT_KEY = 'pnl_ops_board_draft_v4';
+  const LOCAL_DRAFT_KEY = 'pnl_ops_board_draft_v5';
   const GH_CFG_KEY = 'pnl_ops_gh_sync_v1';
-  const FALLBACK_DATA = { version:"v4", updatedAt:"2027-01-03", updatedBy:"老闆", announcement:"", coopRules:[], ideas:[], categories:[], tasks:[], templates:[], redlines:[] };
+  const FALLBACK_DATA = { version:"v5", updatedAt:"2027-01-03", updatedBy:"老闆", coopRules:[], ideas:[], categories:[], tasks:[], templates:[], redlines:[] };
   let state = { data:null, activeCat:'all', ownerFilter:'all', hideDone:false, onlyP0:false, adminMode:false, localBackend:false, dirty:false };
   const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   const getGhCfg = () => { try { return JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}'); } catch { return {}; } };
   const nowStr = () => { const d=new Date(),p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
-  const todayStr = () => { const d=new Date(),p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; };
+  const todayStr = () => nowStr().slice(0, 10);
 
   function toast(msg, isErr) {
     const el = document.getElementById('toast');
@@ -510,18 +385,23 @@
     el.style.background = isErr ? '#2d0d16' : '#0d2a20';
     el.style.color = isErr ? '#fecdd3' : '#d1fae5';
     el.classList.add('show');
-    clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 2500);
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
   function updateSyncBadge() {
     const pill = document.getElementById('sync-pill'), gh = getGhCfg();
     pill.classList.remove('local', 'dirty');
-    if (state.localBackend) { pill.classList.add('local'); pill.textContent = '🖥️ 本機直存'; }
-    else if (state.dirty) { pill.classList.add('dirty'); pill.textContent = '🟡 待同步'; }
-    else if (gh.token) { pill.classList.add('local'); pill.textContent = '☁️ 雲端同步'; }
-    else { pill.textContent = '🌐 線上版'; }
-    if (state.data) document.getElementById('meta-updated').textContent = `更新：${state.data.updatedAt || '—'}（${state.data.updatedBy || '團隊'}）`;
+    if (state.localBackend) { pill.classList.add('local'); pill.textContent = '🖥️本機'; }
+    else if (state.dirty) { pill.classList.add('dirty'); pill.textContent = '🟡待同步'; }
+    else if (gh.token) { pill.classList.add('local'); pill.textContent = '☁️已連'; }
+    else { pill.textContent = '🌐線上'; }
+    if (state.data) {
+      const ts = state.data.tasks || [];
+      const done = ts.filter(t => t.status === 'done').length;
+      const p0 = ts.filter(t => t.priority === 'P0' && t.status !== 'done').length;
+      document.getElementById('kpi-mini').textContent = `完成 ${done}/${ts.length} · P0剩 ${p0}`;
+      document.getElementById('meta-updated').textContent = `更新：${state.data.updatedAt || '—'}（${state.data.updatedBy || '團隊'}）`;
+    }
   }
 
   async function persistChange(markDirty = true) {
@@ -542,14 +422,7 @@
   async function bootData() {
     try {
       const r = await fetch('/api/board?t=' + Date.now());
-      if (r.ok) {
-        const j = await r.json();
-        if (j?.localBackend && j.data) {
-          state.localBackend = true; state.data = j.data;
-          document.getElementById('local-backend-box').style.display = 'block';
-          renderAll(); return;
-        }
-      }
+      if (r.ok) { const j = await r.json(); if (j?.localBackend && j.data) { state.localBackend=true; state.data=j.data; document.getElementById('local-backend-box').style.display='block'; renderAll(); return; } }
     } catch {}
     let remote = null, draft = null;
     try { const r = await fetch('./board-data.json?t=' + Date.now(), { cache:'no-store' }); if (r.ok) remote = await r.json(); } catch {}
@@ -564,146 +437,98 @@
     if (!state.data) return;
     state.data.coopRules = state.data.coopRules || [];
     state.data.ideas = state.data.ideas || [];
-    renderKpis(); renderCoopRules(); renderIdeas(); renderP0Focus(); renderCatTabs(); renderBoard(); renderTemplates(); renderRedlines(); updateSyncBadge();
-  }
-
-  function renderKpis() {
-    const ts = state.data.tasks || [];
-    const done = ts.filter(t => t.status === 'done').length;
-    const p0 = ts.filter(t => t.priority === 'P0' && t.status !== 'done').length;
-    const blk = ts.filter(t => t.status === 'blocked').length;
-    const me = ts.filter(t => t.owner === 'me' || t.owner === 'both');
-    const pt = ts.filter(t => t.owner === 'partner' || t.owner === 'both');
-    document.getElementById('kpi-all').textContent = `${done}/${ts.length}`;
-    document.getElementById('kpi-p0').textContent = blk ? `${p0} 急 / ${blk} 卡` : `${p0} 項`;
-    document.getElementById('kpi-me').textContent = `${me.filter(t=>t.status==='done').length}/${me.length}`;
-    document.getElementById('kpi-partner').textContent = `${pt.filter(t=>t.status==='done').length}/${pt.length}`;
+    renderCoopRules(); renderIdeas(); renderCatTabs(); renderBoard(); renderTemplates(); renderRedlines(); updateSyncBadge();
   }
 
   function renderCoopRules() {
-    document.getElementById('coop-grid').innerHTML = (state.data.coopRules || []).map((r, i) => `<div class="r-pill">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <b>${esc(r.tag)}</b>
-        <button class="btn btn-xs admin-only" onclick="editCoopRule(${i})">✏️</button>
-      </div>
+    document.getElementById('coop-grid').innerHTML = state.data.coopRules.map((r, i) => `<div class="rule-chip">
+      <div style="display:flex;justify-content:space-between;align-items:center;"><b>${esc(r.tag)}</b><button class="btn btn-xs admin-only" onclick="editCoopRule(${i})">✏️</button></div>
       <span>${esc(r.title)}</span>
     </div>`).join('');
   }
 
   function renderIdeas() {
-    const list = document.getElementById('idea-list'), ideas = state.data.ideas || [];
-    const cmap = Object.fromEntries((state.data.categories || []).map(c => [c.id, c]));
+    const ideas = state.data.ideas || [], cmap = Object.fromEntries((state.data.categories||[]).map(c=>[c.id,c]));
     document.getElementById('idea-count').textContent = `${ideas.length} 則`;
-    list.innerHTML = ideas.length ? ideas.map((it, idx) => {
+    document.getElementById('idea-list').innerHTML = ideas.map((it, i) => {
       const c = cmap[it.category] || { icon:'💡', name:'' };
-      return `<div class="idea-item">
-        <span><b class="a">[${esc(c.icon)}${esc(c.name)}]</b> ${esc(it.text)}</span>
-        <div style="display:flex;gap:5px;" class="no-print">
-          <button class="btn btn-green btn-xs" onclick="promoteIdea(${idx})">⬆️ 轉任務</button>
-          <button class="btn btn-rose btn-xs" onclick="deleteIdea(${idx})">✕</button>
-        </div>
-      </div>`;
-    }).join('') : `<div class="muted">目前空（有靈感隨時丟進來）。</div>`;
-  }
-
-  function renderP0Focus() {
-    const list = document.getElementById('p0-list');
-    const cmap = Object.fromEntries((state.data.categories || []).map(c => [c.id, c]));
-    const urgent = (state.data.tasks || []).filter(t => (t.priority === 'P0' || t.status === 'blocked') && t.status !== 'done')
-      .sort((a, b) => (b.status === 'blocked' ? 1 : 0) - (a.status === 'blocked' ? 1 : 0));
-    list.innerHTML = urgent.length ? urgent.map((t, i) => {
-      const c = cmap[t.category] || { icon:'📌', name:'' };
-      const ow = t.owner === 'me' ? '👑老闆' : (t.owner === 'partner' ? '🐢小龜' : '🤝雙方');
-      const blk = t.status === 'blocked';
-      return `<div class="p0-chip" onclick="openTaskModal('${esc(t.id)}')">
-        <span class="badge ${blk ? 'b-blk' : 'b-p0'}">${blk ? '🚨卡關' : '#' + (i+1)}</span>
-        <div style="min-width:0;"><b>${esc(t.title)}</b><small>${esc(c.icon)}${esc(c.name)} · ${ow} · ${esc(t.due || '優先')}</small></div>
-      </div>`;
-    }).join('') : `<div class="g" style="font-weight:800;">🎉 今日 P0 全清空！</div>`;
+      return `<div class="idea-item"><span><b class="a">[${esc(c.icon)}${esc(c.name)}]</b> ${esc(it.text)}</span><div style="display:flex;gap:5px;"><button class="btn btn-green btn-xs" onclick="promoteIdea(${i})">⬆️轉任務</button><button class="btn btn-rose btn-xs" onclick="deleteIdea(${i})">✕</button></div></div>`;
+    }).join('');
   }
 
   function renderCatTabs() {
     const ts = state.data.tasks || [];
-    let html = `<button class="cat-tab ${state.activeCat==='all'?'active':''}" onclick="setActiveCat('all')">🌐 全部 <span class="cat-cnt">${ts.filter(t=>t.status!=='done').length}/${ts.length}</span></button>`;
+    let html = `<button class="tab ${state.activeCat==='all'?'active':''}" onclick="setActiveCat('all')">全部 (${ts.filter(t=>t.status!=='done').length})</button>`;
     (state.data.categories || []).forEach(c => {
-      const ct = ts.filter(t => t.category === c.id);
-      html += `<button class="cat-tab ${state.activeCat===c.id?'active':''}" onclick="setActiveCat('${esc(c.id)}')">${esc(c.icon)} ${esc(c.name)} <span class="cat-cnt">${ct.filter(t=>t.status!=='done').length}/${ct.length}</span></button>`;
+      const open = ts.filter(t => t.category === c.id && t.status !== 'done').length;
+      html += `<button class="tab ${state.activeCat===c.id?'active':''}" onclick="setActiveCat('${esc(c.id)}')">${esc(c.icon)}${esc(c.name)} (${open})</button>`;
     });
     document.getElementById('cat-tabs').innerHTML = html;
   }
 
   function renderBoard() {
-    const q = (document.getElementById('search-box')?.value || '').trim().toLowerCase();
     const cats = (state.data.categories || []).filter(c => state.activeCat === 'all' || c.id === state.activeCat);
     const all = state.data.tasks || [];
-
     document.getElementById('board-container').innerHTML = cats.map(c => {
       const cts = all.filter(t => {
         if (t.category !== c.id) return false;
         if (state.ownerFilter !== 'all' && t.owner !== state.ownerFilter && !(t.owner === 'both' && (state.ownerFilter === 'me' || state.ownerFilter === 'partner'))) return false;
         if (state.hideDone && t.status === 'done') return false;
         if (state.onlyP0 && t.priority !== 'P0') return false;
-        if (q && !`${t.title} ${t.dod||''} ${t.desc||''} ${t.proof||''}`.toLowerCase().includes(q)) return false;
         return true;
       });
-      const cards = cts.length ? cts.map(t => {
+      if (!cts.length && state.activeCat === 'all') return '';
+      const rows = cts.map(t => {
         const done = t.status === 'done', blk = t.status === 'blocked', miss = done && !(t.proof && t.proof.trim());
         const pCls = t.priority === 'P0' ? 'b-p0' : (t.priority === 'P1' ? 'b-p1' : 'b-p2');
         const oCls = t.owner === 'me' ? 'b-me' : (t.owner === 'partner' ? 'b-partner' : 'b-both');
         const oTxt = t.owner === 'me' ? '👑老闆' : (t.owner === 'partner' ? '🐢小龜' : '🤝雙方');
         const sCls = t.status === 'doing' ? 's-doing' : (done ? 's-done' : (blk ? 's-blocked' : ''));
-        const hasMore = (t.desc && t.desc.trim()) || (t.note && t.note.trim()) || (t.link && /^https?:\/\//i.test(t.link));
-        return `<div class="task-card ${done?'is-done':''} ${blk?'is-blocked':''}">
-          <input class="task-cb" type="checkbox" ${done?'checked':''} onchange="quickToggleDone('${esc(t.id)}', this.checked)" />
-          <div class="task-main">
-            <div class="task-top">
+        return `<div class="task-row ${done?'is-done':''} ${blk?'is-blocked':''}">
+          <input class="task-cb" type="checkbox" ${done?'checked':''} onchange="quickToggleDone('${esc(t.id)}',this.checked)" />
+          <div class="task-body">
+            <div class="task-line1">
               <span class="badge ${pCls}">${esc(t.priority)}</span>
               <span class="badge ${oCls}">${oTxt}</span>
               ${blk ? `<span class="badge b-blk">🚨卡關</span>` : ''}
-              ${t.due ? `<span class="badge b-due">${esc(t.due)}</span>` : ''}
-              <span class="t-title">${esc(t.title)}</span>
+              <span class="t-title" onclick="openTaskModal('${esc(t.id)}')">${esc(t.title)}</span>
+              ${t.due ? `<span class="b-due">· ${esc(t.due)}</span>` : ''}
             </div>
-            ${t.dod ? `<div class="t-dod">✅ 驗收：${esc(t.dod)}</div>` : ''}
-            ${t.proof && t.proof.trim() ? `<div class="t-proof">📎 證據：${esc(t.proof)}</div>` : ''}
-            ${miss ? `<div class="t-warn">⚠️ 漏填證據！請按右側「✏️」補連結或數字</div>` : ''}
-            ${hasMore ? `<details class="t-more"><summary>▸ 詳情與備註</summary><div class="t-more-body">${t.desc?`<div>${esc(t.desc)}</div>`:''}${t.note?`<div class="a">📝 ${esc(t.note)}</div>`:''}${(t.link&&/^https?:\/\//i.test(t.link))?`<a class="t-link" href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(t.link)}</a>`:''}</div></details>` : ''}
+            <div class="t-sub">
+              ${t.dod ? `<span class="t-dod">✅ ${esc(t.dod)}</span>` : ''}
+              ${t.proof && t.proof.trim() ? `<span class="t-proof">📎 ${esc(t.proof)}</span>` : ''}
+              ${miss ? `<span class="t-warn">⚠️ 漏填證據</span>` : ''}
+            </div>
           </div>
           <div class="task-side no-print">
-            <select class="status-sel ${sCls}" onchange="quickStatus('${esc(t.id)}', this.value)">
-              <option value="todo" ${t.status==='todo'?'selected':''}>⬜待辦</option>
-              <option value="doing" ${t.status==='doing'?'selected':''}>🔵進行</option>
+            <select class="status-sel ${sCls}" onchange="quickStatus('${esc(t.id)}',this.value)">
+              <option value="todo" ${t.status==='todo'?'selected':''}>待辦</option>
+              <option value="doing" ${t.status==='doing'?'selected':''}>進行中</option>
               <option value="blocked" ${t.status==='blocked'?'selected':''}>🚨卡關</option>
               <option value="done" ${t.status==='done'?'selected':''}>✅完成</option>
-              <option value="paused" ${t.status==='paused'?'selected':''}>⏸️暫緩</option>
+              <option value="paused" ${t.status==='paused'?'selected':''}>暫緩</option>
             </select>
             <button class="btn btn-xs" onclick="openTaskModal('${esc(t.id)}')">✏️</button>
-            <button class="btn btn-xs admin-only" onclick="moveTask('${esc(t.id)}', -1)">↑</button>
-            <button class="btn btn-xs admin-only" onclick="moveTask('${esc(t.id)}', 1)">↓</button>
+            <button class="btn btn-xs admin-only" onclick="moveTask('${esc(t.id)}',-1)">↑</button>
+            <button class="btn btn-xs admin-only" onclick="moveTask('${esc(t.id)}',1)">↓</button>
           </div>
         </div>`;
-      }).join('') : `<div class="muted" style="padding:4px 8px;">（無符合項目）</div>`;
-
+      }).join('');
       return `<div class="cat-group">
         <div class="cat-head" style="border-left-color:${esc(c.color || '#10b981')};">
-          <div class="cat-head-left"><h3>${esc(c.icon)} ${esc(c.name)}</h3><span class="cat-goal">${esc(c.goal || '')}</span></div>
-          <div style="display:flex;gap:5px;" class="no-print">
-            <button class="btn btn-xs" onclick="openTaskModal(null, '${esc(c.id)}')">➕</button>
-            <button class="btn btn-xs admin-only" onclick="openCatModal('${esc(c.id)}')">✏️</button>
-          </div>
+          <div class="cat-head-l"><h3>${esc(c.icon)} ${esc(c.name)}</h3><span class="muted">${esc(c.goal || '')}</span></div>
+          <button class="btn btn-xs no-print" onclick="openTaskModal(null,'${esc(c.id)}')">➕</button>
         </div>
-        ${cards}
+        ${rows || `<div class="muted" style="padding:4px 8px;">（無項目）</div>`}
       </div>`;
     }).join('');
   }
 
   function renderTemplates() {
     document.getElementById('tpl-grid').innerHTML = (state.data.templates || []).map(t => `<div class="tpl-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3>${esc(t.title)}</h3>
-        <div style="display:flex;gap:4px;" class="no-print">
-          <button class="btn btn-xs admin-only" onclick="openTemplateModal('${esc(t.id)}')">✏️</button>
-          <button class="btn btn-cyan btn-xs" onclick="copyTplById('${esc(t.id)}', this)">📋 複製</button>
-        </div>
+        <div style="display:flex;gap:4px;"><button class="btn btn-xs admin-only" onclick="openTemplateModal('${esc(t.id)}')">✏️</button><button class="btn btn-cyan btn-xs" onclick="copyTplById('${esc(t.id)}',this)">📋 複製</button></div>
       </div>
       <pre class="tpl-pre">${esc(t.body)}</pre>
     </div>`).join('');
@@ -711,37 +536,27 @@
   function copyTplById(id, btn) { const t=(state.data.templates||[]).find(x=>x.id===id); if(t) copyText(t.body, btn); }
 
   function renderRedlines() {
-    document.getElementById('red-list').innerHTML = (state.data.redlines || []).map((txt, idx) => `<div class="red-item">
+    document.getElementById('red-list').innerHTML = (state.data.redlines || []).map((txt, i) => `<div class="red-item">
       <span>${esc(txt)}</span>
-      <div style="display:flex;gap:4px;" class="no-print">
-        <button class="btn btn-xs admin-only" onclick="editRedline(${idx})">✏️</button>
-        <button class="btn btn-rose btn-xs admin-only" onclick="delRedline(${idx})">✕</button>
-      </div>
+      <div style="display:flex;gap:4px;"><button class="btn btn-xs admin-only" onclick="editRedline(${i})">✏️</button><button class="btn btn-rose btn-xs admin-only" onclick="delRedline(${i})">✕</button></div>
     </div>`).join('');
   }
 
-  // ---- Actions ----
   function addIdea() {
-    const inp = document.getElementById('idea-input'), txt = inp.value.trim();
-    if (!txt) return;
+    const inp = document.getElementById('idea-input'), txt = inp.value.trim(); if (!txt) return;
     state.data.ideas.unshift({ id:'idea-'+Date.now(), createdAt:todayStr().slice(5), category:document.getElementById('idea-cat').value, text:txt });
     inp.value = ''; persistChange(); renderIdeas(); toast('💡 已放停放區');
   }
-  function promoteIdea(idx) {
-    const it = state.data.ideas[idx]; if (!it) return;
+  function promoteIdea(i) {
+    const it = state.data.ideas[i]; if (!it) return;
     openTaskModal(null, it.category);
     document.getElementById('f-from-idea').value = it.id;
-    document.getElementById('f-title').value = it.text.slice(0, 36);
-    document.getElementById('f-desc').value = it.text;
+    document.getElementById('f-title').value = it.text;
     document.getElementById('f-owner').value = 'partner';
     document.getElementById('f-prio').value = 'P1';
   }
-  function deleteIdea(idx) { state.data.ideas.splice(idx, 1); persistChange(); renderIdeas(); }
-  function editCoopRule(idx) {
-    const r = state.data.coopRules[idx]; if (!r) return;
-    const t = window.prompt('改規則：', r.title); if (t === null) return;
-    r.title = t.trim() || r.title; persistChange(); renderCoopRules();
-  }
+  function deleteIdea(i) { state.data.ideas.splice(i, 1); persistChange(); renderIdeas(); }
+  function editCoopRule(i) { const r=state.data.coopRules[i]; const t=window.prompt('改規則：',r.title); if(t&&t.trim()){r.title=t.trim();persistChange();renderCoopRules();} }
 
   function openDailyReportModal() { refreshDailyPreview(); document.getElementById('daily-modal').classList.add('open'); }
   function refreshDailyPreview() {
@@ -751,49 +566,37 @@
     const nextP0 = my.filter(t => t.priority === 'P0' && t.status !== 'done').slice(0, 3);
     const b = document.getElementById('daily-check-banner');
     b.className = miss.length ? 'report-alert' : 'report-ok';
-    b.innerHTML = miss.length
-      ? `⚠️ 有 <b>${miss.length} 項</b>已完成但漏填證據：${miss.map(x=>esc(x.title)).join('、')}`
-      : `✅ 檢查通過（完成 ${done.length}｜進行 ${doing.length}｜卡關 ${blk.length}）`;
-    const lines = [
+    b.innerHTML = miss.length ? `⚠️ ${miss.length} 項完成漏填證據：${miss.map(x=>esc(x.title)).join('、')}` : `✅ 無缺漏（完成 ${done.length}｜進行 ${doing.length}｜卡關 ${blk.length}）`;
+    const blkAll = blk.map(t=>t.title).concat((document.getElementById('dr-block').value||'').trim() ? [document.getElementById('dr-block').value.trim()] : []);
+    document.getElementById('dr-preview').value = [
       `【🐢小龜日結｜${todayStr()}】`,
-      `📊 數字：私訊 ${document.getElementById('dr-dm').value||0}｜回覆 ${document.getElementById('dr-reply').value||0}｜窗口 ${document.getElementById('dr-leads').value||0}｜媒體 ${(document.getElementById('dr-media').value||'無').trim()}`,
-      `✅ 完成：${done.length ? '\n' + done.map(t=>`• ${t.title} → ${(t.proof||'⚠️缺證據').trim()}`).join('\n') : '無'}`,
+      `📊 今日：私訊 ${document.getElementById('dr-dm').value||0} 則｜回覆 ${document.getElementById('dr-reply').value||0} 位`,
+      `✅ 完成：${done.length ? done.map(t=>`${t.title}（${(t.proof||'⚠️缺證據').trim()}）`).join('；') : '無'}`,
       `🔵 進行：${doing.length ? doing.map(t=>t.title).join('；') : '無'}`,
-      `🚨 卡關：${(blk.map(t=>t.title).concat((document.getElementById('dr-block').value||'').trim()?[document.getElementById('dr-block').value.trim()]:[])).join('；') || '無'}`,
+      `🚨 卡關：${blkAll.join('；') || '無'}`,
       `🎯 明日P0：${nextP0.length ? nextP0.map((t,i)=>`${i+1}.${t.title}`).join(' ') : '已清空，請老闆派單'}`
-    ];
-    document.getElementById('dr-preview').value = lines.join('\n');
+    ].join('\n');
   }
-  function copyDailyReport() { copyText(document.getElementById('dr-preview').value, null, '✅ 已複製日結！貼群組即可'); }
+  function copyDailyReport() { copyText(document.getElementById('dr-preview').value, null, '✅ 已複製日結'); }
 
   function toggleAdminMode() {
     state.adminMode = !state.adminMode;
     document.body.classList.toggle('admin-mode', state.adminMode);
     const btn = document.getElementById('btn-admin-toggle');
     btn.classList.toggle('active', state.adminMode);
-    btn.textContent = state.adminMode ? '✅ 編輯中' : '⚙️ 編輯後台';
+    btn.textContent = state.adminMode ? '✅ 編輯中' : '⚙️ 編輯';
   }
   function setActiveCat(id) { state.activeCat = id; renderCatTabs(); renderBoard(); }
-  function setOwnerFilter(o, btn) {
-    state.ownerFilter = o;
-    document.querySelectorAll('.f-pill[data-owner]').forEach(b => b.classList.remove('active'));
-    (btn || document.querySelector(`.f-pill[data-owner="${o}"]`))?.classList.add('active');
-    renderBoard();
-  }
-  function quickFilterXiaogui() { setOwnerFilter('partner', null); document.getElementById('board-section').scrollIntoView({ behavior:'smooth' }); }
-  function toggleHideDone(btn) { state.hideDone = !state.hideDone; btn.classList.toggle('active', state.hideDone); renderBoard(); }
-  function toggleOnlyP0(btn) { state.onlyP0 = !state.onlyP0; btn.classList.toggle('active', state.onlyP0); renderBoard(); }
-  function setOnlyP0() { state.onlyP0 = true; document.getElementById('pill-only-p0').classList.add('active'); renderBoard(); document.getElementById('board-section').scrollIntoView({ behavior:'smooth' }); }
+  function setOwnerFilter(o, btn) { state.ownerFilter=o; document.querySelectorAll('.f-pill[data-owner]').forEach(b=>b.classList.remove('active')); btn?.classList.add('active'); renderBoard(); }
+  function toggleOnlyP0(btn) { state.onlyP0=!state.onlyP0; btn.classList.toggle('active',state.onlyP0); renderBoard(); }
+  function toggleHideDone(btn) { state.hideDone=!state.hideDone; btn.classList.toggle('active',state.hideDone); renderBoard(); }
 
   function quickToggleDone(id, checked) {
     const t = state.data.tasks.find(x => x.id === id); if (!t) return;
     t.status = checked ? 'done' : 'todo'; persistChange(); renderAll();
-    if (checked && !(t.proof && t.proof.trim())) toast('⚠️ 請點 ✏️ 補填交付證據', true);
+    if (checked && !(t.proof && t.proof.trim())) toast('⚠️ 請點 ✏️ 補填證據', true);
   }
-  function quickStatus(id, val) {
-    const t = state.data.tasks.find(x => x.id === id); if (!t) return;
-    t.status = val; persistChange(); renderAll();
-  }
+  function quickStatus(id, val) { const t=state.data.tasks.find(x=>x.id===id); if(!t)return; t.status=val; persistChange(); renderAll(); }
   function moveTask(id, delta) {
     const arr = state.data.tasks, i = arr.findIndex(x => x.id === id); if (i < 0) return;
     let j = i + delta; while (j >= 0 && j < arr.length && arr[j].category !== arr[i].category) j += delta;
@@ -807,18 +610,15 @@
     sel.innerHTML = state.data.categories.map(c => `<option value="${esc(c.id)}">${esc(c.icon)} ${esc(c.name)}</option>`).join('');
     const t = taskId ? state.data.tasks.find(x => x.id === taskId) : null;
     document.getElementById('task-modal-title').textContent = t ? '✏️ 編輯／交證據' : '➕ 新增任務';
-    document.getElementById('f-id').value = t ? t.id : '';
-    document.getElementById('f-from-idea').value = '';
+    document.getElementById('f-id').value = t ? t.id : ''; document.getElementById('f-from-idea').value = '';
     sel.value = t ? t.category : (presetCat || (state.activeCat !== 'all' ? state.activeCat : 'leads'));
     document.getElementById('f-owner').value = t ? t.owner : 'partner';
     document.getElementById('f-prio').value = t ? t.priority : 'P0';
     document.getElementById('f-status').value = t ? t.status : 'todo';
     document.getElementById('f-title').value = t ? t.title : '';
     document.getElementById('f-dod').value = t ? (t.dod || '') : '';
-    document.getElementById('f-proof').value = t ? (t.proof || '') : '';
     document.getElementById('f-due').value = t ? (t.due || '') : '本週';
-    document.getElementById('f-link').value = t ? (t.link || '') : '';
-    document.getElementById('f-desc').value = t ? (t.desc || '') : '';
+    document.getElementById('f-proof').value = t ? (t.proof || '') : '';
     document.getElementById('f-note').value = t ? (t.note || '') : '';
     document.getElementById('btn-del-task').style.display = t ? 'inline-flex' : 'none';
     document.getElementById('task-modal').classList.add('open');
@@ -830,9 +630,8 @@
       id: id || ('t-' + Date.now()), category: document.getElementById('f-cat').value,
       owner: document.getElementById('f-owner').value, priority: document.getElementById('f-prio').value,
       status: document.getElementById('f-status').value, title,
-      dod: document.getElementById('f-dod').value.trim(), proof: document.getElementById('f-proof').value.trim(),
-      due: document.getElementById('f-due').value.trim(), link: document.getElementById('f-link').value.trim(),
-      desc: document.getElementById('f-desc').value.trim(), note: document.getElementById('f-note').value.trim()
+      dod: document.getElementById('f-dod').value.trim(), due: document.getElementById('f-due').value.trim(),
+      proof: document.getElementById('f-proof').value.trim(), note: document.getElementById('f-note').value.trim(), link: ''
     };
     const idx = state.data.tasks.findIndex(x => x.id === obj.id);
     if (idx >= 0) state.data.tasks[idx] = obj; else state.data.tasks.unshift(obj);
@@ -844,19 +643,6 @@
     state.data.tasks = state.data.tasks.filter(x => x.id !== id); persistChange(); renderAll(); closeModal('task-modal');
   }
 
-  function openCatModal(id) {
-    const c = state.data.categories.find(x => x.id === id); if (!c) return;
-    document.getElementById('c-id').value = c.id; document.getElementById('c-icon').value = c.icon;
-    document.getElementById('c-name').value = c.name; document.getElementById('c-goal').value = c.goal;
-    document.getElementById('c-strat').value = c.strategy; document.getElementById('cat-modal').classList.add('open');
-  }
-  function saveCatModal() {
-    const c = state.data.categories.find(x => x.id === document.getElementById('c-id').value); if (!c) return;
-    c.icon = document.getElementById('c-icon').value.trim() || c.icon; c.name = document.getElementById('c-name').value.trim() || c.name;
-    c.goal = document.getElementById('c-goal').value.trim(); c.strategy = document.getElementById('c-strat').value.trim();
-    persistChange(); renderAll(); closeModal('cat-modal');
-  }
-
   function openTemplateModal(id) {
     const t = id ? state.data.templates.find(x => x.id === id) : null;
     document.getElementById('t-id').value = t ? t.id : ''; document.getElementById('t-title').value = t ? t.title : '';
@@ -864,22 +650,16 @@
     document.getElementById('tpl-modal').classList.add('open');
   }
   function saveTplModal() {
-    const title = document.getElementById('t-title').value.trim(), body = document.getElementById('t-body').value.trim();
-    if (!title || !body) return;
-    const id = document.getElementById('t-id').value || ('tpl-' + Date.now());
-    const idx = state.data.templates.findIndex(x => x.id === id), obj = { id, category:'leads', title, body };
-    if (idx >= 0) state.data.templates[idx] = obj; else state.data.templates.push(obj);
+    const title = document.getElementById('t-title').value.trim(), body = document.getElementById('t-body').value.trim(); if (!title || !body) return;
+    const id = document.getElementById('t-id').value || ('tpl-' + Date.now()), idx = state.data.templates.findIndex(x => x.id === id);
+    if (idx >= 0) state.data.templates[idx] = { id, title, body }; else state.data.templates.push({ id, title, body });
     persistChange(); renderTemplates(); closeModal('tpl-modal');
   }
-  function deleteEditingTpl() {
-    const id = document.getElementById('t-id').value; if (!id || !confirm('確定刪除？')) return;
-    state.data.templates = state.data.templates.filter(x => x.id !== id); persistChange(); renderTemplates(); closeModal('tpl-modal');
-  }
-  function addRedline() { const t = window.prompt('新增紅線：', '❌ '); if (t && t.trim()) { state.data.redlines.push(t.trim()); persistChange(); renderRedlines(); } }
-  function editRedline(i) { const t = window.prompt('改紅線：', state.data.redlines[i]); if (t && t.trim()) { state.data.redlines[i] = t.trim(); persistChange(); renderRedlines(); } }
-  function delRedline(i) { if (confirm('確定刪除？')) { state.data.redlines.splice(i, 1); persistChange(); renderRedlines(); } }
+  function deleteEditingTpl() { const id=document.getElementById('t-id').value; if(id&&confirm('確定刪除？')){state.data.templates=state.data.templates.filter(x=>x.id!==id);persistChange();renderTemplates();closeModal('tpl-modal');} }
+  function addRedline() { const t=window.prompt('新增紅線：','❌ '); if(t&&t.trim()){state.data.redlines.push(t.trim());persistChange();renderRedlines();} }
+  function editRedline(i) { const t=window.prompt('改紅線：',state.data.redlines[i]); if(t&&t.trim()){state.data.redlines[i]=t.trim();persistChange();renderRedlines();} }
+  function delRedline(i) { if(confirm('刪除？')){state.data.redlines.splice(i,1);persistChange();renderRedlines();} }
 
-  // ---- Sync ----
   function openSyncModal() {
     const gh = getGhCfg();
     document.getElementById('gh-who').value = gh.who || '老闆';
@@ -887,34 +667,22 @@
     document.getElementById('gh-token').value = gh.token || '';
     document.getElementById('sync-modal').classList.add('open');
   }
-  function saveGhSettings() {
-    localStorage.setItem(GH_CFG_KEY, JSON.stringify({ who:document.getElementById('gh-who').value.trim()||'成員', repo:document.getElementById('gh-repo').value.trim(), token:document.getElementById('gh-token').value.trim() }));
-    updateSyncBadge(); toast('🔑 已記住設定');
-  }
+  function saveGhSettings() { localStorage.setItem(GH_CFG_KEY, JSON.stringify({ who:document.getElementById('gh-who').value.trim()||'成員', repo:document.getElementById('gh-repo').value.trim(), token:document.getElementById('gh-token').value.trim() })); updateSyncBadge(); toast('🔑 已記住'); }
   async function quickSaveCloudOrLocal() { if (state.localBackend) await publishFromLocal(); else if (getGhCfg().token) await pushToGitHubApi(); else openSyncModal(); }
-  async function publishFromLocal() {
-    toast('🚀 發布中...');
-    const r = await fetch('/api/publish', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ data: state.data }) });
-    const j = await r.json(); toast(j.ok ? '✅ ' + j.message : '❌ ' + j.message, !j.ok);
-    if (j.ok) { state.dirty = false; updateSyncBadge(); }
-  }
+  async function publishFromLocal() { toast('🚀 發布中...'); const r = await fetch('/api/publish', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ data: state.data }) }); const j = await r.json(); toast(j.ok ? '✅ ' + j.message : '❌ ' + j.message, !j.ok); if (j.ok) { state.dirty = false; updateSyncBadge(); } }
   async function pushToGitHubApi() {
     saveGhSettings(); const gh = getGhCfg(); if (!gh.token) { toast('請填 Token', true); return; }
-    const url = `https://api.github.com/repos/${gh.repo}/contents/board-data.json`;
-    const headers = { Authorization:`Bearer ${gh.token}`, Accept:'application/vnd.github+json', 'Content-Type':'application/json' };
+    const url = `https://api.github.com/repos/${gh.repo}/contents/board-data.json`, headers = { Authorization:`Bearer ${gh.token}`, Accept:'application/vnd.github+json', 'Content-Type':'application/json' };
     let sha; const g = await fetch(url + '?ref=main&t=' + Date.now(), { headers }); if (g.ok) sha = (await g.json()).sha;
     state.data.updatedAt = nowStr(); state.data.updatedBy = gh.who || '成員';
     const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(state.data, null, 2) + '\n')));
     const p = await fetch(url, { method:'PUT', headers, body:JSON.stringify({ message:`chore: update board (${state.data.updatedBy})`, content:b64, branch:'main', ...(sha?{sha}:{}) }) });
-    if (!p.ok) { toast('❌ 儲存失敗 ' + p.status, true); return; }
+    if (!p.ok) { toast('❌ 失敗 ' + p.status, true); return; }
     localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(state.data)); state.dirty = false; updateSyncBadge(); toast('✅ 已同步到雲端');
   }
   async function pullLatestFromCloud(force) {
     const gh = getGhCfg(); let remote = null;
-    if (gh.token && gh.repo) {
-      const r = await fetch(`https://api.github.com/repos/${gh.repo}/contents/board-data.json?ref=main&t=${Date.now()}`, { headers:{ Authorization:`Bearer ${gh.token}`, Accept:'application/vnd.github+json' } });
-      if (r.ok) remote = JSON.parse(decodeURIComponent(escape(atob((await r.json()).content.replace(/\n/g,'')))));
-    }
+    if (gh.token && gh.repo) { const r = await fetch(`https://api.github.com/repos/${gh.repo}/contents/board-data.json?ref=main&t=${Date.now()}`, { headers:{ Authorization:`Bearer ${gh.token}`, Accept:'application/vnd.github+json' } }); if (r.ok) remote = JSON.parse(decodeURIComponent(escape(atob((await r.json()).content.replace(/\n/g,''))))); }
     if (!remote) { const r = await fetch('./board-data.json?t=' + Date.now(), { cache:'no-store' }); if (r.ok) remote = await r.json(); }
     if (!remote) return;
     if (force || confirm('覆蓋本機草稿？')) { state.data = remote; localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(remote)); state.dirty = false; renderAll(); toast('🔄 已更新'); }
@@ -922,31 +690,13 @@
   function copySyncCode() { copyText('PNLBOARD:' + btoa(unescape(encodeURIComponent(JSON.stringify(state.data)))), null, '✅ 已複製同步碼'); }
   function applySyncCode() {
     const raw = document.getElementById('sync-paste-box').value.trim(); if (!raw) return;
-    try {
-      const p = JSON.parse(raw.startsWith('PNLBOARD:') ? decodeURIComponent(escape(atob(raw.slice(9).trim()))) : raw);
-      if (!Array.isArray(p.tasks)) throw new Error('格式錯誤');
-      state.data = p; persistChange(true); renderAll(); closeModal('sync-modal'); toast('✅ 同步完成');
-    } catch (e) { toast('❌ ' + e.message, true); }
+    try { const p = JSON.parse(raw.startsWith('PNLBOARD:') ? decodeURIComponent(escape(atob(raw.slice(9).trim()))) : raw); if (!Array.isArray(p.tasks)) throw 0; state.data = p; persistChange(true); renderAll(); closeModal('sync-modal'); toast('✅ 同步完成'); } catch { toast('❌ 格式錯誤', true); }
   }
   function exportJsonFile() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state.data,null,2)],{type:'application/json'})); a.download='board-data.json'; a.click(); }
-  function importJsonFile(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload=()=>{ try { const p=JSON.parse(String(r.result)); if(!Array.isArray(p.tasks)) throw 0; state.data=p; persistChange(true); renderAll(); closeModal('sync-modal'); toast('✅ 已匯入'); } catch { toast('❌ 格式錯',true); } }; r.readAsText(f); }
   function resetToCloudDefault() { if (confirm('重載雲端預設？')) { localStorage.removeItem(LOCAL_DRAFT_KEY); pullLatestFromCloud(true); } }
-  function copyText(txt, btn, msg) {
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => { if(btn){const p=btn.textContent;btn.textContent='✅';setTimeout(()=>btn.textContent=p,1400);} toast(msg||'✅ 已複製'); });
-    else window.prompt('複製：', txt);
-  }
+  function copyText(txt, btn, msg) { if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => { if(btn){const p=btn.textContent;btn.textContent='✅';setTimeout(()=>btn.textContent=p,1200);} toast(msg||'✅ 已複製'); }); else window.prompt('複製：', txt); }
 
-  // ---- Calc ----
-  const P = { m3:{b:0,k:5,v:3,d:35,a:0,r:80}, m12:{b:2,k:15,v:8,d:100,a:150,r:100}, y2:{b:10,k:25,v:8,d:200,a:500,r:100} };
-  const f = n => Math.round(n).toLocaleString('en-US');
-  function goCalc(id) { const x=P[id]; sb.value=x.b; sk.value=x.k; sv.value=x.v; sd.value=x.d; sa.value=x.a; sr.value=x.r; runCalc(); }
-  function runCalc() {
-    const b=+sb.value,k=+sk.value,v=+sv.value,d=+sd.value,a=+sa.value,r=+sr.value;
-    vb.textContent=b+'位'; vk.textContent=k+'位'; vv.textContent=v+'M'; vd.textContent=d+'戶'; va.textContent=f(a)+'萬U'; vr.textContent=r+'%';
-    const m=r/100, tr=(b*50*80+k*v*100+d*0.3*220)*m, cr=(a*10000*0.3*0.1)/12, g=tr+cr;
-    or.textContent=f(tr)+' U'; oc.textContent=f(cr)+' U'; on.textContent=f(g)+' U'; oa.textContent=f(g*12)+' U';
-  }
-  runCalc(); bootData();
+  bootData();
 </script>
 </body>
 </html>
