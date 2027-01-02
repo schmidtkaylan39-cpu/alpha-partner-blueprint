@@ -4,216 +4,258 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>PnLAudit 夥伴作戰看板（我 vs 夥伴代辦分類 × 四大主力路線 × 變現與 KOL）</title>
+  <title>PnLAudit 雙人可編輯作戰後台（採集名單｜自動跟單｜短影音｜SEO｜7個軟體自動賺錢）</title>
   <style>
     :root {
       --bg: #070b14; --card: #0e1626; --inset: #080d18; --border: #1e2d47;
       --text: #e6edf7; --muted: #93a4be; --dim: #64748b;
-      --green: #10b981; --amber: #f59e0b; --rose: #f43f5e; --cyan: #06b6d4; --indigo: #818cf8;
+      --green: #10b981; --amber: #f59e0b; --rose: #f43f5e; --cyan: #06b6d4; --purple: #a78bfa;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.56; -webkit-font-smoothing: antialiased;
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
     }
     .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* Header */
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(7, 11, 20, 0.94); backdrop-filter: blur(10px);
+      background: rgba(7, 11, 20, 0.95); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      max-width: 1120px; margin: 0 auto; padding: 10px 18px;
+      max-width: 1160px; margin: 0 auto; padding: 10px 18px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 15px; color: #fff; }
     .logo { background: linear-gradient(135deg, #10b981, #06b6d4); color: #041016; font-size: 11px; padding: 4px 8px; border-radius: 6px; }
-    .links { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    .links a, .btn-sm {
-      text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 700;
-      padding: 5px 9px; border-radius: 7px; border: 1px solid transparent; background: transparent; cursor: pointer;
+    .sync-pill {
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: rgba(6,182,212,.14); border: 1px solid rgba(6,182,212,.38); color: #67e8f9;
     }
-    .links a:hover { color: #fff; background: #142036; }
-    .btn-sm { background: var(--green); color: #03150e; }
+    .sync-pill.local { background: rgba(16,185,129,.16); border-color: rgba(16,185,129,.45); color: #6ee7b7; }
+    .sync-pill.dirty { background: rgba(245,158,11,.18); border-color: rgba(245,158,11,.48); color: #fcd34d; }
 
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 18px 68px; display: flex; flex-direction: column; gap: 16px; }
-    section { scroll-margin-top: 68px; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .btn {
+      font-family: inherit; font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: #101b30; color: #dbe7f7; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; transition: all .15s;
+    }
+    .btn:hover { background: #172744; border-color: #365280; color: #fff; }
+    .btn-green { background: var(--green); border-color: var(--green); color: #03150e; }
+    .btn-green:hover { background: #34d399; border-color: #34d399; color: #03150e; }
+    .btn-amber { background: rgba(245,158,11,.18); border-color: rgba(245,158,11,.5); color: #fcd34d; }
+    .btn-amber.active { background: var(--amber); border-color: var(--amber); color: #1a1002; }
+    .btn-cyan { background: rgba(6,182,212,.16); border-color: rgba(6,182,212,.48); color: #67e8f9; }
+    .btn-rose { background: rgba(244,63,94,.14); border-color: rgba(244,63,94,.42); color: #fda4af; }
+    .btn-xs { font-size: 11px; padding: 4px 8px; border-radius: 6px; }
+
+    main { max-width: 1160px; margin: 0 auto; padding: 18px 18px 72px; display: flex; flex-direction: column; gap: 15px; }
     .card {
-      background: linear-gradient(180deg, rgba(16, 26, 44, 0.88), rgba(10, 16, 29, 0.97));
-      border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      background: linear-gradient(180deg, rgba(16, 26, 44, 0.9), rgba(10, 16, 29, 0.98));
+      border: 1px solid var(--border); border-radius: 14px; padding: 18px;
     }
-    .c-green { border-color: rgba(16, 185, 129, 0.44); }
-    .c-amber { border-color: rgba(245, 158, 11, 0.44); }
-    .c-cyan { border-color: rgba(6, 182, 212, 0.44); }
-    .c-rose { border-color: rgba(244, 63, 94, 0.44); }
+    .c-green { border-color: rgba(16,185,129,.42); }
+    .c-cyan { border-color: rgba(6,182,212,.42); }
+    .c-amber { border-color: rgba(245,158,11,.42); }
+    .c-rose { border-color: rgba(244,63,94,.4); }
 
-    h1 { font-size: clamp(21px, 3vw, 29px); font-weight: 900; color: #fff; line-height: 1.3; margin-bottom: 6px; }
-    h2 { font-size: 17.5px; font-weight: 900; color: #fff; margin-bottom: 10px; }
-    h3 { font-size: 14.5px; font-weight: 800; color: #fff; margin-bottom: 7px; }
-    .sub { font-size: 13.4px; color: var(--muted); }
-    .g { color: #34d399; } .a { color: #fbbf24; } .r { color: #fb7185; } .c { color: #22d3ee; } .i { color: #a5b4fc; }
+    h1 { font-size: clamp(20px, 2.8vw, 27px); font-weight: 900; color: #fff; line-height: 1.3; }
+    h2 { font-size: 16.5px; font-weight: 900; color: #fff; }
+    h3 { font-size: 14px; font-weight: 800; color: #fff; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .g { color: #34d399; } .c { color: #22d3ee; } .a { color: #fbbf24; } .r { color: #fb7185; } .p { color: #c4b5fd; }
 
-    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-    .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
-    @media (max-width: 900px) { .g4 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: 1fr; } }
-    @media (max-width: 700px) { .g2, .g4 { grid-template-columns: 1fr; } .card { padding: 15px; } }
+    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 900px) { .g4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 700px) { .g2, .g4 { grid-template-columns: 1fr; } .card { padding: 14px; } }
 
-    .box { background: var(--inset); border: 1px solid var(--border); border-radius: 11px; padding: 13px; }
-    .kpi-l { font-size: 12px; color: var(--muted); font-weight: 700; }
-    .kpi-v { font-size: 21px; font-weight: 900; margin: 2px 0; }
-    .kpi-s { font-size: 11.5px; color: var(--dim); }
+    .box { background: var(--inset); border: 1px solid var(--border); border-radius: 11px; padding: 12px 13px; }
+    .kpi-l { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .kpi-v { font-size: 20px; font-weight: 900; margin: 2px 0; }
+    .kpi-s { font-size: 11px; color: var(--dim); }
+    .prog-wrap { height: 6px; background: #0a1222; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin-top: 6px; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4); transition: width .2s ease; }
 
-    ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #d7e2f2; }
-    li { position: relative; padding-left: 14px; }
-    li::before { content: "▸"; position: absolute; left: 0; color: var(--green); font-weight: 900; }
-    ul.amber li::before { color: var(--amber); }
-    ul.cyan li::before { color: var(--cyan); }
-    ul.rose li::before { color: var(--rose); }
-
-    .tag {
-      display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 9px;
-      border-radius: 999px; margin-bottom: 7px;
-    }
-    .tg { background: rgba(16,185,129,.16); color: #6ee7b7; }
-    .tc { background: rgba(6,182,212,.16); color: #67e8f9; }
-    .ta { background: rgba(245,158,11,.16); color: #fcd34d; }
-    .tr { background: rgba(244,63,94,.16); color: #fda4af; }
-    .ti { background: rgba(129,140,248,.16); color: #c7d2fe; }
-
-    /* Todo Board Controls */
-    .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
-    .tab-btn {
-      background: var(--inset); border: 1px solid #2b3f63; color: var(--muted);
-      padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer;
-      transition: all .15s ease;
-    }
-    .tab-btn:hover { color: #fff; border-color: #4b6898; }
-    .tab-btn.active { background: rgba(16,185,129,.18); border-color: var(--green); color: #6ee7b7; }
-    .tab-btn.active-c { background: rgba(6,182,212,.18); border-color: var(--cyan); color: #67e8f9; }
-    .tab-btn.active-a { background: rgba(245,158,11,.18); border-color: var(--amber); color: #fcd34d; }
-
-    .todo-col { display: flex; flex-direction: column; gap: 10px; }
-    .todo-col.hidden { display: none; }
-    .todo-list { display: flex; flex-direction: column; gap: 9px; }
-    .todo-item {
-      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
-      background: var(--inset); border: 1px solid var(--border); border-radius: 10px;
-      cursor: pointer; transition: border-color .15s, background .15s;
-    }
-    .todo-item:hover { border-color: #36507d; }
-    .todo-item.done { border-color: rgba(16,185,129,.52); background: rgba(16,185,129,.07); }
-    .todo-item.done .todo-title { text-decoration: line-through; color: #86efac; }
-    .todo-item input[type="checkbox"] { margin-top: 3px; width: 17px; height: 17px; accent-color: #10b981; flex-shrink: 0; cursor: pointer; }
-    .todo-body { flex: 1; min-width: 0; }
-    .todo-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
-    .todo-title { font-size: 13.4px; font-weight: 800; color: #fff; }
-    .todo-desc { font-size: 12.2px; color: var(--muted); line-height: 1.5; }
-    .todo-desc code { background: #142038; color: #93c5fd; padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
-
-    .prio { font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
-    .p0 { background: rgba(244,63,94,.2); color: #fda4af; border: 1px solid rgba(244,63,94,.4); }
-    .p1 { background: rgba(245,158,11,.18); color: #fcd34d; border: 1px solid rgba(245,158,11,.38); }
-    .p2 { background: rgba(100,116,139,.25); color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); }
-    .pdone { background: rgba(16,185,129,.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,.42); }
-
-    .prog-wrap { height: 7px; background: #0a1222; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin-top: 6px; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4); width: 0%; transition: width .25s ease; }
-
-    .ai-done-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 740px) { .ai-done-grid { grid-template-columns: 1fr; } }
-    .ai-item {
-      background: rgba(16,185,129,.06); border: 1px solid rgba(16,185,129,.34);
-      border-radius: 10px; padding: 11px 12px; font-size: 12.5px;
-    }
-    .ai-item b { color: #6ee7b7; display: block; margin-bottom: 3px; font-size: 13px; }
-    .ai-item span { color: #cbd5e1; }
-
-    .twrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 11px; margin-top: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.7px; background: var(--inset); }
-    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: #0d1525; color: #cbd5e1; font-weight: 800; white-space: nowrap; }
-    tr:last-child td { border-bottom: none; }
-    tr.tot td { background: rgba(16,185,129,.08); font-weight: 900; color: #fff; }
-
-    .alert-a {
-      margin-top: 11px; padding: 10px 13px; border-radius: 10px; font-size: 12.5px;
-      background: rgba(245,158,11,.09); border: 1px solid rgba(245,158,11,.38); color: #fde68a;
-    }
-    .alert-c {
-      margin-top: 11px; padding: 10px 13px; border-radius: 10px; font-size: 12.5px;
-      background: rgba(6,182,212,.09); border: 1px solid rgba(6,182,212,.38); color: #cffafe;
-    }
-    .alert-r {
-      margin-top: 11px; padding: 10px 13px; border-radius: 10px; font-size: 12.5px;
-      background: rgba(244,63,94,.09); border: 1px solid rgba(244,63,94,.38); color: #fecdd3;
+    /* Announcement */
+    .announce {
+      margin-top: 11px; padding: 11px 13px; border-radius: 10px;
+      background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.35);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      font-size: 13px; color: #d1fae5;
     }
 
-    /* Script Copy Cards */
-    .tpl-box {
+    /* Admin Banner */
+    .admin-bar {
+      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 11px 14px; border-radius: 11px;
+      background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.48); color: #fde68a; font-size: 12.6px;
+    }
+    body.admin-mode .admin-bar { display: flex; }
+    .admin-only { display: none !important; }
+    body.admin-mode .admin-only { display: inline-flex !important; }
+    body.admin-mode .admin-block { display: block !important; }
+
+    /* P0 Focus Strip */
+    .p0-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
+    @media (max-width: 780px) { .p0-grid { grid-template-columns: 1fr; } }
+    .p0-chip {
+      background: var(--inset); border: 1px solid rgba(244,63,94,.34); border-radius: 10px; padding: 10px 12px;
+      display: flex; align-items: flex-start; gap: 9px; cursor: pointer; transition: border-color .15s;
+    }
+    .p0-chip:hover { border-color: rgba(244,63,94,.72); }
+    .p0-chip b { display: block; font-size: 13px; color: #fff; margin-bottom: 2px; }
+    .p0-chip small { font-size: 11.5px; color: var(--muted); }
+
+    /* Category Tabs & Filter Bar */
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .cat-tab {
+      background: var(--inset); border: 1px solid #283c5e; color: var(--muted);
+      padding: 8px 12px; border-radius: 10px; font-size: 12.8px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all .15s;
+    }
+    .cat-tab:hover { color: #fff; border-color: #466699; }
+    .cat-tab.active { background: rgba(16,185,129,.18); border-color: var(--green); color: #fff; }
+    .cat-cnt {
+      font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 999px;
+      background: rgba(148,163,184,.16); color: #cbd5e1;
+    }
+    .cat-tab.active .cat-cnt { background: rgba(16,185,129,.3); color: #6ee7b7; }
+
+    .filters {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--border);
+    }
+    .f-pill {
+      background: var(--inset); border: 1px solid var(--border); color: var(--muted);
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .f-pill.active { background: rgba(6,182,212,.18); border-color: var(--cyan); color: #67e8f9; }
+    .search-input {
+      margin-left: auto; min-width: 190px; background: var(--inset); border: 1px solid var(--border);
+      color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 12.5px; outline: none;
+    }
+    .search-input:focus { border-color: var(--cyan); }
+
+    /* Category Section & Task Cards */
+    .cat-group { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .cat-head {
+      background: rgba(11, 19, 34, 0.92); border: 1px solid var(--border); border-left: 4px solid var(--green);
+      border-radius: 11px; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .cat-head-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .cat-goal { font-size: 12.6px; font-weight: 800; color: #e2e8f0; }
+    .cat-strat { font-size: 12.2px; color: var(--muted); }
+
+    .task-list { display: flex; flex-direction: column; gap: 8px; }
+    .task-card {
       background: var(--inset); border: 1px solid var(--border); border-radius: 11px;
-      padding: 13px; display: flex; flex-direction: column; gap: 8px;
+      padding: 12px 13px; display: flex; align-items: flex-start; gap: 11px;
+      transition: border-color .15s, background .15s;
     }
+    .task-card:hover { border-color: #344d77; }
+    .task-card.is-done { border-color: rgba(16,185,129,.42); background: rgba(16,185,129,.05); opacity: 0.86; }
+    .task-card.is-done .t-title { text-decoration: line-through; color: #86efac; }
+    .task-cb { margin-top: 3px; width: 18px; height: 18px; accent-color: #10b981; cursor: pointer; flex-shrink: 0; }
+    .task-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .task-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .t-title { font-size: 13.8px; font-weight: 800; color: #fff; }
+    .t-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.55; white-space: pre-wrap; }
+    .t-note {
+      font-size: 12px; color: #fde68a; background: rgba(245,158,11,.08);
+      border: 1px solid rgba(245,158,11,.25); border-radius: 7px; padding: 5px 9px;
+    }
+    .t-link { font-size: 11.8px; color: #38bdf8; text-decoration: none; word-break: break-all; }
+    .t-link:hover { text-decoration: underline; }
+
+    .badge { font-size: 10.8px; font-weight: 900; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+    .b-p0 { background: rgba(244,63,94,.2); color: #fda4af; border: 1px solid rgba(244,63,94,.42); }
+    .b-p1 { background: rgba(245,158,11,.18); color: #fcd34d; border: 1px solid rgba(245,158,11,.4); }
+    .b-p2 { background: rgba(100,116,139,.25); color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); }
+    .b-me { background: rgba(16,185,129,.16); color: #6ee7b7; }
+    .b-partner { background: rgba(6,182,212,.16); color: #67e8f9; }
+    .b-both { background: rgba(167,139,250,.18); color: #ddd6fe; }
+    .b-due { background: #131f36; color: #94a3b8; }
+
+    .task-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; shrink: 0; }
+    .status-sel {
+      background: #0d1629; border: 1px solid #2b3f63; color: #e2e8f0;
+      font-size: 11.5px; font-weight: 700; padding: 4px 7px; border-radius: 7px; cursor: pointer;
+    }
+    .status-sel.s-doing { border-color: #06b6d4; color: #67e8f9; }
+    .status-sel.s-done { border-color: #10b981; color: #6ee7b7; }
+    .status-sel.s-paused { border-color: #64748b; color: #94a3b8; }
+    .task-tools { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+
+    /* Templates & Redlines */
+    .tpl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-top: 10px; }
+    @media (max-width: 760px) { .tpl-grid { grid-template-columns: 1fr; } }
+    .tpl-card { background: var(--inset); border: 1px solid var(--border); border-radius: 11px; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
     .tpl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .tpl-pre {
-      background: #050811; border: 1px solid #1b2840; border-radius: 8px; padding: 10px 11px;
-      font-size: 12.2px; color: #dbe7f7; white-space: pre-wrap; line-height: 1.55;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: #050811; border: 1px solid #1b2840; border-radius: 8px; padding: 9px 10px;
+      font-size: 12px; color: #dbe7f7; white-space: pre-wrap; line-height: 1.5;
+      font-family: inherit;
     }
-    .btn-cp {
-      background: rgba(6,182,212,.16); border: 1px solid rgba(6,182,212,.45); color: #67e8f9;
-      font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+    .red-list { display: flex; flex-direction: column; gap: 7px; margin-top: 9px; }
+    .red-item {
+      background: rgba(244,63,94,.07); border: 1px solid rgba(244,63,94,.3); border-radius: 9px;
+      padding: 9px 12px; font-size: 12.6px; color: #fecdd3; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
     }
-    .btn-cp:hover { background: rgba(6,182,212,.28); color: #fff; }
 
-    .vgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-top: 11px; }
-    @media (max-width: 720px) { .vgrid { grid-template-columns: 1fr; } }
-    .vcard { background: var(--inset); border: 1px solid var(--border); border-radius: 11px; padding: 13px; }
-    .vcard.span2 { grid-column: span 2; }
-    @media (max-width: 720px) { .vcard.span2 { grid-column: span 1; } }
-    .vtop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
-    .badge { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: rgba(245,158,11,.16); color: #fcd34d; }
-    .badge.bg { background: rgba(16,185,129,.16); color: #6ee7b7; }
-    .badge.bc { background: rgba(6,182,212,.16); color: #67e8f9; }
-    .vcard p { font-size: 12.6px; color: #cbd5e1; margin-top: 4px; }
+    /* Modals */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 90; background: rgba(2, 6, 14, 0.78); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
+      background: #0e1626; border: 1px solid #304973; border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; gap: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.6);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 800; color: #cbd5e1; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: #070c17; border: 1px solid #2b3f63; color: #fff;
+      border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 13px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #06b6d4; }
+    .field textarea { min-height: 82px; resize: vertical; line-height: 1.5; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border); }
 
-    /* Calculator */
-    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 100;
+      background: #0d2a20; border: 1px solid #10b981; color: #d1fae5;
+      padding: 10px 15px; border-radius: 10px; font-size: 12.8px; font-weight: 800;
+      box-shadow: 0 10px 30px rgba(0,0,0,.45); opacity: 0; transform: translateY(10px);
+      pointer-events: none; transition: all .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Calc compact */
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 11px; }
     .pbtn {
       background: var(--inset); border: 1px solid #2d4266; color: var(--text);
-      padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+      padding: 5px 10px; border-radius: 8px; font-size: 11.8px; font-weight: 800; cursor: pointer;
     }
     .pbtn.active, .pbtn:hover { background: rgba(16,185,129,.16); border-color: var(--green); color: #6ee7b7; }
-    .srow { background: var(--inset); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
-    .shead { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .srow { background: var(--inset); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+    .shead { display: flex; justify-content: space-between; font-size: 11.8px; font-weight: 700; margin-bottom: 4px; }
     input[type="range"] { width: 100%; accent-color: #10b981; cursor: pointer; }
 
-    .bar {
-      margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 13px; border-radius: 10px; background: rgba(6,182,212,.09); border: 1px solid rgba(6,182,212,.35); font-size: 12.8px;
-    }
-    .btn-go {
-      background: linear-gradient(135deg, #10b981, #059669); color: #03150e;
-      font-weight: 900; font-size: 13px; padding: 9px 15px; border: none; border-radius: 9px; cursor: pointer;
-    }
-    .tbar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: 10px 0; background: var(--inset); }
-    .tb1 { width: 45%; background: #10b981; }
-    .tb2 { width: 25%; background: #06b6d4; }
-    .tb3 { width: 15%; background: #f59e0b; }
-    .tb4 { width: 15%; background: #64748b; }
-    .motto {
-      margin-top: 12px; padding: 13px 15px; border-radius: 11px; font-size: 14.5px; font-weight: 900; color: #fff;
-      background: linear-gradient(90deg, rgba(16,185,129,.16), rgba(6,182,212,.14));
-      border: 1px solid rgba(16,185,129,.52); text-align: center;
-    }
     @media print {
-      header, .no-print { display: none !important; }
+      header, .admin-bar, .filters, .task-tools, .modal-bg, .no-print { display: none !important; }
       body { background: #fff; color: #111; }
-      .card, .box, .srow, .todo-item, .vcard, .tpl-box, .ai-item { background: #fff !important; border-color: #cbd5e1 !important; color: #111 !important; }
-      h1, h2, h3, .todo-title, .ai-item b { color: #0f172a !important; }
-      li, td, p, .sub, .kpi-l, .todo-desc, .tpl-pre { color: #334155 !important; }
+      .card, .box, .task-card, .cat-head, .tpl-card { background: #fff !important; border-color: #cbd5e1 !important; color: #111 !important; }
+      h1, h2, h3, .t-title { color: #0f172a !important; }
+      .t-desc, .muted, .cat-strat { color: #334155 !important; }
     }
   </style>
 </head>
@@ -221,678 +263,1101 @@
 
 <header class="no-print">
   <div class="nav">
-    <div class="brand"><span class="logo">PNL</span> 夥伴作戰看板（2027-01-03 定案版）</div>
-    <div class="links">
-      <a href="#todos">✅ 我 vs 夥伴代辦</a>
-      <a href="#routes">🎯 四大路線＆實盤</a>
-      <a href="#scripts">💬 私訊模板</a>
-      <a href="#revenue">💰 收入結構</a>
-      <a href="#kol">🤝 KOL 策略</a>
-      <a href="#videos">🎬 影片賽道</a>
-      <a href="#calc">🧮 試算機</a>
-      <button class="btn-sm" onclick="window.print()">列印 PDF</button>
+    <div class="brand">
+      <span class="logo">PNL OPS</span>
+      <span>雙人作戰後台</span>
+      <span class="sync-pill" id="sync-pill">載入中...</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-amber" id="btn-admin-toggle" onclick="toggleAdminMode()">⚙️ 開啟編輯後台</button>
+      <button class="btn btn-green" onclick="openTaskModal(null)">➕ 新增任務</button>
+      <button class="btn btn-cyan" onclick="openSyncModal()">☁️ 同步／發布給夥伴</button>
+      <button class="btn" onclick="copyReport()">📋 複製進度回報</button>
     </div>
   </div>
 </header>
 
 <main>
 
-  <!-- HERO + LIVE PROGRESS SUMMARY -->
+  <!-- ADMIN MODE ACTIVE BAR -->
+  <div class="admin-bar no-print">
+    <div><strong>🛠️ 編輯後台模式已開啟：</strong>你可以自由修改公告、五大分類策略、每張任務卡片、排序順序、私訊模板與紅線提醒。改完點右側按鈕即可同步給夥伴！</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+      <button class="btn btn-green btn-xs" id="btn-quick-save" onclick="quickSaveCloudOrLocal()">💾 立刻儲存並同步</button>
+      <button class="btn btn-xs" onclick="openTaskModal(null)">➕ 新增任務</button>
+      <button class="btn btn-xs" onclick="openTemplateModal(null)">➕ 新增私訊模板</button>
+      <button class="btn btn-xs" onclick="toggleAdminMode()">✅ 完成編輯</button>
+    </div>
+  </div>
+
+  <!-- HERO + OVERVIEW KPIs -->
   <section class="card c-green">
-    <span class="tag tg">🚀 2027-01-03 最新更新｜我 vs 夥伴代辦分類 ＋ AI 技術收尾完工</span>
-    <h1>不再空轉堆功能：把<span class="g">我的待辦</span>與<span class="c">夥伴待辦</span>切乾淨，明天照表衝業績</h1>
-    <p class="sub">本頁整合最新紅隊審核定案（<strong>四大海外主力路線、封殺台灣綠葉場、開源 Passivbot 全開 Post-Only Maker 實盤參數</strong>），並將「創辦人親辦 / 夥伴執行 / AI 已完工驗收」三軌分欄，勾選進度自動保存在本機瀏覽器。</p>
-    <div class="g3" style="margin-top:13px;">
-      <div class="box" style="border-color:rgba(16,185,129,.48);">
-        <div class="kpi-l">👑 我的待辦（創辦人：實盤＋BD＋成交）</div>
-        <div class="kpi-v g mono" id="kpi-me">0 / 6 完成</div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <h1>五大業務作戰總台：<span class="g">採集名單</span>｜<span class="c">自動跟單</span>｜<span class="a">短影音</span>｜<span class="p">SEO</span>｜<span class="r">7個軟體自動賺錢</span></h1>
+      <span class="muted mono" id="meta-updated">更新時間：—</span>
+    </div>
+
+    <div class="announce">
+      <div id="announcement-text">載入本週核心目標...</div>
+      <button class="btn btn-xs admin-only" onclick="editAnnouncement()">✏️ 改公告</button>
+    </div>
+
+    <div class="g4" style="margin-top:12px;">
+      <div class="box" style="border-color:rgba(16,185,129,.42);">
+        <div class="kpi-l">📊 五大線整體完成率</div>
+        <div class="kpi-v g mono" id="kpi-all">0 / 0</div>
+        <div class="prog-wrap"><div class="prog-fill" id="bar-all"></div></div>
+      </div>
+      <div class="box" style="border-color:rgba(244,63,94,.42);">
+        <div class="kpi-l">🔥 P0 最急待辦（優先開打）</div>
+        <div class="kpi-v r mono" id="kpi-p0">0 項未完</div>
+        <div class="kpi-s">先清完 P0 就能見現金＋啟動實盤</div>
+      </div>
+      <div class="box" style="border-color:rgba(16,185,129,.35);">
+        <div class="kpi-l">👑 我的待辦（創辦人）</div>
+        <div class="kpi-v g mono" id="kpi-me">0 / 0</div>
         <div class="prog-wrap"><div class="prog-fill" id="bar-me"></div></div>
-        <div class="kpi-s" style="margin-top:5px;">實盤開跑、Passivbot/CuanBot、BD 條款、大咖成交</div>
-      </div>
-      <div class="box" style="border-color:rgba(6,182,212,.48);">
-        <div class="kpi-l">⚡ 夥伴待辦（全職夥伴：開發＋名單＋內容）</div>
-        <div class="kpi-v c mono" id="kpi-partner">0 / 6 完成</div>
-        <div class="prog-wrap"><div class="prog-fill" id="bar-partner"></div></div>
-        <div class="kpi-s" style="margin-top:5px;">路線 3 高頻小號、路線 4 量化/EA、46 筆名單、雙語短片</div>
-      </div>
-      <div class="box" style="border-color:rgba(245,158,11,.48);">
-        <div class="kpi-l">🤖 AI 本次已完工並通過驗證</div>
-        <div class="kpi-v a mono">7 / 7 完工</div>
-        <div class="prog-wrap"><div class="prog-fill" style="width:100%;background:#f59e0b;"></div></div>
-        <div class="kpi-s" style="margin-top:5px;">5 項站內硬傷修復＋Passivbot Post-Only＋4 語小工具＋模板</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CORE 0: CATEGORIZED INTERACTIVE TO-DO BOARD -->
-  <section id="todos" class="card c-cyan">
-    <span class="tag tc">✅ 分類待辦事項總表（可勾選追蹤｜點擊下方切換只看自己負責項目）</span>
-    <h2>三人分工零重疊：創辦人抓「實盤＋大咖成交」，夥伴抓「路線 3＋4 開發＋雙語內容」，AI 已把技術債清完</h2>
-
-    <div class="tabs no-print">
-      <button class="tab-btn active" data-view="all" onclick="setView('all', this)">📋 全部顯示（我 ＋ 夥伴 ＋ AI 完工）</button>
-      <button class="tab-btn" data-view="me" onclick="setView('me', this)">👑 只看我的待辦（創辦人）</button>
-      <button class="tab-btn" data-view="partner" onclick="setView('partner', this)">⚡ 只看夥伴待辦（全職夥伴）</button>
-      <button class="tab-btn" data-view="ai" onclick="setView('ai', this)">🤖 只看 AI 本次已做完的事</button>
-    </div>
-
-    <div class="g2" id="human-grid">
-      <!-- FOUNDER COLUMN -->
-      <div class="todo-col" data-col="me">
-        <div class="box" style="border-color:rgba(16,185,129,.45);">
-          <h3 class="g" style="margin-bottom:9px;">👑 我的待辦（創辦人專屬｜帳號、實盤、BD、成交）</h3>
-          <div class="todo-list">
-
-            <label class="todo-item" data-owner="me" data-id="m1">
-              <input type="checkbox" onchange="toggleTodo(this)" />
-              <div class="todo-body">
-                <div class="todo-top"><span class="prio p0">P0 今天必做</span><span class="todo-title">開源 Passivbot v9 防禦實盤上線（全開 Post-Only Maker）</span></div>
-                <div class="todo-desc">先用賠得起的小額自有資金開跑 <strong>1 個核心防禦實盤</strong>（勿拿大資金重押 20% 進攻盤），並與代理帳號 100% 物理隔離。AI 已將 <code>track_c_passivbot_1_55x_bitget.json</code> 與 <code>1_8x.json</code> 鎖定 <code>time_in_force: "post_only"</code> ＋ <code>market_orders_allowed: false</code>（預掛限價網格等價格來撞，無漏單脫鉤；HSL 強平維持 <code>market</code> 保命）。填入真實 API Key 即可跑滿 30–90 天官方紀錄。</div>
-              </div>
-            </label>
-
-            <label class="todo-item" data-owner="me" data-id="m2">
-              <input type="checkbox" onchange="toggleTodo(this)" />
-              <div class="todo-body">
-                <div class="todo-top"><span class="prio p0">P0 今天必做</span><span class="todo-title">調整已架好的 CuanBot 跟單機器人參數（1.0x＋混合執行）</span></div>
-                <div class="todo-desc">幣安原頁實測翻案：<strong>CuanBot</strong> 597 天 365D <code>+93.68%</code>、MDD 僅 <code>8.54%</code>、零提現補倉。請將倍數由 2x 調回 <strong>1.0x</strong>（免 10% 分潤已穩達目標區間且回撤可控）；若採 API 追訊號複製，務必用<strong>混合執行</strong>（首倉 Post-Only 5–10s 漲超 +0.15% 放棄、DCA 等 10s 轉限價、止盈 2–3s 轉 IOC/Taker、止損 100% Taker）。多空組合：<code>CuanBot (1.0x 純多)</code> ＋ <code>Eenis</code>/<code>Alpha猎手2026</code> ＋ 小倉偏空 <code>星辰社区-意钦</code>（硬止損 -15%）＋ 留 40%–50% 冷倉現金。</div>
-              </div>
-            </label>
-
-            <label class="todo-item" data-owner="me" data-id="m3">
-              <input type="checkbox" onchange="toggleTodo(this)" />
-              <div class="todo-body">
-                <div class="todo-top"><span class="prio p0">P0 今天核對</span><span class="todo-title">檢查幣安 360 天+老號的歷史 365D 最大回撤（決定用老號或新號）</span></div>
-                <div class="todo-desc">若老號過去 <code>-5%</code> 背後的歷史 MDD <strong>&lt; 10%</strong> 且無爆倉黑歷史 → <strong>優先用老號</strong>，2–3 週穩打翻正後同時吃 30D 短期榜 ＋ 365D 大戶篩選紅利；若曾有大回撤黑歷史 → 直接換全新乾淨號起跑。</div>
-              </div>
-            </label>
-
-            <label class="todo-item" data-owner="me" data-id="m4">
-              <input type="checkbox" onchange="toggleTodo(this)" />
-              <div class="todo-body">
-                <div class="todo-top"><span class="prio p0">P0 本週必問</span><span class="todo-title">向 Bitget 官方 BD 書面確認 4 項關鍵條款</span></div>
-                <div class="todo-desc">① 最新開放國家白名單（核對拉美/印尼/越南/菲律賓/土耳其/印度等）；② 50% 無考核子代理繼承 ＋ 月量破 5,000 萬 U 階梯特批 55%；③ 申請 <strong>Bitget Live 網頁版直播權限</strong>，並白紙黑字確認「Live 激勵與 75% 主約交易量是否互斥」（嚴禁掛機與預錄播）；④ 確認好友自動返現已親手調成 <code>20%</code>。</div>
-              </div>
-            </label>
-
-            <label class="todo-item" data-owner="me" data-id="m5">
-              <input type="checkbox" onchange="toggleTodo(this)" />
-              <div class="todo-body">
-                <div class="todo-top"><span class="prio p1">P1 14 天衝首單</span><span class="todo-title">每週親自展示與成交 15–20 位 SSS/SS 決策者</span></div>
-                <div class="todo-desc">鎖定付費交易學院（Skool/Whop）、MCN、戰隊隊長、前 18 大帶單員。用「1 頁冠名交易成本健檢樣張」換 10 分鐘展示，<strong>先 50% 起步（絕不一開始讓 55%）</strong>，14 天內拼出首單與前 3–5 個真實出量案例。</div>
-              </div>
-            </label>
-
-            <label class="todo-item" data-owner="me" data-id="m6">
-              <input type="checkbox" onchange="toggleTodo(this)" />
-              <div class="todo-body">
-                <div class="todo-top"><span class="prio p1">P1 上線放行</span><span class="todo-title">填入 Cloudflare Secrets 上線 PnLAudit.com ＋ 正式收費前確認律師意見書</span></div>
-                <div class="todo-desc">依 <code>ENGINEER_SOP.md</code> 執行 <code>wrangler pages secret put</code> 寫入加密連結與 Discord OAuth2（站內已修完 Fail-Closed 白名單且主站自動 404 隱藏本會議頁）；正式對外收費或開帶單抽成前，完成台灣專業律師法遵定性。</div>
-              </div>
-            </label>
-
-          </div>
-        </div>
-      </div>
-
-      <!-- PARTNER COLUMN -->
-      <div class="todo-col" data-col="partner">
-        <div class="box" style="border-color:rgba(6,182,212,.45);">
-          <h3 class="c" style="margin-bottom:9px;">⚡ 夥伴待辦（全職夥伴專屬｜明天立刻開打收現金＋內容執行）</h3>
-          <div class="todo-list">
-
-            <label class="todo-item" data-owner="partner" data-id="p1">
-              <input type="checkbox" onchange="toggleTodo(this)" />
-              <div class="todo-body">
-                <div class="todo-top"><span class="prio p0">P0 明天立刻打</span><span class="todo-title">【路線 3】海外高頻合約小號精準開發（只吃 75% 代理線）</span></div>
-                <div class="todo-desc">在 <strong>X、幣安廣場</strong> 每日精篩 15–20 位「<strong>300–3,000 粉、日更合約對帳、截圖為幣安/OKX/Bybit、非台灣且非禁區</strong>」的高頻玩家。⚠️ <strong>幣安廣場嚴禁站內導流</strong>，透過簡介/同名反查其 X 帳號於站外私訊；<strong>絕口不提帶單</strong>，直接複製下方【模板 A】丟「勝率 70% 為何倒賠 / 手續費計算機」只談合規省費！</div>
-              </div>
-            </label>
-
-            <label class="todo-item" data-owner="partner" data-id="p2">
-              <input type="checkbox" onchange="toggleTodo(this)" />
-              <div class="todo-body">
-                <div class="todo-top"><span class="prio p0">P0 本週並行</span><span class="todo-title">【路線 4】跨界海外量化客 ＋ 外匯 MT4/5 EA / FTMO 交易員開發</span></div>
-                <div class="todo-desc">在海外 <strong>FMZ / Freqtrade / Python 量化社群</strong> 與 <strong>外匯 EA / FTMO 考試社群</strong>（嚴排台灣與禁區）篩選高新戶率目標。嚴禁使用「喊單老師」語氣，全部用數學語言（Maker 費率、API 延遲、夏普、MDD）切入，直接套用下方【模板 B】與【模板 C】。</div>
-              </div>
-            </label>
-
-            <label class="todo-item" data-owner="partner" data-id="p3">
-              <input type="checkbox" onchange="toggleTodo(this)" />
-              <div class="todo-body">
-                <div class="todo-top"><span class="prio p1">P1 本週必查</span><span class="todo-title">人工複核現有 46 筆海外洗淨名單 ＋ 前 18 大帶單員真人窗口</span></div>
-                <div class="todo-desc">打開本機已洗淨零台零禁區的 <code>00_B2B_TOP50_START_TODAY.csv</code>（46 筆）與 <code>00_CEX_LEAD_TRADERS_SEED_QUEUE.csv</code>（前 18 大優先）。不要只發冷 Email，改查<strong>官網 Partnerships / LinkedIn / X / Discord 商務工單 / 越南 Zalo OA</strong>，每天登記 CRM 漏斗（研究→觸達→回覆→展示→成交）。</div>
-              </div>
-            </label>
-
-            <label class="todo-item" data-owner="partner" data-id="p4">
-              <input type="checkbox" onchange="toggleTodo(this)" />
-              <div class="todo-body">
-                <div class="todo-top"><span class="prio p1">P1 週更 2–3 支</span><span class="todo-title">海外雙語「實盤實驗室」45–55 秒快剪短片（只攻 YT Shorts ＋ X）</span></div>
-                <div class="todo-desc">視覺固定用 <strong>TradingView 乾淨圖表／自家 <code>PnLAudit.com</code> 工具頁</strong>（不露臉、不滿屏馬賽克、不硬追日更）。主題只拍獨家硬核題：<strong>407 組深度查帳、100 群去識別化反指、勝率 70% 為何倒賠</strong>。務必用<strong>家用寬頻 IP</strong> 分獨立 Chrome Profile 上傳，口播與簡介 0 交易所名、0 邀請碼。</div>
-              </div>
-            </label>
-
-            <label class="todo-item" data-owner="partner" data-id="p5">
-              <input type="checkbox" onchange="toggleTodo(this)" />
-              <div class="todo-body">
-                <div class="todo-top"><span class="prio p1">P1 隨時備戰</span><span class="todo-title">【路線 5】100 群暴跌警報監控 ＋ 暴跌後 48h 扛針素材與直播看板</span></div>
-                <div class="todo-desc">以 100 個付費群為全網情緒警報器，一出現全網插針爆倉潮，48 小時內協助整理我方公開實盤「這次實際回撤多少、如何扛住」的對照圖卡（絕不保證未來回撤上限），配合創辦人開海外華語/英語 Bitget Live 並收錄成回放。</div>
-              </div>
-            </label>
-
-            <label class="todo-item" data-owner="partner" data-id="p6">
-              <input type="checkbox" onchange="toggleTodo(this)" />
-              <div class="todo-body">
-                <div class="todo-top"><span class="prio p2">P2 紅線牢記</span><span class="todo-title">永久封殺 3 顆地雷（台灣綠葉場、台灣 100U 短片號、禁區返傭）</span></div>
-                <div class="todo-desc">❌ <strong>絕不碰 PTT 與台灣 Threads 綠葉放貸圈</strong>（80/20 衛星配置改打海外英文/華語 DeFi Aave/美債收息圈）；❌ 不另開台灣 100 U 個人號、不發即時開單限動、不點名任何 VIP 群主；❌ 禁區（<code>TW/CN/RU/BY/KZ/BR/KR/US/GB/SG/HK/MY/JP/TH/AE/EU</code>）與國別不明帳號禁發返傭邀約。</div>
-              </div>
-            </label>
-
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- AI COMPLETED PANEL -->
-    <div class="todo-col" data-col="ai" style="margin-top:13px;">
-      <div class="box" style="border-color:rgba(245,158,11,.42);">
-        <h3 class="a" style="margin-bottom:9px;">🤖 AI 本次已幫你「做完並實測通過」的 7 項硬核工程收尾</h3>
-        <div class="ai-done-grid">
-          <div class="ai-item">
-            <b>✅ 1. 開源 Passivbot v9 全開 Post-Only Maker（已通過單元測試）</b>
-            <span>已將 <code>track_c_passivbot_1_55x_bitget.json</code>、<code>track_c_passivbot_1_8x.json</code> 與產生腳本全面改為 <code>time_in_force: "post_only"</code> ＋ <code>market_orders_allowed: false</code>（HSL 緊急強平保留 <code>market</code>），並於 <code>test_lead_engine_safety.py</code> 加入回歸斷言保護。</span>
-          </div>
-          <div class="ai-item">
-            <b>✅ 2. 修復 <code>ai_pk_daily_runner.py</code> 3 項精算失真硬傷</b>
-            <span>① 修正勝率在扣出場摩擦前就誤判獲勝的 Bug；② 改接 Binance USDT-M 永續合約 K 線＋真實 8 小時資金費率；③ 移除守關池獨享 20% 費率特權改全場公平同基準，並新增 <code>--append-ledger</code> 追加帳本模式與模擬標籤透明化。</span>
-          </div>
-          <div class="ai-item">
-            <b>✅ 3. 修復首頁同屏數字打架與手續費 <code>-$0.0</code> 顯示 Bug</b>
-            <span>移除 <code>index.html</code> 與 <code>funnel-config.js</code> 寫死的 <code>&lt; 6.0%</code> 矛盾標語，改由 <code>pk_scoreboard.json</code> 即時同源驅動 Hero 卡片，並修妥排行榜漏讀 <code>fees_paid_usd</code>、<code>equity_usd</code>、<code>day_number</code> 的欄位錯誤。</span>
-          </div>
-          <div class="ai-item">
-            <b>✅ 4. 升級 <code>_middleware.js</code> 嚴格 Fail-Closed 白名單 ＋ CSP ＋ 404 防洩漏</b>
-            <span>未列入開放白名單之國碼（含 <code>MY/TH/AE/KR/BR/EU</code>）一律預設降級 <code>NO_CEX</code>，補齊 <code>Content-Security-Policy</code>，且在公開主站 <code>PnLAudit.com</code> 自動把 <code>/meeting.html</code> 等內部頁回傳 HTTP 404 徹底防外洩。</span>
-          </div>
-          <div class="ai-item">
-            <b>✅ 5. 替換 <code>whale-radar.html</code> 全部 11 個 <code>$0.00</code> 死地址</b>
-            <span>實連 Hyperliquid API 逐一驗收，將全部 11 個無效佔位地址換為真實活躍高資金地址（含 <code>+convexity</code>、<code>HyperGrowth</code> 等），全榜 14/14 皆為真實鏈上非零數據。</span>
-          </div>
-          <div class="ai-item">
-            <b>✅ 6. 上線第 10 款免費四語引流小工具 <code>winrate-trap.html</code></b>
-            <span>已將「勝率 70%，為什麼還倒賠？」（繁中／英文／印尼文／西語）接入 <code>PnLAudit.com</code> 首頁與全站鏡像，免上傳、無外洩網址，可直接當路線 3 開發敲門磚。</span>
-          </div>
-          <div class="ai-item" style="grid-column: 1 / -1;">
-            <b>✅ 7. 補齊路線 3＋4 海外精準篩人規則 ＋ 中／英零廣告感私訊模板 ＋ 全專案自動化驗收</b>
-            <span>已內嵌於下方【私訊軍火庫】供夥伴一鍵複製直接開打；同步完成 <code>sync_web_mirrors.py</code> 鏡像同步、<code>verify_all.py</code> 全檢、<code>test_lead_engine_safety.py</code> 安全測試與本線上作戰頁更新。</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="bar no-print">
-      <span>每次開完早會或收工前勾選完成項目，點右側按鈕即可一鍵複製「我與夥伴的最新執行回報」貼給對方或 AI。</span>
-      <button class="btn-go" id="cp-todo" onclick="copyTodoStatus()">📋 複製我與夥伴的代辦進度</button>
-    </div>
-  </section>
-
-  <!-- SECTION: 4 GREENLIT EXECUTION ROUTES + PASSIVBOT LIVE SPEC -->
-  <section id="routes" class="card c-green">
-    <span class="tag tg">🎯 最新拍板｜四大主力執行路線（已拆雷定案）＋ 實盤執行引擎規範</span>
-    <h2>保留高轉換 4 條主力路線，正式封殺台灣綠葉場；實盤與跟單執行規則一次寫清楚</h2>
-
-    <div class="twrap">
-      <table>
-        <thead>
-          <tr>
-            <th>主力路線</th>
-            <th>評級與負責人</th>
-            <th>執行核心與必守拆雷細節</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>路線 3：海外高頻合約小號精準開發</strong><br /><span class="g">最快見現金｜只吃 75% 代理線</span></td>
-            <td><span class="prio p0">98 分 SSS</span><br /><strong>夥伴明天立刻打</strong></td>
-            <td>X、幣安廣場精篩 300–3,000 粉、日更合約對帳且截圖為幣安/OKX/Bybit 之海外玩家。<strong>幣安廣場絕不站內導流</strong>（反查 X 站外聯繫）；<strong>絕口不提帶單</strong>，丟「手續費失血 / 勝率 70% 小工具」談合規降費；嚴排台灣與所有禁區。</td>
-          </tr>
-          <tr>
-            <td><strong>路線 4：跨界高風險意識客群</strong><br /><span class="c">高新戶率藍海</span></td>
-            <td><span class="prio p0">92 分 S 級</span><br /><strong>夥伴本週並行</strong></td>
-            <td>① 海外程式量化客（FMZ、Freqtrade、Python 社群）；② 海外外匯 MT4/5 EA 與 Prop Firm（FTMO 考試）玩家。全程純數學指標（MDD、夏普、Maker 費率、API 延遲），零喊單感。</td>
-          </tr>
-          <tr>
-            <td><strong>路線 5：暴跌後 48h 事件收割 ＋ 30 天試跑轉介紹</strong><br /><span class="a">高轉換核彈</span></td>
-            <td><span class="prio p1">90 分 A+</span><br /><strong>創辦人＋夥伴聯動</strong></td>
-            <td>以 100 群作暴跌警報器，全網爆倉後 48 小時內公開實盤扛針完整紀錄（只陳述本次實測回撤，絕不承諾未來上限）；透過小額試跑 30 天建信任，自然引爆同量級朋友轉介紹。</td>
-          </tr>
-          <tr>
-            <td><strong>路線 1：Bitget 站內自然流量 ＋ Bitget Live</strong><br /><span class="c">站內現成帶資流量</span></td>
-            <td><span class="prio p1">88 分 拆雷後上</span><br /><strong>創辦人主導 BD</strong></td>
-            <td>先開 <strong>1 個小額自有防禦實盤</strong>起跑計時；開播前先向 BD 書面確認 <strong>Live 激勵不與 75% 主約衝突</strong>，嚴禁掛機／預錄播，採海外華語／英語純語音＋螢幕實盤復盤，徹底切斷台灣私訊導流。</td>
-          </tr>
-          <tr>
-            <td><strong class="r">❌ 路線 2（已修正）：封殺台灣 PTT／Threads 綠葉場</strong></td>
-            <td><span class="prio p2">台灣場 30 分封殺</span><br /><strong>全面轉海外</strong></td>
-            <td>台灣放貸老錢觸台灣法規紅線且極端風險厭惡最易報案。<strong>保留「80% 穩健保底＋20% 低回撤衛星配置」好話術</strong>，戰場全面改打海外英文／海外華語 DeFi 穩定幣理財圈（Aave／美債收息圈），<strong>永久不碰 PTT 與台灣 Threads</strong>。</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="g2" style="margin-top:12px;">
-      <div class="box" style="border-color:rgba(16,185,129,.42);">
-        <h3 class="g">⚙️ 情境 A｜直接自己跑開源 Passivbot v9（Bitget / Bybit）</h3>
-        <ul>
-          <li><strong>✅ 放心全開 Post-Only Maker：</strong>Passivbot 是預先把一整排限價網格掛在盤口等價格自己來撞，<strong>沒有追訊號漏單與脫鉤問題</strong>，能完整吃滿 Maker 低費率與零滑點。</li>
-          <li><strong>AI 已鎖死參數：</strong><code>live.execution.time_in_force = "post_only"</code>、<code>market_orders_allowed = false</code>、<code>hedge_mode = true</code>、<code>portfolio HSL</code>（緊急強平維持 <code>market</code> 保命）。</li>
-        </ul>
-      </div>
-      <div class="box" style="border-color:rgba(245,158,11,.42);">
-        <h3 class="a">⚖️ 情境 B｜API 跟單機器人追蹤外部訊號（如 CuanBot）</h3>
-        <ul class="amber">
-          <li><strong>⚠️ 不可全開 Post-Only：</strong>追外部訊號全掛 Post-Only 會觸發「好單踏空、套牢爛單全接」逆向選擇與止盈脫鉤。</li>
-          <li><strong>標準混合執行引擎：</strong>首倉 Post-Only 等 5–10s（漲超 +0.15% 放棄）｜DCA 補倉 Post-Only 等 10s 超時轉限價｜止盈 Post-Only 等 2–3s 轉 IOC/Taker｜<strong>強制止損 100% Taker 市價</strong>。</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION: READY-TO-COPY OUTREACH SCRIPTS FOR PARTNER -->
-  <section id="scripts" class="card c-amber">
-    <span class="tag ta">💬 夥伴明天直接開打軍火庫｜路線 3 ＋ 路線 4 篩人規則與一鍵複製私訊模板</span>
-    <h2>零廣告感、零喊單味、只講數學與省手續費（附繁中／海外簡中／英文三組直接複製）</h2>
-
-    <div class="alert-c" style="margin-top:0;margin-bottom:12px;">
-      🔍 <strong>篩人 4 條硬標準（缺一不私訊）：</strong>① 地區確認非台灣、非禁區（看貼文語系/時區/簡介，不明地區先跳過）；② 路線 3 挑 300–3,000 粉且每週曬 3 次以上合約對帳單的真實玩家（非純轉發新聞號）；③ <strong>幣安廣場絕對不在站內留任何連結或聯絡方式</strong>，只用同名／頭像反查 X 帳號後於 X 私訊；④ 每個 X 號每日私訊控制在 10–15 則真人客製句，絕不群發完全一模一樣的罐頭文。
-    </div>
-
-    <div class="g2">
-      <div class="tpl-box">
-        <div class="tpl-head">
-          <h3 class="g" style="margin:0;">模板 A1｜路線 3 高頻合約小號（海外華語）</h3>
-          <button class="btn-cp no-print" onclick="copyTpl('tpl-a1', this)">📋 一鍵複製</button>
-        </div>
-        <pre class="tpl-pre" id="tpl-a1">哥，最近常刷到你的合約實盤復盤，執行節奏蠻穩的。
-順手問一句（不推帶單、不賣課）：我看你這頻率月成交量應該不小，目前主帳有掛高比例的手續費自動退還嗎？
-我自己最近做了一個免費本地算帳小工具（不用連帳戶也不上傳資料），很多人一拉才發現光雙邊手續費一年就白繳掉 20%～40% 本金。
-如果你之後有打算開備用倉做高頻單，我們這邊有合規的 20% 系統自動退費通道（沒交易量考核），工具連結放這有空自己玩玩看，完全不推銷，純交流：PnLAudit.com/winrate-trap.html</pre>
-      </div>
-
-      <div class="tpl-box">
-        <div class="tpl-head">
-          <h3 class="c" style="margin:0;">模板 A2｜Route 3 High-Freq Trader (English)</h3>
-          <button class="btn-cp no-print" onclick="copyTpl('tpl-a2', this)">📋 一鍵複製</button>
-        </div>
-        <pre class="tpl-pre" id="tpl-a2">Hey [Name], been following your daily perp recaps — clean execution discipline.
-Quick question (no signals, no paid group): at your turnover rate, are you already getting an automated fee rebate on your alt/backup exchange?
-We built a zero-login local calculator showing how round-trip fees quietly turn a 70% win-rate system negative over 10+ trades: PnLAudit.com/winrate-trap.html?lang=en
-If you ever run a secondary high-turnover account outside restricted regions, we have a direct 20% auto-rebate desk with zero volume quota. No pitch—happy to share the math if useful.</pre>
-      </div>
-
-      <div class="tpl-box">
-        <div class="tpl-head">
-          <h3 class="a" style="margin:0;">模板 B｜路線 4 程式量化客（FMZ / Freqtrade / Python）</h3>
-          <button class="btn-cp no-print" onclick="copyTpl('tpl-b', this)">📋 一鍵複製</button>
-        </div>
-        <pre class="tpl-pre" id="tpl-b">Hi [Name], saw your post on [Freqtrade / Passivbot / Python perp grid].
-One thing most backtests underestimate is live taker + funding drag once turnover scales up. We open-sourced a local browser fee &amp; funding bleed benchmark (zero upload, no API key needed): PnLAudit.com/copy.html?lang=en
-For quant devs running live bots in eligible regions, we also set up direct 20% automated fee rebates (plus higher partner tiers for quant communities) so the strategy edge doesn't go to exchange fees. Let me know if you want to compare effective maker/taker numbers.</pre>
-      </div>
-
-      <div class="tpl-box">
-        <div class="tpl-head">
-          <h3 class="i" style="margin:0;">模板 C｜路線 4 外匯 EA / FTMO 交易員（English）</h3>
-          <button class="btn-cp no-print" onclick="copyTpl('tpl-c', this)">📋 一鍵複製</button>
-        </div>
-        <pre class="tpl-pre" id="tpl-c">Hey [Name], respected your breakdown on keeping max drawdown under prop-firm limits — most crypto traders completely ignore DD math.
-We run an independent crypto quantitative audit terminal (PnLAudit.com) focused strictly on drawdown control, fee friction, and exposing hidden martingale/bag-holding traps.
-Since you already think in Sharpe &amp; MDD rather than 100x hype, thought you might enjoy our 10-trade cost simulator (PnLAudit.com/winrate-trap.html?lang=en). If you ever diversify part of your systematic trading into 24/7 crypto perps (non-restricted regions), happy to compare execution &amp; fee structures.</pre>
-      </div>
-    </div>
-  </section>
-
-  <!-- 1. REVENUE: WHERE THE MONEY COMES FROM -->
-  <section id="revenue" class="card c-green">
-    <span class="tag tg">💰 核心一｜收入與現金流怎麼來？（四大變現支柱）</span>
-    <h2>不靠畫餅廣告與重度軟體，靠「交易所頂級返傭差價 ＋ 實盤帶單分潤」賺大錢</h2>
-    <div class="g2" style="margin-bottom:11px;">
-      <div class="box">
-        <h3 class="g">1. 主所 75% 頂級合約：兩層批發＋直客（佔總營收 70%+）</h3>
-        <ul>
-          <li><strong>官網自然直客＋路線 3 高頻小號：</strong>用戶拿 20% 自動退傭，我方實拿 <strong>55%</strong>（每百萬交易量賺 <strong>220 U</strong>）。</li>
-          <li><strong>中小 KOL 批發（前期破蛋主力）：</strong>後台直開 <strong>50%</strong>（免考核、絕不手動補差），我方淨賺 <strong>25%</strong> 差價（每百萬量 <strong>100 U</strong>）。</li>
-          <li><strong>大頭目／MCN／區域團長（衝百萬 U 核彈）：</strong>一律先 50% 起步，實測月量破 5,000 萬 U 才申請後台階梯特批 <strong>55%</strong>（淨留 <strong>20%</strong>＝每百萬量 80 U，1 位抵 17 位小博主）。</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3 class="c">2. 跨所實盤分潤 ＋ 受限區不漏單變現</h3>
-        <ul class="cyan">
-          <li><strong>多所公開實盤帶單（10% 績效分潤）：</strong>在主流大所公開低回撤實盤曲線，讓其他交易所的大 KOL 用<strong>他自己的碼</strong>推我方實盤 → 他吃返傭、我收 <strong>10% 分潤</strong>並把總跟單規模滾大。</li>
-          <li><strong>受限區流量變現（美/英/星/港/馬/歐盟）：</strong>依法規不推交易所返傭的地區，改導<strong>合法工具聯盟（VPS / TradingView / 硬體冷錢包）</strong>＋ 100% 本地免費 CSV 與四語摩擦工具。</li>
-          <li><strong>AI 節目與實盤徹底分家：</strong>三大 AI 基準 PK 專抓流量；實盤量化專做成績單，絕不混貼標籤。</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="twrap">
-      <table>
-        <thead>
-          <tr>
-            <th>四大收入支柱</th>
-            <th>衝刺年化百萬 U 必須達到的規模</th>
-            <th>我方淨抽公式（0.04% 均費）</th>
-            <th>月收入</th>
-            <th>穩態年化</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1. 大頭目／團隊二級代理</strong></td>
-            <td><strong>10 位</strong> × 每人月帶量 5,000 萬 U</td>
-            <td>淨留 20%（每百萬 80 U）</td>
-            <td class="mono g"><strong>40,000 U</strong></td>
-            <td class="mono">48.0 萬 U</td>
-          </tr>
-          <tr>
-            <td><strong>2. 中小型 KOL 子代理</strong></td>
-            <td><strong>25 位</strong> × 每人月帶量 800 萬 U</td>
-            <td>淨留 25%（每百萬 100 U）</td>
-            <td class="mono g"><strong>20,000 U</strong></td>
-            <td class="mono">24.0 萬 U</td>
-          </tr>
-          <tr>
-            <td><strong>3. 網站／路線 3 活躍直客</strong></td>
-            <td><strong>200 戶</strong> × 每戶月量 30 萬 U</td>
-            <td>淨留 55%（每百萬 220 U）</td>
-            <td class="mono c"><strong>13,200 U</strong></td>
-            <td class="mono">15.8 萬 U</td>
-          </tr>
-          <tr>
-            <td><strong>4. 跨所實盤帶單分潤</strong></td>
-            <td>總跟單資金 <strong>500 萬 U</strong>（年化 30%）</td>
-            <td>抽獲利 10%</td>
-            <td class="mono c"><strong>12,500 U</strong></td>
-            <td class="mono">15.0 萬 U</td>
-          </tr>
-          <tr class="tot">
-            <td>合計（未計 YT 廣告與工具分潤）</td>
-            <td>全網月總交易量 7.6 億 U ＋ 500 萬 U 跟單規模</td>
-            <td>—</td>
-            <td class="mono g">85,700 U / 月</td>
-            <td class="mono g">102.8 萬 U / 年</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 2. KOL ACQUISITION PLAYBOOK -->
-  <section id="kol" class="card c-cyan">
-    <span class="tag tc">🤝 核心二｜大戶與 KOL 怎麼拉攏？（SSS 決策者分層 × 樣張敲門 × 合規國家）</span>
-    <h2>鎖定「掌握會員權與多 KOL 的商業決策者」：付費交易學院、MCN、大帶單員，用樣張敲門不白嫖</h2>
-
-    <div class="twrap">
-      <table>
-        <thead>
-          <tr>
-            <th>合作對象與優先度</th>
-            <th>什麼時候打？</th>
-            <th>對方真實痛點</th>
-            <th>敲門磚與成交籌碼（先給價值、出量再給重交付）</th>
-            <th>我們賺什麼？</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>SSS 級｜MCN／經紀公司／付費交易學院</strong><br /><span class="g">Skool / Whop / 千人付費社群</span></td>
-            <td><strong>立刻開打</strong><br />（M1 起主力）</td>
-            <td>怕會員虧錢退訂、每週備課太累</td>
-            <td>① <strong>0 權限 1 頁冠名樣張敲門</strong>（簽約出量後才解鎖每週客製腳本防白嫖）；<br />② 導入後台 <strong>50% 批發返傭</strong>（月量破 5,000 萬 U 階梯解鎖 55%）</td>
-            <td>批發淨抽 <strong>20%～25%</strong>（1 家學院抵 10 位散戶博主）</td>
-          </tr>
-          <tr>
-            <td><strong>SS 級｜大賽戰隊隊長 ＋ 前 18 大帶單員</strong><br /><span class="c">WSOT 隊長 / 已有百人以上跟單戶</span></td>
-            <td><strong>M1 查窗口，實盤滿 90 天強攻</strong></td>
-            <td>怕粉絲跟爆倉策略 2 週陣亡斷返傭</td>
-            <td>① <strong>不搶他原所代理！</strong>用他自己的碼導流來跟我們跨所實盤；<br />② 非主所戰隊隊長配 50% 起步 → 破量階梯 55%</td>
-            <td>他吃原所返傭，我吃 <strong>10% 績效分潤</strong>或批發差價</td>
-          </tr>
-          <tr>
-            <td><strong>S / A 級｜海外中小創作者 ＋ 路線 3 高頻小號</strong><br /><span class="a">300–50K 粉｜冷啟動現金流主力</span></td>
-            <td><strong>明天立刻開打</strong><br />（M1～M3）</td>
-            <td>燒手續費兇、拿不到官方高返傭、沒 BD 理他</td>
-            <td>① 路線 3 直客給 <strong>20% 自動退費</strong>（淨留 55%）；<br />② 中小 KOL 給免費冠名工具＋後台直開 <strong>50% 無考核子代理</strong></td>
-            <td>直客淨抽 <strong>55%</strong>；子代理淨抽 <strong>25%</strong></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 3. VIDEO TOPICS & CONTENT ENGINE -->
-  <section id="videos" class="card c-amber">
-    <span class="tag ta">🎬 核心三｜海外雙語影片賽道（週更 2–3 支不硬追日更 × 1of10 實測爆款）</span>
-    <h2>只攻海外 YT Shorts ＋ X：用「實盤實驗室＋客觀查帳」抓破圈流量，導進工具與返傭</h2>
-
-    <div class="vgrid">
-      <div class="vcard" style="border-color:rgba(16,185,129,.42);">
-        <div class="vtop">
-          <h3>1. 《三大 AI 對決 vs 低頻守關》連續劇（30%）</h3>
-          <span class="badge bg">實測最高 365x～632x</span>
-        </div>
-        <p>永續合約含真實 8h 資金費率公平同基準結算（與公開實盤切開），每週更新戰況，片尾直導 <code>PnLAudit.com</code> 追即時榜。</p>
-      </div>
-
-      <div class="vcard" style="border-color:rgba(6,182,212,.42);">
-        <div class="vtop">
-          <h3>2. 《372 萬榜單池 → 407 組深度查帳》（25%）</h3>
-          <span class="badge bc">全網獨家權威王牌</span>
-        </div>
-        <p>拆解高勝率為何倒賠、同錢包兄弟金庫爆倉溯源、定額 vs 比例跟單真相；不罵人、不貼交易所 Logo 當反面教材。</p>
-      </div>
-
-      <div class="vcard" style="border-color:rgba(245,158,11,.42);">
-        <div class="vtop">
-          <h3>3. 《勝率 70% 為何倒賠 ＋ 100 群去識別化反指》（25%）</h3>
-          <span class="badge">獨家護城河｜直導工具</span>
-        </div>
-        <p>用自家 <code>winrate-trap.html</code> 四語工具與 100 群匿名擁擠度統計，取代爛大街的 100 U 測 MACD，直接引導高頻交易者算手續費失血。</p>
-      </div>
-
-      <div class="vcard">
-        <div class="vtop">
-          <h3>4. 《暴跌後 48h 實盤回撤復盤 ＋ 鏈上巨鯨解剖》（20%）</h3>
-          <span class="badge bg">最高轉換｜專吸大資金</span>
-        </div>
-        <p>大暴跌後 48 小時曬實盤風控怎麼保本爬回（不保證未來上限），搭配 <code>whale-radar.html</code> 14 組真實鏈上活躍地址解剖，零客訴吸大戶。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. REVENUE CALCULATOR -->
-  <section id="calc" class="card c-green">
-    <span class="tag tg">🧮 互動「收入怎麼來」試算機（0.04% 均費實算｜拖動直接看營收結構）</span>
-    <div class="presets no-print">
-      <button class="pbtn active" onclick="go('m3',this)">🌱 初期站穩（5 小 KOL＋35 直客｜80% 壓力）</button>
-      <button class="pbtn" onclick="go('m12',this)">💰 成長期（2 大頭目＋15 小 KOL＋100 直客）</button>
-      <button class="pbtn" onclick="go('y2',this)">🚀 衝刺年化百萬 U（10 大頭目＋25 小 KOL＋500 萬 AUM）</button>
-    </div>
-    <div class="g2">
-      <div class="srow"><div class="shead"><span>大頭目／團隊代理（月量 5,000 萬 U｜淨留 20%＝80 U/M）</span><span class="g mono" id="vb">0 位</span></div><input type="range" id="sb" min="0" max="20" value="0" oninput="run()" /></div>
-      <div class="srow"><div class="shead"><span>中小 KOL 子代理（給 50%｜淨留 25%＝100 U/M）</span><span class="g mono" id="vk">5 位</span></div><input type="range" id="sk" min="0" max="50" value="5" oninput="run()" /></div>
-      <div class="srow"><div class="shead"><span>每位中小 KOL 月帶量（百萬 U）</span><span class="g mono" id="vv">3 M U</span></div><input type="range" id="sv" min="1" max="20" value="3" oninput="run()" /></div>
-      <div class="srow"><div class="shead"><span>官網／路線 3 活躍直客（淨留 55%｜均 30 萬 U/月）</span><span class="c mono" id="vd">35 戶</span></div><input type="range" id="sd" min="0" max="300" step="5" value="35" oninput="run()" /></div>
-      <div class="srow"><div class="shead"><span>實盤總跟單 AUM（年化 30% × 10% 分潤）</span><span class="c mono" id="va">0 萬 U</span></div><input type="range" id="sa" min="0" max="1000" step="25" value="0" oninput="run()" /></div>
-      <div class="srow"><div class="shead"><span>返傭實際達成率（含折扣／不合格交易扣減）</span><span class="a mono" id="vr">80%（壓力）</span></div><input type="range" id="sr" min="50" max="100" step="5" value="80" oninput="run()" /></div>
-      <div class="srow" style="grid-column: span 2;"><div class="shead"><span>雙語 YT 廣告＋受限區合法工具分潤（選配加分項，預設為 0）</span><span class="a mono" id="vy">0 U / 月</span></div><input type="range" id="sy" min="0" max="12000" step="500" value="0" oninput="run()" /></div>
-    </div>
-    <div class="g4" style="margin-top:11px;">
-      <div class="box"><div class="kpi-l">實收返傭 / 月</div><div class="kpi-v g mono" id="or">3,048 U</div><div class="kpi-s" id="ors">大頭目 0＋KOL 1,200＋直客 1,848</div></div>
-      <div class="box"><div class="kpi-l">實盤分潤 / 月</div><div class="kpi-v c mono" id="oc">0 U</div><div class="kpi-s">AUM × 30% × 10% ÷ 12</div></div>
-      <div class="box"><div class="kpi-l">工具＋頻道 / 月</div><div class="kpi-v a mono" id="om">0 U</div><div class="kpi-s">額外加分項（預設不計）</div></div>
-      <div class="box" style="border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.08);"><div class="kpi-l">合計月總收入</div><div class="kpi-v g mono" id="on">3,048 U</div><div class="kpi-s mono" id="oa">穩態年化：36,576 U</div></div>
-    </div>
-  </section>
-
-  <!-- 5. TIME ALLOCATION + 90-DAY BOTTOM LINE -->
-  <section id="conclusion" class="card c-amber">
-    <span class="tag ta">📌 紀律鎖死｜70 / 15 / 15 時間分配 ＋ 14 / 90 / 180 天底線</span>
-    <div class="g2">
-      <div class="box" style="border-color:rgba(16,185,129,.42);">
-        <h3 class="g">⏱️ 時間強制重分配（別再花時間堆新點子）</h3>
-        <div class="tbar">
-          <div class="tb1" title="BD 談大客戶／路線 3+4 45%"></div>
-          <div class="tb2" title="跑實盤驗證 25%"></div>
-          <div class="tb3" title="名單複核與樣張 15%"></div>
-          <div class="tb4" title="海外短片與工具維護 15%"></div>
-        </div>
-        <ul>
-          <li><strong class="g">70% 抓在生錢的事：</strong>BD 談大客戶＋路線 3/4 開發 <strong>45%</strong> ＋ 公開低回撤實盤驗證 <strong>25%</strong>。</li>
-          <li><strong class="a">15% 做名單複核與客製樣張：</strong>合規國家複核、多管道真人窗口與 CRM 追蹤。</li>
-          <li><strong class="c">15% 做海外流量門面：</strong>週更 2–3 支海外短片 <strong>10%</strong> ＋ 現有工具維護 <strong>5%</strong>。</li>
-        </ul>
       </div>
       <div class="box" style="border-color:rgba(6,182,212,.42);">
-        <h3 class="c">🚨 14 天破冰 → 90 天／180 天底線</h3>
-        <ul class="cyan">
-          <li><strong>前 14 天：</strong>路線 3 高頻小號率先出單 ＋ 深度研究 20 家大咖 → 觸達 10 家 → 3 回覆 → 2 展示 → <strong>1 家首單試跑</strong>。</li>
-          <li><strong>前 90 天：</strong><strong>≥ 5 個連兩月實量夥伴</strong> ＋ 35+ 活躍直客 ＋ 跑滿 90 天公開可查實盤成績單。</li>
-          <li><strong>前 180 天：</strong>放大大頭目／學院／MCN 網，若量未達預期果斷校準節奏，絕不盲燒。</li>
-        </ul>
+        <div class="kpi-l">⚡ 夥伴待辦（全職夥伴）</div>
+        <div class="kpi-v c mono" id="kpi-partner">0 / 0</div>
+        <div class="prog-wrap"><div class="prog-fill" id="bar-partner"></div></div>
       </div>
     </div>
-    <div class="motto">
-      💡 唯一核心句：工具與程式碼 AI 已經全部清乾淨了，現在唯一拉開差距的動作叫「實盤開跑 ＋ 每天發 15 則海外精準私訊拿到第 1 單」。
+  </section>
+
+  <!-- TOP P0 FOCUS SECTION -->
+  <section class="card c-rose" id="p0-section">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <div>
+        <h2>🔥 目前最該立刻做的事（未完成 P0 急件自動彙整）</h2>
+        <div class="muted">打開網頁先看這塊：按這個順序打，不會把時間浪費在枝微末節。點卡片可直接跳轉或編輯。</div>
+      </div>
+      <button class="btn btn-xs" onclick="setOnlyP0()">🎯 下方只看 P0</button>
+    </div>
+    <div class="p0-grid" id="p0-list"></div>
+  </section>
+
+  <!-- MAIN 5-PILLAR BOARD -->
+  <section class="card c-cyan" id="board-section">
+    <div class="cat-tabs no-print" id="cat-tabs"></div>
+
+    <div class="filters no-print">
+      <button class="f-pill active" data-owner="all" onclick="setOwnerFilter('all', this)">👥 全部負責人</button>
+      <button class="f-pill" data-owner="me" onclick="setOwnerFilter('me', this)">👑 只看我（創辦人）</button>
+      <button class="f-pill" data-owner="partner" onclick="setOwnerFilter('partner', this)">⚡ 只看夥伴</button>
+      <button class="f-pill" data-owner="both" onclick="setOwnerFilter('both', this)">🤝 雙方協作</button>
+      <button class="f-pill" id="pill-hide-done" onclick="toggleHideDone(this)">👀 隱藏已完成</button>
+      <button class="f-pill" id="pill-only-p0" onclick="toggleOnlyP0(this)">🔥 只看 P0</button>
+      <input class="search-input" id="search-box" type="search" placeholder="🔎 搜尋任務關鍵字..." oninput="renderBoard()" />
+    </div>
+
+    <div id="board-container"></div>
+  </section>
+
+  <!-- EDITABLE DM / OUTREACH TEMPLATES -->
+  <section class="card c-amber" id="scripts-section">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <div>
+        <h2>💬 破冰私訊與開發模板庫（可自由編輯／新增）</h2>
+        <div class="muted">路線 3（高頻合約小號）與路線 4（量化／外匯 EA）直接一鍵複製發送，零廣告感、只講數學與省費。</div>
+      </div>
+      <button class="btn btn-amber btn-xs admin-only" onclick="openTemplateModal(null)">➕ 新增模板</button>
+    </div>
+    <div class="tpl-grid" id="tpl-grid"></div>
+  </section>
+
+  <!-- EDITABLE REDLINES -->
+  <section class="card c-rose" id="redlines-section">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <div>
+        <h2>🛡️ 團隊永久紅線清單（封殺地雷，絕不踩線）</h2>
+        <div class="muted">所有開打動作必須先過這幾條底線，需要增刪可直接點右側編輯。</div>
+      </div>
+      <button class="btn btn-rose btn-xs admin-only" onclick="addRedline()">➕ 新增紅線</button>
+    </div>
+    <div class="red-list" id="red-list"></div>
+  </section>
+
+  <!-- COMPACT REVENUE CALCULATOR -->
+  <section class="card c-green">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <h2>🧮 快速收入試算機（0.04% 均費實算｜開會隨時拉動看百萬 U 路徑）</h2>
+      <div class="presets no-print" style="margin:0;">
+        <button class="pbtn active" onclick="goCalc('m3',this)">🌱 初期站穩</button>
+        <button class="pbtn" onclick="goCalc('m12',this)">💰 成長期</button>
+        <button class="pbtn" onclick="goCalc('y2',this)">🚀 衝刺年化百萬 U</button>
+      </div>
+    </div>
+    <div class="g2" style="margin-top:10px;">
+      <div class="srow"><div class="shead"><span>大頭目代理（月量 5,000 萬 U｜淨留 20%）</span><span class="g mono" id="vb">0 位</span></div><input type="range" id="sb" min="0" max="20" value="0" oninput="runCalc()" /></div>
+      <div class="srow"><div class="shead"><span>中小 KOL 子代理（給 50%｜淨留 25%）</span><span class="g mono" id="vk">5 位</span></div><input type="range" id="sk" min="0" max="50" value="5" oninput="runCalc()" /></div>
+      <div class="srow"><div class="shead"><span>每位中小 KOL 月帶量（百萬 U）</span><span class="g mono" id="vv">3 M U</span></div><input type="range" id="sv" min="1" max="20" value="3" oninput="runCalc()" /></div>
+      <div class="srow"><div class="shead"><span>網站／路線 3 活躍直客（淨留 55%｜均 30 萬 U/月）</span><span class="c mono" id="vd">35 戶</span></div><input type="range" id="sd" min="0" max="300" step="5" value="35" oninput="runCalc()" /></div>
+      <div class="srow"><div class="shead"><span>實盤跟單總 AUM（年化 30% × 10% 分潤）</span><span class="c mono" id="va">0 萬 U</span></div><input type="range" id="sa" min="0" max="1000" step="25" value="0" oninput="runCalc()" /></div>
+      <div class="srow"><div class="shead"><span>返傭實際達成率（壓力測試）</span><span class="a mono" id="vr">80%</span></div><input type="range" id="sr" min="50" max="100" step="5" value="80" oninput="runCalc()" /></div>
+    </div>
+    <div class="g4" style="margin-top:10px;">
+      <div class="box"><div class="kpi-l">實收返傭 / 月</div><div class="kpi-v g mono" id="or">3,048 U</div><div class="kpi-s" id="ors">—</div></div>
+      <div class="box"><div class="kpi-l">實盤分潤 / 月</div><div class="kpi-v c mono" id="oc">0 U</div><div class="kpi-s">AUM × 30% × 10% ÷ 12</div></div>
+      <div class="box"><div class="kpi-l">合計月總收入</div><div class="kpi-v g mono" id="on">3,048 U</div><div class="kpi-s">未計 YT 廣告與工具聯盟</div></div>
+      <div class="box" style="border-color:rgba(16,185,129,.52);background:rgba(16,185,129,.08);"><div class="kpi-l">穩態年化規模</div><div class="kpi-v g mono" id="oa">36,576 U</div><div class="kpi-s">達標單月 × 12</div></div>
     </div>
   </section>
 
 </main>
 
+<!-- TASK CREATE / EDIT MODAL -->
+<div class="modal-bg" id="task-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="task-modal-title">新增任務</h2>
+      <button class="btn btn-xs" onclick="closeModal('task-modal')">✕</button>
+    </div>
+    <input type="hidden" id="f-id" />
+    <div class="g2">
+      <div class="field">
+        <label>所屬分類（五大核心）</label>
+        <select id="f-cat"></select>
+      </div>
+      <div class="field">
+        <label>負責人</label>
+        <select id="f-owner">
+          <option value="me">👑 我（創辦人）</option>
+          <option value="partner">⚡ 夥伴（全職夥伴）</option>
+          <option value="both">🤝 雙方協作</option>
+        </select>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="field">
+        <label>優先級</label>
+        <select id="f-prio">
+          <option value="P0">🔥 P0 最急（今天／本週先做）</option>
+          <option value="P1">📌 P1 本週推進</option>
+          <option value="P2">🗂️ P2 本月放大</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>狀態</label>
+        <select id="f-status">
+          <option value="todo">⬜ 待開始</option>
+          <option value="doing">🔵 進行中</option>
+          <option value="done">✅ 已完成</option>
+          <option value="paused">⏸️ 暫緩</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>任務標題</label>
+      <input type="text" id="f-title" placeholder="例如：每日在 X 開發 15 位海外高頻合約小號" />
+    </div>
+    <div class="field">
+      <label>執行細節／SOP 步驟</label>
+      <textarea id="f-desc" placeholder="寫清楚怎麼做、過濾條件或驗收標準..."></textarea>
+    </div>
+    <div class="g2">
+      <div class="field">
+        <label>預計時限（自由填寫）</label>
+        <input type="text" id="f-due" placeholder="例如：今天必做 / 本週內 / 14 天內" />
+      </div>
+      <div class="field">
+        <label>相關連結（選填）</label>
+        <input type="text" id="f-link" placeholder="https://..." />
+      </div>
+    </div>
+    <div class="field">
+      <label>進度備註／交接留言（我跟夥伴隨時補充）</label>
+      <textarea id="f-note" style="min-height:60px;" placeholder="例如：今天已發出 12 則、回覆 3 位..."></textarea>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-rose" id="btn-del-task" style="margin-right:auto;" onclick="deleteEditingTask()">🗑️ 刪除任務</button>
+      <button class="btn" onclick="closeModal('task-modal')">取消</button>
+      <button class="btn btn-green" onclick="saveTaskModal()">💾 儲存任務</button>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY EDIT MODAL -->
+<div class="modal-bg" id="cat-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>✏️ 編輯分類目標與策略</h2>
+      <button class="btn btn-xs" onclick="closeModal('cat-modal')">✕</button>
+    </div>
+    <input type="hidden" id="c-id" />
+    <div class="g2">
+      <div class="field"><label>分類圖示</label><input type="text" id="c-icon" /></div>
+      <div class="field"><label>分類名稱</label><input type="text" id="c-name" /></div>
+    </div>
+    <div class="field"><label>一句話核心目標</label><input type="text" id="c-goal" /></div>
+    <div class="field"><label>詳細作戰方針與備註</label><textarea id="c-strat"></textarea></div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('cat-modal')">取消</button>
+      <button class="btn btn-green" onclick="saveCatModal()">💾 儲存分類</button>
+    </div>
+  </div>
+</div>
+
+<!-- TEMPLATE EDIT MODAL -->
+<div class="modal-bg" id="tpl-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="tpl-modal-title">編輯私訊模板</h2>
+      <button class="btn btn-xs" onclick="closeModal('tpl-modal')">✕</button>
+    </div>
+    <input type="hidden" id="t-id" />
+    <div class="field"><label>模板標題</label><input type="text" id="t-title" /></div>
+    <div class="field"><label>模板內文（一鍵複製內容）</label><textarea id="t-body" style="min-height:150px;"></textarea></div>
+    <div class="modal-foot">
+      <button class="btn btn-rose" id="btn-del-tpl" style="margin-right:auto;" onclick="deleteEditingTpl()">🗑️ 刪除模板</button>
+      <button class="btn" onclick="closeModal('tpl-modal')">取消</button>
+      <button class="btn btn-green" onclick="saveTplModal()">💾 儲存模板</button>
+    </div>
+  </div>
+</div>
+
+<!-- SYNC & BACKEND SETTINGS MODAL -->
+<div class="modal-bg" id="sync-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>☁️ 雙人即時同步與後台存檔中心</h2>
+      <button class="btn btn-xs" onclick="closeModal('sync-modal')">✕</button>
+    </div>
+
+    <div class="box" id="local-backend-box" style="display:none;border-color:rgba(16,185,129,.5);">
+      <h3 class="g">🖥️ 本機直存後台已連線（127.0.0.1:8790）</h3>
+      <p class="muted" style="margin:5px 0 9px;">你目前的每次編輯都會自動寫回本機 <code>internal/board-data.json</code>。點下方按鈕即可一鍵推送到線上網址，夥伴 30 秒內重整就看到最新版！</p>
+      <button class="btn btn-green" onclick="publishFromLocal()">🚀 一鍵發布最新內容給夥伴（GitHub Pages）</button>
+    </div>
+
+    <div class="box" style="border-color:rgba(6,182,212,.45);">
+      <h3 class="c">☁️ 方式一（推薦）：線上雙人雲端直存（GitHub 單倉 Token）</h3>
+      <p class="muted" style="margin:4px 0 9px;">你和夥伴各自在自己瀏覽器貼一次 <code>alpha-partner-blueprint</code> 單倉權杖（只存自己本機瀏覽器、絕不外洩），之後誰改完點「儲存到雲端」，另一邊開網頁就自動載入最新內容！</p>
+      <div class="g2">
+        <div class="field"><label>你的身分（留紀錄用）</label><input type="text" id="gh-who" placeholder="創辦人 / 夥伴" /></div>
+        <div class="field"><label>倉庫（預設免改）</label><input type="text" id="gh-repo" value="schmidtkaylan39-cpu/alpha-partner-blueprint" /></div>
+      </div>
+      <div class="field" style="margin-top:8px;">
+        <label>GitHub Fine-Grained Token（僅需該單倉 Contents: Read &amp; Write）</label>
+        <input type="password" id="gh-token" placeholder="github_pat_... 或 gho_..." />
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;">
+        <button class="btn btn-cyan" onclick="saveGhSettings()">🔑 記住本機設定</button>
+        <button class="btn btn-green" onclick="pushToGitHubApi()">☁️ 儲存並同步到雲端</button>
+        <button class="btn" onclick="pullLatestFromCloud(true)">🔄 從雲端拉取最新版</button>
+      </div>
+    </div>
+
+    <div class="box" style="border-color:rgba(245,158,11,.42);">
+      <h3 class="a">🔗 方式二（零設定免 Token）：一鍵複製同步碼 ／ JSON 備份還原</h3>
+      <p class="muted" style="margin:4px 0 9px;">不想設 Token 也完全沒問題！改完點「複製同步碼」貼給夥伴，夥伴貼進下方框點「套用同步碼」即可 1 秒完全同步。</p>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;">
+        <button class="btn btn-amber" onclick="copySyncCode()">📋 複製同步碼貼給夥伴</button>
+        <button class="btn" onclick="exportJsonFile()">⬇️ 下載 board-data.json</button>
+        <button class="btn" onclick="document.getElementById('json-upload').click()">⬆️ 匯入 JSON 檔</button>
+        <input type="file" id="json-upload" accept=".json" style="display:none;" onchange="importJsonFile(event)" />
+        <button class="btn btn-rose" onclick="resetToCloudDefault()">♻️ 放棄草稿重載預設</button>
+      </div>
+      <div class="field">
+        <label>貼上夥伴傳來的同步碼或 JSON 內容</label>
+        <textarea id="sync-paste-box" style="min-height:66px;" placeholder="把同步碼貼在這裡後按『套用同步碼』..."></textarea>
+      </div>
+      <div style="margin-top:7px;">
+        <button class="btn btn-green btn-xs" onclick="applySyncCode()">📥 套用同步碼並覆蓋目前畫面</button>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('sync-modal')">關閉</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-  // ---- Interactive Categorized To-Do Board ----
-  const TODO_KEY = 'pnl_todo_v2027_01_03_';
-  function updateTodoStats() {
-    ['me', 'partner'].forEach(owner => {
-      const items = Array.from(document.querySelectorAll(`.todo-item[data-owner="${owner}"]`));
-      const done = items.filter(el => el.querySelector('input').checked).length;
-      const total = items.length || 1;
-      const pct = Math.round((done / total) * 100);
-      const kpi = document.getElementById('kpi-' + owner);
-      const bar = document.getElementById('bar-' + owner);
-      if (kpi) kpi.textContent = `${done} / ${items.length} 完成`;
-      if (bar) bar.style.width = pct + '%';
-    });
+  const LOCAL_DRAFT_KEY = 'pnl_ops_board_draft_v2';
+  const GH_CFG_KEY = 'pnl_ops_gh_sync_v1';
+
+  const FALLBACK_DATA = {
+    version: "2027.01.03-v2",
+    updatedAt: "2027-01-03 00:30",
+    updatedBy: "系統預設",
+    announcement: "本週唯一核心目標：停止再蓋新工具，把火力鎖在「① 實盤防禦帳戶開跑計時（Passivbot 全開 Post-Only）＋ ② 每天發 15 則路線 3/4 海外私訊拿到第 1 單返傭 ＋ ③ PnLAudit.com 與 5 個開源 SEO 倉庫正式上線」。",
+    categories: [
+      { id: "leads", icon: "📋", name: "採集名單", color: "#10b981", goal: "最快見現金｜路線 3 高頻合約小號（淨留 55%）＋ 路線 4 量化/外匯 EA ＋ SSS 學院/MCN", strategy: "嚴排台灣與所有禁區。優先打路線 3 海外高頻小號與路線 4 量化/FTMO，並複核 46 筆洗淨名單與前 18 大帶單員真人窗口。" },
+      { id: "copy", icon: "🤖", name: "自動跟單", color: "#06b6d4", goal: "立刻啟動官方實盤計時器（30→90 天）｜Passivbot 全開 Post-Only Maker 防禦盤", strategy: "自跑開源 Passivbot v9 全開 Post-Only Maker；API 跟單 CuanBot 1.0x 採混合執行；先跑 1 個小額自有防禦盤，與代理帳號隔離。" },
+      { id: "video", icon: "🎬", name: "短影音製作", color: "#f59e0b", goal: "雙語實盤實驗室｜週更 2–3 支攻海外 YT Shorts ＋ X（不硬追日更）", strategy: "固定 TradingView 乾淨圖表／PnLAudit.com 數據頁，拍 407 組查帳、100 群反指、勝率 70% 為何倒賠；家用寬頻 IP 分 Profile 上傳。" },
+      { id: "seo", icon: "🔍", name: "SEO", color: "#a78bfa", goal: "24 小時自然搜尋＋GEO 抓全球高意圖合約老手進站", strategy: "上線 PnLAudit.com（Cloudflare Pages + sitemap.xml + llms.txt）並發布 5 個開源 GitHub CLI 倉庫灌外鏈。" },
+      { id: "tools", icon: "🧰", name: "7個軟體自動賺錢", color: "#fb7185", goal: "停止再堆新軟體！把現有 10 款零上傳工具接上開放區返傭＋受限區工具聯盟收銀台", strategy: "開放區導 20% 退佣＋Hyperliquid 4%；受限區掛 TradingView/VPS/冷錢包聯盟並輕測 19 U 單次報告。" }
+    ],
+    tasks: [],
+    templates: [],
+    redlines: []
+  };
+
+  let state = {
+    data: null,
+    activeCat: 'all',
+    ownerFilter: 'all',
+    hideDone: false,
+    onlyP0: false,
+    adminMode: false,
+    localBackend: false,
+    dirty: false
+  };
+
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+  function toast(msg, isErr) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.style.borderColor = isErr ? '#f43f5e' : '#10b981';
+    el.style.background = isErr ? '#2d0d16' : '#0d2a20';
+    el.style.color = isErr ? '#fecdd3' : '#d1fae5';
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 2800);
   }
 
-  function toggleTodo(cb) {
-    const item = cb.closest('.todo-item');
-    item.classList.toggle('done', cb.checked);
-    try { localStorage.setItem(TODO_KEY + item.dataset.id, cb.checked ? '1' : '0'); } catch (e) {}
-    updateTodoStats();
-  }
-
-  function setView(view, btn) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active', 'active-c', 'active-a'));
-    if (btn) {
-      btn.classList.add(view === 'partner' ? 'active-c' : view === 'ai' ? 'active-a' : 'active');
-    }
-    const humanGrid = document.getElementById('human-grid');
-    document.querySelectorAll('.todo-col').forEach(col => {
-      const c = col.dataset.col;
-      const show = (view === 'all') || (view === c);
-      col.classList.toggle('hidden', !show);
-    });
-    if (humanGrid) {
-      humanGrid.style.gridTemplateColumns = (view === 'me' || view === 'partner') ? '1fr' : '';
-    }
-  }
-
-  function copyTodoStatus() {
-    const lines = ['【PnL Audit 最新代辦進度回報｜2027-01-03】', '\n👑 創辦人（我）：'];
-    document.querySelectorAll('.todo-item[data-owner="me"]').forEach(el => {
-      const ok = el.querySelector('input').checked;
-      lines.push((ok ? '[已完成] ' : '[進行中] ') + el.querySelector('.todo-title').textContent);
-    });
-    lines.push('\n⚡ 全職夥伴：');
-    document.querySelectorAll('.todo-item[data-owner="partner"]').forEach(el => {
-      const ok = el.querySelector('input').checked;
-      lines.push((ok ? '[已完成] ' : '[進行中] ') + el.querySelector('.todo-title').textContent);
-    });
-    lines.push('\n🤖 AI 技術收尾：7/7 全部完成（Passivbot Post-Only、5 項站內修復、WinRate 四語工具、路線 3+4 模板）。');
-    const txt = lines.join('\n');
-    const btn = document.getElementById('cp-todo');
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(txt).then(() => {
-        btn.textContent = '✅ 已複製進度摘要！';
-        setTimeout(() => btn.textContent = '📋 複製我與夥伴的代辦進度', 2400);
-      });
+  function updateSyncBadge() {
+    const pill = document.getElementById('sync-pill');
+    const gh = getGhCfg();
+    pill.classList.remove('local', 'dirty');
+    if (state.localBackend) {
+      pill.classList.add('local');
+      pill.textContent = state.dirty ? '🖥️ 本機儲存中...' : '🖥️ 本機後台即時直存';
+    } else if (state.dirty) {
+      pill.classList.add('dirty');
+      pill.textContent = gh.token ? '🟡 有未同步修改（可點雲端儲存）' : '🟡 已存本機草稿（點同步分享給夥伴）';
+    } else if (gh.token) {
+      pill.classList.add('local');
+      pill.textContent = '☁️ 雙人雲端同步已就緒';
     } else {
-      window.prompt('複製進度：', txt);
+      pill.textContent = '🌐 線上檢視／本機可自由編輯';
+    }
+    const meta = document.getElementById('meta-updated');
+    if (meta && state.data) {
+      meta.textContent = `最後更新：${state.data.updatedAt || '—'}（${state.data.updatedBy || '團隊'}）`;
     }
   }
 
-  function copyTpl(id, btn) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const txt = el.textContent;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(txt).then(() => {
-        const prev = btn.textContent;
-        btn.textContent = '✅ 已複製';
-        setTimeout(() => btn.textContent = prev, 1800);
-      });
-    } else {
-      window.prompt('複製私訊模板：', txt);
-    }
+  function getGhCfg() {
+    try { return JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}'); } catch { return {}; }
   }
 
-  // Restore saved checkbox state
-  document.querySelectorAll('.todo-item').forEach(item => {
+  function nowStr() {
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+
+  async function persistChange(markDirty = true) {
+    const gh = getGhCfg();
+    state.data.updatedAt = nowStr();
+    state.data.updatedBy = gh.who || (state.localBackend ? '本機後台' : '團隊成員');
+    try { localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(state.data)); } catch {}
+    if (state.localBackend) {
+      try {
+        const res = await fetch('/api/board', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ data: state.data })
+        });
+        if (res.ok) {
+          state.dirty = false;
+          updateSyncBadge();
+          return;
+        }
+      } catch {}
+    }
+    if (markDirty) state.dirty = true;
+    updateSyncBadge();
+  }
+
+  async function bootData() {
+    // 1. Check local Python backend first
     try {
-      if (localStorage.getItem(TODO_KEY + item.dataset.id) === '1') {
-        const cb = item.querySelector('input');
-        cb.checked = true;
-        item.classList.add('done');
+      const r = await fetch('/api/board?t=' + Date.now());
+      if (r.ok) {
+        const j = await r.json();
+        if (j && j.localBackend && j.data) {
+          state.localBackend = true;
+          state.data = j.data;
+          document.getElementById('local-backend-box').style.display = 'block';
+          renderAll();
+          return;
+        }
       }
-    } catch (e) {}
-  });
-  updateTodoStats();
+    } catch {}
+
+    // 2. Fetch shared board-data.json from web root
+    let remoteData = null;
+    try {
+      const r = await fetch('./board-data.json?t=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) remoteData = await r.json();
+    } catch {}
+
+    // 3. Compare with local browser draft (prefer newer timestamp if user edited locally)
+    let localDraft = null;
+    try {
+      const raw = localStorage.getItem(LOCAL_DRAFT_KEY);
+      if (raw) localDraft = JSON.parse(raw);
+    } catch {}
+
+    if (localDraft && (!remoteData || String(localDraft.updatedAt || '') > String(remoteData.updatedAt || ''))) {
+      state.data = localDraft;
+      state.dirty = true;
+    } else if (remoteData) {
+      state.data = remoteData;
+      state.dirty = false;
+    } else {
+      state.data = JSON.parse(JSON.stringify(FALLBACK_DATA));
+    }
+    renderAll();
+  }
+
+  function renderAll() {
+    if (!state.data) return;
+    document.getElementById('announcement-text').textContent = state.data.announcement || '';
+    renderKpis();
+    renderP0Focus();
+    renderCatTabs();
+    renderBoard();
+    renderTemplates();
+    renderRedlines();
+    updateSyncBadge();
+  }
+
+  function renderKpis() {
+    const tasks = state.data.tasks || [];
+    const done = tasks.filter(t => t.status === 'done').length;
+    const p0Open = tasks.filter(t => t.priority === 'P0' && t.status !== 'done').length;
+    const meAll = tasks.filter(t => t.owner === 'me' || t.owner === 'both');
+    const meDone = meAll.filter(t => t.status === 'done').length;
+    const pAll = tasks.filter(t => t.owner === 'partner' || t.owner === 'both');
+    const pDone = pAll.filter(t => t.status === 'done').length;
+
+    document.getElementById('kpi-all').textContent = `${done} / ${tasks.length} 完成`;
+    document.getElementById('bar-all').style.width = (tasks.length ? Math.round(done / tasks.length * 100) : 0) + '%';
+    document.getElementById('kpi-p0').textContent = `${p0Open} 項未完`;
+    document.getElementById('kpi-me').textContent = `${meDone} / ${meAll.length} 完成`;
+    document.getElementById('bar-me').style.width = (meAll.length ? Math.round(meDone / meAll.length * 100) : 0) + '%';
+    document.getElementById('kpi-partner').textContent = `${pDone} / ${pAll.length} 完成`;
+    document.getElementById('bar-partner').style.width = (pAll.length ? Math.round(pDone / pAll.length * 100) : 0) + '%';
+  }
+
+  function renderP0Focus() {
+    const list = document.getElementById('p0-list');
+    const catsMap = Object.fromEntries((state.data.categories || []).map(c => [c.id, c]));
+    const p0s = (state.data.tasks || []).filter(t => t.priority === 'P0' && t.status !== 'done');
+    if (!p0s.length) {
+      list.innerHTML = `<div class="box" style="grid-column:1/-1;color:#6ee7b7;font-weight:800;">🎉 目前所有 P0 急件已全部清完！可以往 P1 推進或新增下一階段任務。</div>`;
+      return;
+    }
+    list.innerHTML = p0s.map((t, i) => {
+      const cat = catsMap[t.category] || { icon: '📌', name: t.category };
+      const ownerLbl = t.owner === 'me' ? '👑 我' : (t.owner === 'partner' ? '⚡ 夥伴' : '🤝 雙方');
+      return `<div class="p0-chip" onclick="openTaskModal('${esc(t.id)}')">
+        <span class="badge b-p0">#${i + 1}</span>
+        <div style="min-width:0;">
+          <b>${esc(t.title)}</b>
+          <small>${esc(cat.icon)} ${esc(cat.name)} · ${ownerLbl} · ${esc(t.due || '優先')}</small>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderCatTabs() {
+    const wrap = document.getElementById('cat-tabs');
+    const tasks = state.data.tasks || [];
+    const allOpen = tasks.filter(t => t.status !== 'done').length;
+    let html = `<button class="cat-tab ${state.activeCat === 'all' ? 'active' : ''}" onclick="setActiveCat('all')">🌐 全部五大類 <span class="cat-cnt">${allOpen}/${tasks.length}</span></button>`;
+    (state.data.categories || []).forEach(c => {
+      const cTasks = tasks.filter(t => t.category === c.id);
+      const cOpen = cTasks.filter(t => t.status !== 'done').length;
+      html += `<button class="cat-tab ${state.activeCat === c.id ? 'active' : ''}" onclick="setActiveCat('${esc(c.id)}')">${esc(c.icon)} ${esc(c.name)} <span class="cat-cnt">${cOpen}/${cTasks.length}</span></button>`;
+    });
+    wrap.innerHTML = html;
+  }
+
+  function renderBoard() {
+    const wrap = document.getElementById('board-container');
+    const q = (document.getElementById('search-box')?.value || '').trim().toLowerCase();
+    const cats = (state.data.categories || []).filter(c => state.activeCat === 'all' || c.id === state.activeCat);
+    const allTasks = state.data.tasks || [];
+
+    const htmlParts = cats.map(c => {
+      const cTasks = allTasks.filter(t => {
+        if (t.category !== c.id) return false;
+        if (state.ownerFilter !== 'all' && t.owner !== state.ownerFilter && !(t.owner === 'both' && (state.ownerFilter === 'me' || state.ownerFilter === 'partner'))) return false;
+        if (state.hideDone && t.status === 'done') return false;
+        if (state.onlyP0 && t.priority !== 'P0') return false;
+        if (q) {
+          const hay = `${t.title} ${t.desc} ${t.note} ${t.due}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const cardsHtml = cTasks.length ? cTasks.map(t => {
+        const isDone = t.status === 'done';
+        const prioCls = t.priority === 'P0' ? 'b-p0' : (t.priority === 'P1' ? 'b-p1' : 'b-p2');
+        const ownerCls = t.owner === 'me' ? 'b-me' : (t.owner === 'partner' ? 'b-partner' : 'b-both');
+        const ownerTxt = t.owner === 'me' ? '👑 我（創辦人）' : (t.owner === 'partner' ? '⚡ 夥伴' : '🤝 雙方協作');
+        const statusCls = t.status === 'doing' ? 's-doing' : (t.status === 'done' ? 's-done' : (t.status === 'paused' ? 's-paused' : ''));
+        const safeLink = (t.link && /^https?:\/\//i.test(t.link)) ? `<a class="t-link" href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(t.link)}</a>` : '';
+        return `<div class="task-card ${isDone ? 'is-done' : ''}">
+          <input class="task-cb" type="checkbox" ${isDone ? 'checked' : ''} onchange="quickToggleDone('${esc(t.id)}', this.checked)" />
+          <div class="task-main">
+            <div class="task-top">
+              <span class="badge ${prioCls}">${esc(t.priority)}</span>
+              <span class="badge ${ownerCls}">${ownerTxt}</span>
+              ${t.due ? `<span class="badge b-due">⏱ ${esc(t.due)}</span>` : ''}
+              <span class="t-title">${esc(t.title)}</span>
+            </div>
+            ${t.desc ? `<div class="t-desc">${esc(t.desc)}</div>` : ''}
+            ${safeLink}
+            ${t.note ? `<div class="t-note">📝 備註：${esc(t.note)}</div>` : ''}
+          </div>
+          <div class="task-side no-print">
+            <select class="status-sel ${statusCls}" onchange="quickStatus('${esc(t.id)}', this.value)">
+              <option value="todo" ${t.status === 'todo' ? 'selected' : ''}>⬜ 待開始</option>
+              <option value="doing" ${t.status === 'doing' ? 'selected' : ''}>🔵 進行中</option>
+              <option value="done" ${t.status === 'done' ? 'selected' : ''}>✅ 已完成</option>
+              <option value="paused" ${t.status === 'paused' ? 'selected' : ''}>⏸️ 暫緩</option>
+            </select>
+            <div class="task-tools">
+              <button class="btn btn-xs" title="編輯內容與備註" onclick="openTaskModal('${esc(t.id)}')">✏️ 編輯</button>
+              <button class="btn btn-xs admin-only" title="上移" onclick="moveTask('${esc(t.id)}', -1)">↑</button>
+              <button class="btn btn-xs admin-only" title="下移" onclick="moveTask('${esc(t.id)}', 1)">↓</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('') : `<div class="box muted">（目前篩選條件下此分類沒有待辦項目，點右上角「➕ 新增任務」即可加入）</div>`;
+
+      return `<div class="cat-group">
+        <div class="cat-head" style="border-left-color:${esc(c.color || '#10b981')};">
+          <div class="cat-head-top">
+            <h3>${esc(c.icon)} ${esc(c.name)}</h3>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
+              <button class="btn btn-xs" onclick="openTaskModal(null, '${esc(c.id)}')">➕ 在此分類新增</button>
+              <button class="btn btn-xs admin-only" onclick="openCatModal('${esc(c.id)}')">✏️ 改策略說明</button>
+            </div>
+          </div>
+          <div class="cat-goal">🎯 目標：${esc(c.goal || '')}</div>
+          <div class="cat-strat">${esc(c.strategy || '')}</div>
+        </div>
+        <div class="task-list">${cardsHtml}</div>
+      </div>`;
+    });
+
+    wrap.innerHTML = htmlParts.join('');
+  }
+
+  function renderTemplates() {
+    const grid = document.getElementById('tpl-grid');
+    const tpls = state.data.templates || [];
+    if (!tpls.length) {
+      grid.innerHTML = `<div class="box muted">尚無私訊模板，點「開啟編輯後台 → 新增模板」即可建立。</div>`;
+      return;
+    }
+    grid.innerHTML = tpls.map(t => `<div class="tpl-card">
+      <div class="tpl-head">
+        <h3>${esc(t.title)}</h3>
+        <div style="display:flex;gap:5px;" class="no-print">
+          <button class="btn btn-xs admin-only" onclick="openTemplateModal('${esc(t.id)}')">✏️ 編輯</button>
+          <button class="btn btn-cyan btn-xs" onclick="copyTplById('${esc(t.id)}', this)">📋 複製</button>
+        </div>
+      </div>
+      <pre class="tpl-pre">${esc(t.body)}</pre>
+    </div>`).join('');
+  }
+
+  function copyTplById(id, btn) {
+    const t = (state.data.templates || []).find(x => x.id === id);
+    if (t) copyText(t.body, btn);
+  }
+
+  function renderRedlines() {
+    const list = document.getElementById('red-list');
+    const arr = state.data.redlines || [];
+    list.innerHTML = arr.map((txt, idx) => `<div class="red-item">
+      <span>${esc(txt)}</span>
+      <div style="display:flex;gap:4px;shrink:0;" class="no-print">
+        <button class="btn btn-xs admin-only" onclick="editRedline(${idx})">✏️</button>
+        <button class="btn btn-rose btn-xs admin-only" onclick="delRedline(${idx})">🗑️</button>
+      </div>
+    </div>`).join('');
+  }
+
+  // ---- Interactions ----
+  function toggleAdminMode() {
+    state.adminMode = !state.adminMode;
+    document.body.classList.toggle('admin-mode', state.adminMode);
+    const btn = document.getElementById('btn-admin-toggle');
+    btn.classList.toggle('active', state.adminMode);
+    btn.textContent = state.adminMode ? '✅ 編輯後台開啟中' : '⚙️ 開啟編輯後台';
+  }
+
+  function setActiveCat(catId) {
+    state.activeCat = catId;
+    renderCatTabs();
+    renderBoard();
+  }
+
+  function setOwnerFilter(owner, btn) {
+    state.ownerFilter = owner;
+    document.querySelectorAll('.f-pill[data-owner]').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderBoard();
+  }
+
+  function toggleHideDone(btn) {
+    state.hideDone = !state.hideDone;
+    btn.classList.toggle('active', state.hideDone);
+    renderBoard();
+  }
+
+  function toggleOnlyP0(btn) {
+    state.onlyP0 = !state.onlyP0;
+    btn.classList.toggle('active', state.onlyP0);
+    renderBoard();
+  }
+
+  function setOnlyP0() {
+    state.onlyP0 = true;
+    document.getElementById('pill-only-p0').classList.add('active');
+    renderBoard();
+    document.getElementById('board-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function quickToggleDone(id, checked) {
+    const t = (state.data.tasks || []).find(x => x.id === id);
+    if (!t) return;
+    t.status = checked ? 'done' : 'todo';
+    persistChange();
+    renderAll();
+  }
+
+  function quickStatus(id, val) {
+    const t = (state.data.tasks || []).find(x => x.id === id);
+    if (!t) return;
+    t.status = val;
+    persistChange();
+    renderAll();
+  }
+
+  function moveTask(id, delta) {
+    const arr = state.data.tasks || [];
+    const idx = arr.findIndex(x => x.id === id);
+    if (idx < 0) return;
+    const cat = arr[idx].category;
+    let target = idx + delta;
+    while (target >= 0 && target < arr.length && arr[target].category !== cat) target += delta;
+    if (target < 0 || target >= arr.length) return;
+    [arr[idx], arr[target]] = [arr[target], arr[idx]];
+    persistChange();
+    renderAll();
+  }
+
+  function editAnnouncement() {
+    const next = window.prompt('修改頂部本週核心公告：', state.data.announcement || '');
+    if (next === null) return;
+    state.data.announcement = next.trim();
+    persistChange();
+    renderAll();
+    toast('已更新頂部公告');
+  }
+
+  function addRedline() {
+    const txt = window.prompt('輸入新的紅線提醒：', '❌ ');
+    if (!txt || !txt.trim()) return;
+    state.data.redlines = state.data.redlines || [];
+    state.data.redlines.push(txt.trim());
+    persistChange();
+    renderRedlines();
+    toast('已新增紅線提醒');
+  }
+
+  function editRedline(idx) {
+    const next = window.prompt('修改紅線提醒：', state.data.redlines[idx] || '');
+    if (next === null || !next.trim()) return;
+    state.data.redlines[idx] = next.trim();
+    persistChange();
+    renderRedlines();
+  }
+
+  function delRedline(idx) {
+    if (!confirm('確定要刪除這條紅線提醒嗎？')) return;
+    state.data.redlines.splice(idx, 1);
+    persistChange();
+    renderRedlines();
+  }
+
+  // ---- Modals ----
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function openTaskModal(taskId, presetCat) {
+    const sel = document.getElementById('f-cat');
+    sel.innerHTML = (state.data.categories || []).map(c => `<option value="${esc(c.id)}">${esc(c.icon)} ${esc(c.name)}</option>`).join('');
+    const t = taskId ? (state.data.tasks || []).find(x => x.id === taskId) : null;
+    document.getElementById('task-modal-title').textContent = t ? '✏️ 編輯任務內容' : '➕ 新增任務';
+    document.getElementById('f-id').value = t ? t.id : '';
+    sel.value = t ? t.category : (presetCat || (state.activeCat !== 'all' ? state.activeCat : (state.data.categories[0]?.id || 'leads')));
+    document.getElementById('f-owner').value = t ? t.owner : 'me';
+    document.getElementById('f-prio').value = t ? t.priority : 'P0';
+    document.getElementById('f-status').value = t ? t.status : 'todo';
+    document.getElementById('f-title').value = t ? t.title : '';
+    document.getElementById('f-desc').value = t ? (t.desc || '') : '';
+    document.getElementById('f-due').value = t ? (t.due || '') : '本週內';
+    document.getElementById('f-link').value = t ? (t.link || '') : '';
+    document.getElementById('f-note').value = t ? (t.note || '') : '';
+    document.getElementById('btn-del-task').style.display = t ? 'inline-flex' : 'none';
+    document.getElementById('task-modal').classList.add('open');
+  }
+
+  function saveTaskModal() {
+    const title = document.getElementById('f-title').value.trim();
+    if (!title) { toast('請填寫任務標題', true); return; }
+    const id = document.getElementById('f-id').value;
+    const obj = {
+      id: id || ('t-' + Date.now()),
+      category: document.getElementById('f-cat').value,
+      owner: document.getElementById('f-owner').value,
+      priority: document.getElementById('f-prio').value,
+      status: document.getElementById('f-status').value,
+      title,
+      desc: document.getElementById('f-desc').value.trim(),
+      due: document.getElementById('f-due').value.trim(),
+      link: document.getElementById('f-link').value.trim(),
+      note: document.getElementById('f-note').value.trim()
+    };
+    state.data.tasks = state.data.tasks || [];
+    const idx = state.data.tasks.findIndex(x => x.id === obj.id);
+    if (idx >= 0) state.data.tasks[idx] = obj;
+    else state.data.tasks.unshift(obj);
+    persistChange();
+    renderAll();
+    closeModal('task-modal');
+    toast(idx >= 0 ? '✅ 已更新任務' : '✅ 已新增任務');
+  }
+
+  function deleteEditingTask() {
+    const id = document.getElementById('f-id').value;
+    if (!id || !confirm('確定要刪除這個任務嗎？')) return;
+    state.data.tasks = (state.data.tasks || []).filter(x => x.id !== id);
+    persistChange();
+    renderAll();
+    closeModal('task-modal');
+    toast('🗑️ 已刪除任務');
+  }
+
+  function openCatModal(catId) {
+    const c = (state.data.categories || []).find(x => x.id === catId);
+    if (!c) return;
+    document.getElementById('c-id').value = c.id;
+    document.getElementById('c-icon').value = c.icon || '';
+    document.getElementById('c-name').value = c.name || '';
+    document.getElementById('c-goal').value = c.goal || '';
+    document.getElementById('c-strat').value = c.strategy || '';
+    document.getElementById('cat-modal').classList.add('open');
+  }
+
+  function saveCatModal() {
+    const id = document.getElementById('c-id').value;
+    const c = (state.data.categories || []).find(x => x.id === id);
+    if (!c) return;
+    c.icon = document.getElementById('c-icon').value.trim() || c.icon;
+    c.name = document.getElementById('c-name').value.trim() || c.name;
+    c.goal = document.getElementById('c-goal').value.trim();
+    c.strategy = document.getElementById('c-strat').value.trim();
+    persistChange();
+    renderAll();
+    closeModal('cat-modal');
+    toast('✅ 已更新分類策略');
+  }
+
+  function openTemplateModal(tplId) {
+    const t = tplId ? (state.data.templates || []).find(x => x.id === tplId) : null;
+    document.getElementById('tpl-modal-title').textContent = t ? '✏️ 編輯私訊模板' : '➕ 新增私訊模板';
+    document.getElementById('t-id').value = t ? t.id : '';
+    document.getElementById('t-title').value = t ? t.title : '';
+    document.getElementById('t-body').value = t ? t.body : '';
+    document.getElementById('btn-del-tpl').style.display = t ? 'inline-flex' : 'none';
+    document.getElementById('tpl-modal').classList.add('open');
+  }
+
+  function saveTplModal() {
+    const title = document.getElementById('t-title').value.trim();
+    const body = document.getElementById('t-body').value.trim();
+    if (!title || !body) { toast('標題與內文不可為空', true); return; }
+    const id = document.getElementById('t-id').value || ('tpl-' + Date.now());
+    state.data.templates = state.data.templates || [];
+    const idx = state.data.templates.findIndex(x => x.id === id);
+    const obj = { id, category: 'leads', title, body };
+    if (idx >= 0) state.data.templates[idx] = obj;
+    else state.data.templates.push(obj);
+    persistChange();
+    renderTemplates();
+    closeModal('tpl-modal');
+    toast('✅ 已儲存私訊模板');
+  }
+
+  function deleteEditingTpl() {
+    const id = document.getElementById('t-id').value;
+    if (!id || !confirm('確定要刪除這個模板嗎？')) return;
+    state.data.templates = (state.data.templates || []).filter(x => x.id !== id);
+    persistChange();
+    renderTemplates();
+    closeModal('tpl-modal');
+    toast('🗑️ 已刪除模板');
+  }
+
+  // ---- Sync / Backend Functions ----
+  function openSyncModal() {
+    const gh = getGhCfg();
+    document.getElementById('gh-who').value = gh.who || '創辦人';
+    document.getElementById('gh-repo').value = gh.repo || 'schmidtkaylan39-cpu/alpha-partner-blueprint';
+    document.getElementById('gh-token').value = gh.token || '';
+    document.getElementById('sync-modal').classList.add('open');
+  }
+
+  function saveGhSettings() {
+    const cfg = {
+      who: document.getElementById('gh-who').value.trim() || '團隊成員',
+      repo: document.getElementById('gh-repo').value.trim() || 'schmidtkaylan39-cpu/alpha-partner-blueprint',
+      token: document.getElementById('gh-token').value.trim()
+    };
+    localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
+    updateSyncBadge();
+    toast('🔑 已在本機瀏覽器記住雲端同步設定');
+  }
+
+  async function quickSaveCloudOrLocal() {
+    if (state.localBackend) {
+      await publishFromLocal();
+    } else if (getGhCfg().token) {
+      await pushToGitHubApi();
+    } else {
+      openSyncModal();
+    }
+  }
+
+  async function publishFromLocal() {
+    toast('🚀 正在寫回本機並發布至線上夥伴頁...');
+    try {
+      const r = await fetch('/api/publish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: state.data })
+      });
+      const j = await r.json();
+      if (j.ok) {
+        state.dirty = false;
+        updateSyncBadge();
+        toast('✅ ' + (j.message || '發布成功！'));
+      } else {
+        toast('❌ ' + (j.message || '發布失敗'), true);
+      }
+    } catch (e) {
+      toast('❌ 本機後台連線失敗：' + e.message, true);
+    }
+  }
+
+  async function pushToGitHubApi() {
+    saveGhSettings();
+    const gh = getGhCfg();
+    if (!gh.token) { toast('請先填入 GitHub Fine-Grained Token', true); return; }
+    const apiUrl = `https://api.github.com/repos/${gh.repo}/contents/board-data.json`;
+    const headers = {
+      'Authorization': `Bearer ${gh.token}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+    try {
+      toast('☁️ 正在寫入雲端 board-data.json...');
+      let sha = undefined;
+      const getRes = await fetch(apiUrl + '?ref=main&t=' + Date.now(), { headers });
+      if (getRes.ok) {
+        const meta = await getRes.json();
+        sha = meta.sha;
+      }
+      state.data.updatedAt = nowStr();
+      state.data.updatedBy = gh.who || '團隊成員';
+      const jsonText = JSON.stringify(state.data, null, 2) + '\n';
+      const b64 = btoa(unescape(encodeURIComponent(jsonText)));
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          message: `chore: update ops board (${state.data.updatedBy} @ ${state.data.updatedAt})`,
+          content: b64,
+          branch: 'main',
+          ...(sha ? { sha } : {})
+        })
+      });
+      if (!putRes.ok) {
+        const err = await putRes.text();
+        toast('❌ 雲端儲存失敗：' + putRes.status, true);
+        console.error(err);
+        return;
+      }
+      localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(state.data));
+      state.dirty = false;
+      updateSyncBadge();
+      toast('✅ 已同步到雲端！夥伴約 30–60 秒重整即看到最新版');
+    } catch (e) {
+      toast('❌ 網路錯誤：' + e.message, true);
+    }
+  }
+
+  async function pullLatestFromCloud(force) {
+    try {
+      const gh = getGhCfg();
+      let remote = null;
+      if (gh.token && gh.repo) {
+        const r = await fetch(`https://api.github.com/repos/${gh.repo}/contents/board-data.json?ref=main&t=${Date.now()}`, {
+          headers: { 'Authorization': `Bearer ${gh.token}`, 'Accept': 'application/vnd.github+json' }
+        });
+        if (r.ok) {
+          const j = await r.json();
+          const raw = decodeURIComponent(escape(atob(j.content.replace(/\n/g, ''))));
+          remote = JSON.parse(raw);
+        }
+      }
+      if (!remote) {
+        const r = await fetch('./board-data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (r.ok) remote = await r.json();
+      }
+      if (!remote) { toast('無法拉取雲端資料', true); return; }
+      if (force || confirm('將以雲端最新版覆蓋本機草稿，確定繼續？')) {
+        state.data = remote;
+        localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(remote));
+        state.dirty = false;
+        renderAll();
+        toast('🔄 已拉取雲端最新內容！');
+      }
+    } catch (e) {
+      toast('拉取失敗：' + e.message, true);
+    }
+  }
+
+  function copySyncCode() {
+    const raw = JSON.stringify(state.data);
+    const code = 'PNLBOARD:' + btoa(unescape(encodeURIComponent(raw)));
+    copyText(code, null, '✅ 已複製同步碼！貼到 LINE/TG 給夥伴貼上即可同步');
+  }
+
+  function applySyncCode() {
+    const raw = document.getElementById('sync-paste-box').value.trim();
+    if (!raw) { toast('請先貼上同步碼或 JSON', true); return; }
+    try {
+      const jsonStr = raw.startsWith('PNLBOARD:')
+        ? decodeURIComponent(escape(atob(raw.slice(9).trim())))
+        : raw;
+      const parsed = JSON.parse(jsonStr);
+      if (!parsed || !Array.isArray(parsed.tasks)) throw new Error('格式缺少 tasks');
+      state.data = parsed;
+      persistChange(true);
+      renderAll();
+      closeModal('sync-modal');
+      toast('✅ 已成功套用夥伴同步內容！');
+    } catch (e) {
+      toast('❌ 同步碼格式錯誤：' + e.message, true);
+    }
+  }
+
+  function exportJsonFile() {
+    const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'board-data.json';
+    a.click();
+    toast('⬇️ 已下載 board-data.json');
+  }
+
+  function importJsonFile(ev) {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (!Array.isArray(parsed.tasks)) throw new Error('缺少 tasks');
+        state.data = parsed;
+        persistChange(true);
+        renderAll();
+        closeModal('sync-modal');
+        toast('✅ 已匯入 JSON 資料！');
+      } catch (e) { toast('❌ 匯入失敗：' + e.message, true); }
+    };
+    reader.readAsText(file);
+  }
+
+  function resetToCloudDefault() {
+    if (!confirm('確定清除本機草稿並重新載入雲端預設資料？')) return;
+    localStorage.removeItem(LOCAL_DRAFT_KEY);
+    pullLatestFromCloud(true);
+  }
+
+  function copyText(txt, btn, customToast) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(txt).then(() => {
+        if (btn) {
+          const prev = btn.textContent;
+          btn.textContent = '✅ 已複製';
+          setTimeout(() => btn.textContent = prev, 1600);
+        }
+        toast(customToast || '✅ 已複製到剪貼簿');
+      });
+    } else {
+      window.prompt('請手動複製：', txt);
+    }
+  }
+
+  function copyReport() {
+    const catsMap = Object.fromEntries((state.data.categories || []).map(c => [c.id, c]));
+    const lines = [`【PnL Audit 五大線最新進度回報｜${state.data.updatedAt || nowStr()}】`];
+    (state.data.categories || []).forEach(c => {
+      const ts = (state.data.tasks || []).filter(t => t.category === c.id);
+      const done = ts.filter(t => t.status === 'done').length;
+      lines.push(`\n${c.icon} ${c.name}（${done}/${ts.length} 完成）`);
+      ts.forEach(t => {
+        const st = t.status === 'done' ? '[已完成]' : (t.status === 'doing' ? '[進行中]' : '[待開始]');
+        const ow = t.owner === 'me' ? '我' : (t.owner === 'partner' ? '夥伴' : '雙方');
+        lines.push(`  - ${st} [${t.priority}|${ow}] ${t.title}${t.note ? '（備註：' + t.note + '）' : ''}`);
+      });
+    });
+    copyText(lines.join('\n'), null, '✅ 已複製五大線進度回報！');
+  }
 
   // ---- Revenue Calculator ----
-  const P = {
-    m3: { b: 0, k: 5, v: 3, d: 35, a: 0, r: 80, y: 0 },
-    m12: { b: 2, k: 15, v: 8, d: 100, a: 150, r: 100, y: 0 },
-    y2: { b: 10, k: 25, v: 8, d: 200, a: 500, r: 100, y: 0 }
-  };
+  const P = { m3:{b:0,k:5,v:3,d:35,a:0,r:80}, m12:{b:2,k:15,v:8,d:100,a:150,r:100}, y2:{b:10,k:25,v:8,d:200,a:500,r:100} };
   const f = n => Math.round(n).toLocaleString('en-US');
-  function go(id, btn) {
+  function goCalc(id, btn) {
     const x = P[id];
-    sb.value = x.b; sk.value = x.k; sv.value = x.v; sd.value = x.d;
-    sa.value = x.a; sr.value = x.r; sy.value = x.y;
-    document.querySelectorAll('.pbtn').forEach(e => e.classList.remove('active'));
+    sb.value=x.b; sk.value=x.k; sv.value=x.v; sd.value=x.d; sa.value=x.a; sr.value=x.r;
+    document.querySelectorAll('.pbtn').forEach(e=>e.classList.remove('active'));
     if (btn) btn.classList.add('active');
-    run();
+    runCalc();
   }
-  function run() {
-    const b = +sb.value, k = +sk.value, v = +sv.value, d = +sd.value, a = +sa.value, r = +sr.value, y = +sy.value;
-    vb.textContent = b + ' 位'; vk.textContent = k + ' 位'; vv.textContent = v + ' M U';
-    vd.textContent = d + ' 戶'; va.textContent = f(a) + ' 萬 U';
-    vr.textContent = r + '%' + (r <= 80 ? '（壓力）' : '');
-    vy.textContent = f(y) + ' U / 月';
-    const mult = r / 100;
-    const br = b * 50 * 80 * mult, kr = k * v * 100 * mult, dr = d * 0.3 * 220 * mult;
-    const tr = br + kr + dr, cr = (a * 10000 * 0.30 * 0.10) / 12;
-    const g = tr + cr + y;
-    or.textContent = f(tr) + ' U';
-    ors.textContent = '大頭目 ' + f(br) + '＋KOL ' + f(kr) + '＋直客 ' + f(dr);
-    oc.textContent = f(cr) + ' U';
-    om.textContent = f(y) + ' U';
-    on.textContent = f(g) + ' U';
-    oa.textContent = '穩態年化：' + f(g * 12) + ' U';
+  function runCalc() {
+    const b=+sb.value,k=+sk.value,v=+sv.value,d=+sd.value,a=+sa.value,r=+sr.value;
+    vb.textContent=b+' 位'; vk.textContent=k+' 位'; vv.textContent=v+' M U';
+    vd.textContent=d+' 戶'; va.textContent=f(a)+' 萬 U'; vr.textContent=r+'%';
+    const mult=r/100, br=b*50*80*mult, kr=k*v*100*mult, dr=d*0.3*220*mult;
+    const tr=br+kr+dr, cr=(a*10000*0.30*0.10)/12, g=tr+cr;
+    or.textContent=f(tr)+' U';
+    ors.textContent='大頭目 '+f(br)+'＋KOL '+f(kr)+'＋直客 '+f(dr);
+    oc.textContent=f(cr)+' U';
+    on.textContent=f(g)+' U';
+    oa.textContent=f(g*12)+' U / 年';
   }
-  run();
+
+  runCalc();
+  bootData();
 </script>
 </body>
 </html>

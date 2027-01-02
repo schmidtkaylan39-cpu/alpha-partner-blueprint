@@ -1,0 +1,322 @@
+{
+  "version": "2027.01.03-v2",
+  "updatedAt": "2027-01-03 00:30",
+  "updatedBy": "創辦人",
+  "announcement": "本週唯一核心目標：停止再蓋新工具，把火力鎖在「① 實盤防禦帳戶開跑計時（Passivbot 全開 Post-Only）＋ ② 每天發 15 則路線 3/4 海外私訊拿到第 1 單返傭 ＋ ③ PnLAudit.com 與 5 個開源 SEO 倉庫正式上線」。",
+  "categories": [
+    {
+      "id": "leads",
+      "icon": "📋",
+      "name": "採集名單",
+      "color": "#10b981",
+      "goal": "最快見現金｜路線 3 高頻合約小號（淨留 55%）＋ 路線 4 量化/外匯 EA ＋ SSS 付費學院/MCN 批發",
+      "strategy": "嚴排台灣與所有禁區（TW/CN/RU/BY/KZ/BR/KR/US/GB/SG/HK/MY/JP/TH/AE/EU）。優先打最快出單的「路線 3 海外高頻合約小號（300–3,000 粉，只談 20% 合規省費、絕口不提帶單）」與「路線 4 量化/FTMO 客」，並同步人工複核本機已洗淨的 46 筆海外名單與前 18 大帶單員真人窗口（官網/LinkedIn/X/Discord/Zalo，不靠冷 Email）。"
+    },
+    {
+      "id": "copy",
+      "icon": "🤖",
+      "name": "自動跟單",
+      "color": "#06b6d4",
+      "goal": "立刻啟動官方實盤計時器（30→90 天）｜低回撤防禦盤當成交王牌＋大暴跌 48h 扛針收割",
+      "strategy": "直接自己跑開源 Passivbot v9（Bitget 1.55x / Bybit 1.80x）已鎖死全開 Post-Only Maker（預掛限價網格等價格來撞，無漏單脫鉤；緊急 HSL 維持 market 保命）。若另跑 API 跟單追蹤外部訊號（如 CuanBot 1.0x），改採混合執行引擎（首倉 5–10s、DCA 10s、止盈 2–3s 轉 IOC、止損 100% Taker）。先跑 1 個小額自有防禦盤，與代理帳號 100% 物理隔離。"
+    },
+    {
+      "id": "video",
+      "icon": "🎬",
+      "name": "短影音製作",
+      "color": "#f59e0b",
+      "goal": "雙語「實盤實驗室」引流｜不硬追日更，只拍獨家硬核題（週更 2–3 支攻海外 YT Shorts ＋ X）",
+      "strategy": "固定不露臉高質感視覺（TradingView 乾淨圖表／自家 PnLAudit.com 數據頁）、45–55 秒快剪。只拍獨家王牌：407 組深度查帳、100 群去識別化反指、勝率 70% 為何倒賠、暴跌 48h 實盤扛針復盤。家用寬頻 IP 分獨立 Chrome Profile 上傳，口播與簡介 0 交易所名、0 邀請碼、0 點名群主，片尾統一導 PnLAudit.com。"
+    },
+    {
+      "id": "seo",
+      "icon": "🔍",
+      "name": "SEO",
+      "color": "#a78bfa",
+      "goal": "24 小時免費自然搜尋＋AI 搜尋（GEO）抓全球高意圖合約老手進站",
+      "strategy": "靠「主站 PnLAudit.com（三語 hreflang ＋ JSON-LD ＋ sitemap.xml ＋ llms.txt）」搭配「5 個已寫好的開源 GitHub CLI 倉庫（高權重外鏈＋長尾關鍵字）」，長期佔領手續費計算、Hyperliquid 錢包查帳、資金費率套利、FIFO 報稅等全球自然搜尋流量，由 Cloudflare 邊緣白名單自動分流變現。"
+    },
+    {
+      "id": "tools",
+      "icon": "🧰",
+      "name": "7個軟體自動賺錢",
+      "color": "#fb7185",
+      "goal": "停止再堆新軟體！把現有 10 款零上傳免費精算工具接上「開放區返傭＋受限區工具聯盟＋19 U 報告」自動收銀台",
+      "strategy": "站內已完工 10 款免登入本地運算工具（手續費精算、0x 錢包紅綠燈、回測實驗室、費率套利雷達、14 組真地址巨鯨雷達、解鎖軋空雷達、對帳單心魔驗屍、名師測謊學堂、FIFO 報稅、4 語勝率 70% 試算器）。開放區導 20% 退佣（我方淨留 55%）＋ Hyperliquid 4% 折扣；受限區（美/英/星/港/馬/歐盟）自動切工具聯盟（VPS/TradingView/冷錢包）並輕測 19 U 單次健檢報告。"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t-leads-1",
+      "category": "leads",
+      "title": "【路線 3】每日在 X / 幣安廣場精篩 15–20 位海外高頻合約小號並站外私訊",
+      "desc": "鎖定 300–3,000 粉、每週曬 3 次以上幣安/OKX/Bybit 合約對帳單之海外玩家（嚴排台灣與禁區）。幣安廣場嚴禁站內留連結，反查其 X 帳號於站外私訊；絕口不提帶單，只丟 PnLAudit.com/winrate-trap.html 談 20% 合規自動退費（我方淨留 55%）。",
+      "owner": "partner",
+      "priority": "P0",
+      "status": "todo",
+      "due": "明天立刻開打",
+      "link": "https://pnlaudit.com/winrate-trap.html",
+      "note": "直接複製下方私訊模板 A1 / A2，每號每日上限 10–15 則真人客製句。"
+    },
+    {
+      "id": "t-leads-2",
+      "category": "leads",
+      "title": "【路線 4】掃描海外量化（FMZ / Freqtrade / Python）與外匯 EA / FTMO 社群",
+      "desc": "鎖定懂回撤、重視手續費與 API 穩定度的高新戶率跨界交易員（嚴排台灣與禁區）。全程用數學指標（Maker/Taker 費率、夏普、MDD）切入，零喊單語氣。",
+      "owner": "partner",
+      "priority": "P0",
+      "status": "todo",
+      "due": "本週並行",
+      "link": "",
+      "note": "使用下方模板 B（量化客）與模板 C（外匯 EA / FTMO）。"
+    },
+    {
+      "id": "t-leads-3",
+      "category": "leads",
+      "title": "人工複核本機 46 筆海外洗淨名單 ＋ 前 18 大帶單員真人商務窗口",
+      "desc": "打開 creator-outreach-finder/outreach_exports/00_B2B_TOP50_START_TODAY.csv（已洗淨 46 筆零台零禁區）與 00_CEX_LEAD_TRADERS_SEED_QUEUE.csv（前 18 大優先）。改走官網 Partnerships / LinkedIn / X / Discord 工單 / Zalo OA 找真人窗口並登記 CRM 漏斗。",
+      "owner": "partner",
+      "priority": "P1",
+      "status": "todo",
+      "due": "本週內",
+      "link": "",
+      "note": "追蹤漏斗：研究 → 觸達 → 回覆 → 展示 → 成交。"
+    },
+    {
+      "id": "t-leads-4",
+      "category": "leads",
+      "title": "每週親自展示與成交 15–20 位 SSS/SS 決策者（付費學院 Skool/Whop、MCN、大團長）",
+      "desc": "用「0 權限 1 頁冠名交易成本健檢樣張」換 10 分鐘展示。一律先開 50% 無考核起步（絕不一開始讓 55%），實測月量破 5,000 萬 U 才階梯特批 55%，簽約出量後才解鎖每週客製腳本防白嫖。",
+      "owner": "me",
+      "priority": "P1",
+      "status": "todo",
+      "due": "14 天衝首單",
+      "link": "",
+      "note": "14 天底線：20 研究 → 10 觸達 → 3 回覆 → 2 展示 → 1 家首單試跑。"
+    },
+    {
+      "id": "t-copy-1",
+      "category": "copy",
+      "title": "啟動 1 個小額自有「開源 Passivbot v9 防禦實盤」（已全開 Post-Only Maker）",
+      "desc": "AI 已將 track_c_passivbot_1_55x_bitget.json 與 1_8x.json 鎖定為 time_in_force: post_only ＋ market_orders_allowed: false（HSL 強平保留 market）並通過 14/14 測試。填入真實帶單子帳 API Key，先跑 1 個小額防禦盤起跑計時，與代理帳號 100% 物理隔離。",
+      "owner": "me",
+      "priority": "P0",
+      "status": "todo",
+      "due": "今天必做",
+      "link": "",
+      "note": "嚴禁拿借款去重押 20% 回撤進攻盤；先穩跑 30→90 天不可篡改官方天數。"
+    },
+    {
+      "id": "t-copy-2",
+      "category": "copy",
+      "title": "把 CuanBot 機器人調回 1.0x ＋ 混合單執行，並配置多空互補組合",
+      "desc": "幣安原頁實測 CuanBot 365D +93.68% / MDD 8.54%（1.0x 免分潤已達目標）。若為 API 跟單模式，務必採混合執行（首倉 Post-Only 5–10s、DCA 10s 轉限價、止盈 2–3s 轉 IOC/Taker、止損 100% Taker）。穩健組合：CuanBot 1.0x ＋ Eenis/Alpha猎手2026 ＋ 小倉偏空 星辰社区-意钦（硬止損 -15%）＋ 留 40%–50% 冷倉現金。",
+      "owner": "me",
+      "priority": "P0",
+      "status": "todo",
+      "due": "今天必做",
+      "link": "",
+      "note": "若直接自跑 Passivbot 則全開 Post-Only；API 追單才用混合執行。"
+    },
+    {
+      "id": "t-copy-3",
+      "category": "copy",
+      "title": "核查幣安 360 天+老號的歷史 365D 最大回撤（決定續用老號或開新號）",
+      "desc": "進幣安帶單後台確認過去 -5% 背後的歷史 MDD：若 MDD < 10% 且無爆倉紀錄就續用老號（翻正後同時吃 30D 短期榜與 365D 大戶篩選）；若有大回撤黑歷史則改開乾淨新號。",
+      "owner": "me",
+      "priority": "P0",
+      "status": "todo",
+      "due": "今天核對",
+      "link": "",
+      "note": ""
+    },
+    {
+      "id": "t-copy-4",
+      "category": "copy",
+      "title": "向 Bitget 官方 BD 書面確認 4 項條款（白名單、50/55 階梯、Live 權限、20% 退佣）",
+      "desc": "① 最新開放國家白名單；② 50% 無考核子代理繼承 ＋ 月量破 5,000 萬 U 特批 55%；③ 申請 Bitget Live 權限並書面確認 Live 激勵不影響 75% 主約（嚴禁掛機/預錄播）；④ 確認好友自動返現已親手調為 20%。",
+      "owner": "me",
+      "priority": "P0",
+      "status": "todo",
+      "due": "本週必問",
+      "link": "",
+      "note": ""
+    },
+    {
+      "id": "t-copy-5",
+      "category": "copy",
+      "title": "【路線 5】100 群暴跌警報監控 ＋ 大暴跌後 48h 實盤扛針復盤轉介紹閉環",
+      "desc": "以 100 群作暴跌警報器，全網爆倉後 48 小時內公開展示實盤這次實際扛住插針的紀錄（絕不保證未來回撤上限），搭配海外語音 Bitget Live 與 30 天小額試跑轉介紹。",
+      "owner": "both",
+      "priority": "P1",
+      "status": "todo",
+      "due": "隨時備戰",
+      "link": "",
+      "note": "必須先把 t-copy-1 實盤開跑，下次大暴跌才有真單可曬。"
+    },
+    {
+      "id": "t-video-1",
+      "category": "video",
+      "title": "建立海外雙語頻道獨立上傳環境（CH-1 海外華語 ＋ CH-2 英文 Global）",
+      "desc": "務必使用家用／辦公室真實寬頻 IP，在 Chrome 分開建立兩個獨立 Profile 登入排程（嚴禁用機房 VPS IP 發片防 0–200 限流）；設定好固定視覺模板（TradingView 乾淨圖表 ＋ PnLAudit.com 數據頁，不露臉）。",
+      "owner": "partner",
+      "priority": "P0",
+      "status": "todo",
+      "due": "本週完成",
+      "link": "",
+      "note": "嚴禁另外開台灣區 100 U 個人短片號、嚴禁開單當下發即時限動。"
+    },
+    {
+      "id": "t-video-2",
+      "category": "video",
+      "title": "產出首批 3 支 45–55 秒高節奏王牌短片（週更 2–3 支，只攻海外 YT Shorts ＋ X）",
+      "desc": "棄用爛大街的 MACD 測 7 天，直接拍獨家硬核題：①《勝率 70% 為什麼還倒賠？》搭 winrate-trap.html；②《372 萬榜單→407 組查帳：為何高勝率帶單員害散戶爆倉》；③《100 群去識別化極端擁擠度反指實測》。",
+      "owner": "partner",
+      "priority": "P1",
+      "status": "todo",
+      "due": "本週發片",
+      "link": "",
+      "note": "口播與簡介 0 交易所名、0 邀請碼、0 點名群主；片尾統一導 PnLAudit.com。"
+    },
+    {
+      "id": "t-video-3",
+      "category": "video",
+      "title": "每週固定發布 1 支長片／復盤（EP01–EP04 查帳系列 ＋ 真 AI 永續合約 PK 週報）",
+      "desc": "用 ai_pk_daily_runner.py 自動產出最新永續合約含資金費率排行榜與 35 秒雙語口播稿，再從長片切片出每日 Shorts／X 數據圖，導流回工具站與海外社群。",
+      "owner": "partner",
+      "priority": "P2",
+      "status": "todo",
+      "due": "本月穩定節奏",
+      "link": "",
+      "note": "AI 節目與公開實盤分開呈現，不混貼標籤。"
+    },
+    {
+      "id": "t-seo-1",
+      "category": "seo",
+      "title": "部署 PnLAudit.com 上線 Cloudflare Pages ＋ D1 合規庫 ＋ 寫入加密 Secrets",
+      "desc": "依照 ENGINEER_SOP.md 執行 wrangler d1 create / wrangler pages secret put / wrangler pages deploy。_middleware.js 已升級為嚴格 Fail-Closed 國家白名單（TW 自動 451、未列國預設 NO_CEX、主站自動 404 屏蔽內部會議頁）。",
+      "owner": "me",
+      "priority": "P0",
+      "status": "todo",
+      "due": "本週上線",
+      "link": "https://pnlaudit.com/",
+      "note": "上線後立刻照 spec 跑完 TW / SG / MX 三地合規 curl 驗收。"
+    },
+    {
+      "id": "t-seo-2",
+      "category": "seo",
+      "title": "提交 sitemap.xml 至 Google Search Console & Bing，並驗證三語 hreflang 與 llms.txt",
+      "desc": "PnLAudit.com 上線當天立刻綁定 Google Search Console 與 Bing Webmaster，提交含 13 頁公開頁（含最新 winrate-trap.html）的 sitemap.xml，讓 Google 搜尋與 ChatGPT / Perplexity（GEO）快速收錄。",
+      "owner": "partner",
+      "priority": "P1",
+      "status": "todo",
+      "due": "上線當日",
+      "link": "https://pnlaudit.com/sitemap.xml",
+      "note": "已內建 JSON-LD 結構化資料與 llms.txt。"
+    },
+    {
+      "id": "t-seo-3",
+      "category": "seo",
+      "title": "用匿名帳號依序發布 5 個開源 GitHub SEO＋GEO 導流倉庫",
+      "desc": "本機 1of10/github-oss-repos/ 已寫好 5 個完整 Python CLI 倉庫（fee-bleed-calculator、ta-6570bars-autopsy、hl-wallet-risk-auditor、local-fifo-tax-cli、perp-funding-squeeze-scanner）。照 UPLOAD_OPSEC_SOP.md 跑 init_safe_repo.py 分批上線，幫主站灌高權重外鏈並抓工程師/量化自然流量。",
+      "owner": "partner",
+      "priority": "P1",
+      "status": "todo",
+      "due": "14 天內",
+      "link": "",
+      "note": "嚴格遵守匿名 OpSec，禁止混用創辦人私人 GitHub 信箱。"
+    },
+    {
+      "id": "t-seo-4",
+      "category": "seo",
+      "title": "用 4 語工具頁（中/英/印尼/西語）承接拉美與東南亞長尾關鍵字搜尋",
+      "desc": "把 winrate-trap.html 與手續費計算機的印尼文（ID）、西語（ES）關鍵字貼文發到海外 Reddit / X / 量化論壇，直接導進 PnLAudit.com（拉美與印尼皆為第一波合法返傭開放區）。",
+      "owner": "partner",
+      "priority": "P2",
+      "status": "todo",
+      "due": "30 天內",
+      "link": "https://pnlaudit.com/winrate-trap.html?lang=es",
+      "note": ""
+    },
+    {
+      "id": "t-tools-1",
+      "category": "tools",
+      "title": "確認 10 款現有免費零上傳軟體全部接妥「開放區 20% 退佣 ＋ Hyperliquid 4%」收銀台",
+      "desc": "站內 10 款工具已全數修復並驗收通過（含 14 組真地址巨鯨雷達、同源無矛盾首頁、4 語勝率 70% 工具）。只需在 Cloudflare Secrets 填入真實 Bitget 20% 退佣連結、Hyperliquid 4% 折扣連結與 Discord OAuth2，所有訪客就會自動按國碼分流變現。",
+      "owner": "me",
+      "priority": "P0",
+      "status": "todo",
+      "due": "隨官網上線",
+      "link": "https://pnlaudit.com/#tools-hub",
+      "note": "鐵律：暫停再蓋第 11 款新軟體，先把現有 10 款流量轉成真美金！"
+    },
+    {
+      "id": "t-tools-2",
+      "category": "tools",
+      "title": "申請「受限區合法工具聯盟連結」（TradingView / VPS / 硬體冷錢包）補齊美英星港馬變現",
+      "desc": "美、英、星、港、馬、日、歐盟訪客依法規不能推 CEX 返傭，把這批高購買力流量導去 TradingView、量化 VPS、硬體冷錢包聯盟分潤，做到全球流量 0 浪費。",
+      "owner": "partner",
+      "priority": "P1",
+      "status": "todo",
+      "due": "本週申請",
+      "link": "",
+      "note": "申請核准後把聯盟連結回填給 AI 或寫入受限區出口。"
+    },
+    {
+      "id": "t-tools-3",
+      "category": "tools",
+      "title": "啟動 24H Bitget UID 自動審核發碼 Bot（uid_verify_bot.py）承接免費工具轉化戶",
+      "desc": "開放區用戶用完免費工具、綁我方 Bitget 20% 退佣碼且合約淨值 >= 200 U 後，在 TG/Discord 輸入 /verify <UID> 自動放行 VIP 身分組或私域席次（程式已通過三態自檢，補入 TG_BOT_TOKEN 與直客名單即可跑）。",
+      "owner": "me",
+      "priority": "P1",
+      "status": "todo",
+      "due": "14 天內",
+      "link": "",
+      "note": "先用 CSV 匯入快速跑通，有量再接 Bitget Affiliate API 自動每 15 分鐘同步。"
+    },
+    {
+      "id": "t-tools-4",
+      "category": "tools",
+      "title": "在「手續費＆心魔驗屍官」掛上 19 U 單次深度報告按鈕，低成本驗證受限區付費意願",
+      "desc": "先不花大時間重工寫完整 SaaS 訂閱系統！先放一個 19 U 單次客製報告按鈕測真實點擊與付款意願（同步當付費交易學院的免費冠名樣張），確認有人真掏錢再放大。",
+      "owner": "both",
+      "priority": "P2",
+      "status": "todo",
+      "due": "30 天內",
+      "link": "",
+      "note": "正式對外收費前需完成境外收款與合規確認。"
+    }
+  ],
+  "templates": [
+    {
+      "id": "tpl-a1",
+      "category": "leads",
+      "title": "路線 3｜海外高頻合約小號（海外華語・零廣告感）",
+      "body": "哥，最近常刷到你的合約實盤復盤，執行節奏蠻穩的。\n順手問一句（不推帶單、不賣課）：我看你這頻率月成交量應該不小，目前主帳有掛高比例的手續費自動退還嗎？\n我自己最近做了一個免費本地算帳小工具（不用連帳戶也不上傳資料），很多人一拉才發現光雙邊手續費一年就白繳掉 20%～40% 本金。\n如果你之後有打算開備用倉做高頻單，我們這邊有合規的 20% 系統自動退費通道（沒交易量考核），工具連結放這有空自己玩玩看，完全不推銷，純交流：PnLAudit.com/winrate-trap.html"
+    },
+    {
+      "id": "tpl-a2",
+      "category": "leads",
+      "title": "Route 3 | Overseas High-Freq Perp Trader (English)",
+      "body": "Hey [Name], been following your daily perp recaps — clean execution discipline.\nQuick question (no signals, no paid group): at your turnover rate, are you already getting an automated fee rebate on your backup exchange?\nWe built a zero-login local calculator showing how round-trip fees quietly turn a 70% win-rate system negative over 10+ trades: PnLAudit.com/winrate-trap.html?lang=en\nIf you ever run a secondary high-turnover account outside restricted regions, we have a direct 20% auto-rebate desk with zero volume quota. No pitch—happy to share the math if useful."
+    },
+    {
+      "id": "tpl-b",
+      "category": "leads",
+      "title": "路線 4｜程式量化客（FMZ / Freqtrade / Python）",
+      "body": "Hi [Name], saw your post on [Freqtrade / Passivbot / Python perp grid].\nOne thing most backtests underestimate is live taker + funding drag once turnover scales up. We open-sourced a local browser fee & funding bleed benchmark (zero upload, no API key needed): PnLAudit.com/copy.html?lang=en\nFor quant devs running live bots in eligible regions, we also set up direct 20% automated fee rebates (plus higher partner tiers for quant communities) so the strategy edge doesn't go to exchange fees. Let me know if you want to compare effective maker/taker numbers."
+    },
+    {
+      "id": "tpl-c",
+      "category": "leads",
+      "title": "路線 4｜外匯 MT4/5 EA & FTMO 交易員（English）",
+      "body": "Hey [Name], respected your breakdown on keeping max drawdown under prop-firm limits — most crypto traders completely ignore DD math.\nWe run an independent crypto quantitative audit terminal (PnLAudit.com) focused strictly on drawdown control, fee friction, and exposing hidden martingale/bag-holding traps.\nSince you already think in Sharpe & MDD rather than 100x hype, thought you might enjoy our 10-trade cost simulator (PnLAudit.com/winrate-trap.html?lang=en). If you ever diversify part of your systematic trading into 24/7 crypto perps (non-restricted regions), happy to compare execution & fee structures."
+    }
+  ],
+  "redlines": [
+    "❌ 永久封殺台灣場（PTT / 台灣 Threads 綠葉放貸大戶、台灣區 100 U 短片號、台灣受眾招攬）：80/20 衛星配置好話術全面改打海外 DeFi Aave / 美債收息圈。",
+    "❌ 禁區國家絕不發返傭邀約：TW / CN / RU / BY / KZ / BR / KR / US / GB / SG / HK / MY / JP / TH / AE / EU 及國別不明帳號一律隔離至 B 軌（僅做工具/內容）。",
+    "❌ 絕不一開始就讓 55%（一律 50% 起步，實測月量破 5,000 萬 U 才階梯特批 55%）；實盤帳號與代理帳號 100% 物理隔離；絕不拿借款重押高回撤進攻盤。",
+    "❌ 影片口播與資訊欄 0 交易所名、0 邀請碼、0 公開喊跟單、0 點名 VIP 群主；嚴禁用機房 VPS IP 登入或上傳社群影音帳號。"
+  ]
+}
